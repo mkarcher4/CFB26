@@ -578,7 +578,7 @@ function normalizeTeamName(s){
 // login / manual.json). Week 14 also has no $10 weekly prize.
 const UNSCORED_WEEKS = new Set([14]);
 function weekIsScored(wi){ return !UNSCORED_WEEKS.has(wi); }
-function weekLabel(wi){ return WEEKS[wi] + (weekIsScored(wi) ? '' : ' (champ games, no pts)'); }
+function weekLabel(wi){ return WEEKS[wi] + (weekIsScored(wi) ? '' : ' (championship games)'); }
 
 // Wins / FCS-losses derived from completed games in schedState -- Rule: 1 pt per win, -1 pt per loss to an FCS opponent.
 function getAutoRecord(person, idx){
@@ -742,6 +742,20 @@ function personWeekPoints(person, weekIdx){
     if(pts !== null) total += pts;
   });
   return total;
+}
+
+// Conference championship game points (P4/G5 appearance + win), entered by the Commissioner.
+// Returns the coach's total plus which teams earned it, for the Week 14 Weekly Standings view.
+function champGamePoints(person){
+  const group = FIELD_GROUPS.find(g=>g.label==="Championship Games");
+  let total = 0; const parts = [];
+  DRAFT[person].forEach((team, i)=>{
+    const st = state[person][i] || {};
+    let t = 0;
+    group.fields.forEach(f=>{ if(st[f.key]) t += f.pts; });
+    if(t){ total += t; parts.push({ team, pts:t }); }
+  });
+  return { total, parts };
 }
 
 // Tiebreaker for the weekly winner: total scoring differential (team score - opponent score),
@@ -1123,22 +1137,26 @@ function renderStandings(){
     html += `<option value="${wi}" ${wi===weeklyStandingsWeek?'selected':''}>${weekLabel(wi)}</option>`;
   });
   html += `</select>`;
-  if(!weekIsScored(weeklyStandingsWeek)) html += `<div style="font-size:11px; color:var(--steel); margin:8px 0 0;">Conference championship games are not scored from the schedule. Championship points are added by the Commissioner on the Rosters tab.</div>`;
-  const weeklyRanked = PEOPLE.map(p=>({ person:p, points: personWeekPoints(p, weeklyStandingsWeek) }))
-    .sort((a,b)=> b.points - a.points);
+  const champMode = !weekIsScored(weeklyStandingsWeek);
+  if(champMode) html += `<div style="font-size:11px; color:var(--steel); margin:8px 0 0;">Championship game points (appearance and win) as entered by the Commissioner. These games aren't scored from the schedule, and there is no weekly prize.</div>`;
+  const weeklyRanked = PEOPLE.map(p=>{
+    if(champMode){ const c = champGamePoints(p); return { person:p, points:c.total, parts:c.parts }; }
+    return { person:p, points: personWeekPoints(p, weeklyStandingsWeek), parts:null };
+  }).sort((a,b)=> b.points - a.points);
   const weeklyMax = Math.max(1, ...weeklyRanked.map(r=>Math.abs(r.points)));
   html += `<div class="scoreboard" style="padding:14px 18px;">`;
   weeklyRanked.forEach((r, i)=>{
     const pct = Math.max(3, Math.round((Math.abs(r.points)/weeklyMax)*100));
     html += `
       <div class="rank-row">
-        <div class="rank-num mono">${i+1}</div>
+        <div class="rank-num mono">${champMode ? ((weeklyRanked.filter(x=>x.points===r.points).length>1?'T':'') + (1 + weeklyRanked.filter(x=>x.points>r.points).length)) : i+1}</div>
         <div>
           <div class="rank-name-row">
             <div class="rank-name display">${r.person}</div>
             <div class="rank-score mono">${r.points>0?'+':''}${r.points}</div>
           </div>
           <div class="track"><div class="track-fill" style="width:${pct}%;"></div></div>
+          ${champMode ? `<div style="font-size:11px; color:var(--steel); margin-top:3px;">${r.parts.length ? r.parts.map(x=>`${x.team} +${x.pts}`).join(' · ') : 'No championship game teams'}</div>` : ''}
         </div>
         <div></div>
       </div>`;
