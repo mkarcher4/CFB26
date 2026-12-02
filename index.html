@@ -573,12 +573,20 @@ function normalizeTeamName(s){
   return n;
 }
 
+// Week 14 is conference championship week. Those games are NOT scored from the schedule --
+// championship points come only from the manual P4/G5 appearance/win fields (Commissioner
+// login / manual.json). Week 14 also has no $10 weekly prize.
+const UNSCORED_WEEKS = new Set([14]);
+function weekIsScored(wi){ return !UNSCORED_WEEKS.has(wi); }
+function weekLabel(wi){ return WEEKS[wi] + (weekIsScored(wi) ? '' : ' (champ games, no pts)'); }
+
 // Wins / FCS-losses derived from completed games in schedState -- Rule: 1 pt per win, -1 pt per loss to an FCS opponent.
 function getAutoRecord(person, idx){
   let wins = 0, fcsLoss = 0, otherLoss = 0;
   const weeks = schedState[person] && schedState[person][idx];
   if(!weeks) return { wins, fcsLoss, otherLoss };
-  weeks.forEach(slot=>{
+  weeks.forEach((slot, wi)=>{
+    if(!weekIsScored(wi)) return;
     if(slot.status === "Final" && slot.score){
       const parts = slot.score.split('-').map(Number);
       if(parts.length===2 && !isNaN(parts[0]) && !isNaN(parts[1]) && parts[0]!==parts[1]){
@@ -593,7 +601,8 @@ function getAutoRecord(person, idx){
 
 // Points a single game is worth per the Wins/FCS-loss rule -- +1 win, -1 loss to FCS, 0 for
 // any other loss, or null when the game isn't final yet (nothing to score).
-function slotPoints(slot){
+function slotPoints(slot, wi){
+  if(wi !== undefined && !weekIsScored(wi)) return null;
   if(slot.status !== "Final" || !slot.score) return null;
   const parts = slot.score.split('-').map(Number);
   if(parts.length!==2 || isNaN(parts[0]) || isNaN(parts[1]) || parts[0]===parts[1]) return null;
@@ -729,7 +738,7 @@ function computeDraftRecap(){
 function personWeekPoints(person, weekIdx){
   let total = 0;
   DRAFT[person].forEach((team, i)=>{
-    const pts = slotPoints(schedState[person][i][weekIdx]);
+    const pts = slotPoints(schedState[person][i][weekIdx], weekIdx);
     if(pts !== null) total += pts;
   });
   return total;
@@ -741,7 +750,7 @@ function personWeekWinDifferential(person, weekIdx){
   let diff = 0;
   DRAFT[person].forEach((team, i)=>{
     const slot = schedState[person][i][weekIdx];
-    if(slotPoints(slot) === 1){
+    if(slotPoints(slot, weekIdx) === 1){
       const parts = slot.score.split('-').map(Number);
       diff += (parts[0] - parts[1]);
     }
@@ -769,13 +778,13 @@ function weekWinnerInfo(weekIdx){
 }
 
 // --- Regular season vs. postseason split -----------------------------------------------
-// "Regular season" = games actually played through Week 15, plus the manual bonus fields that
-// are earned as the regular season wraps up (bowl eligibility, bowl appearance, Heisman).
-// Conference Championship Games and Bowls/CFP are postseason. Regular + Postseason always
-// equals the full-season total shown in the main Standings table.
+// "Regular season" = games in Weeks 0-13 plus Army/Navy in Week 15 (Week 14 conference
+// championship games aren't scored), plus the "HC fired in-season" manual field. Bowl
+// eligibility, bowl appearance, Heisman, championship-game points and Bowls/CFP all count as
+// postseason. Regular + Postseason always equals the full-season total in the main Standings.
 const REGULAR_SEASON_LAST_WEEK = 15; // WEEKS index -- "Week 15"; index 16 is "Postseason"
 const WEEKLY_PRIZE_FIRST_WEEK = 1; // WEEKS index -- the $10 weekly prize starts at "Week 1"; Week 0 (index 0) doesn't count
-const POSTSEASON_FIELD_GROUP_LABELS = new Set(["Championship Games", "Bowls / Playoff"]);
+const POSTSEASON_FIELD_GROUP_LABELS = new Set(["End of Regular Season", "Championship Games", "Bowls / Playoff"]);
 
 function teamScoreRegularSeason(person, idx){
   const stats = state[person][idx];
@@ -790,7 +799,7 @@ function teamScoreRegularSeason(person, idx){
   const weeks = schedState[person] && schedState[person][idx];
   if(weeks){
     for(let wi=0; wi<=REGULAR_SEASON_LAST_WEEK; wi++){
-      const pts = slotPoints(weeks[wi]);
+      const pts = slotPoints(weeks[wi], wi);
       if(pts !== null) total += pts;
     }
   }
@@ -851,6 +860,7 @@ function computeMoneyOwed(){
   // The $10 weekly prize starts at Week 1 -- Week 0 (the Aug 29 openers) doesn't count, and
   // Postseason has its own separate $20 "most postseason points" bonus instead of a weekly prize.
   for(let wi=WEEKLY_PRIZE_FIRST_WEEK; wi<=REGULAR_SEASON_LAST_WEEK; wi++){
+    if(!weekIsScored(wi)) continue; // no weekly prize for Week 14
     const info = weekWinnerInfo(wi);
     if(!info) continue;
     const share = splitPrize(WEEKLY_WINNER_PRIZE, info.winners);
@@ -1110,9 +1120,10 @@ function renderStandings(){
     <div class="sub-table-head display">Weekly Standings</div>
     <select class="sched-week-select" id="weeklyStandingsSelect">`;
   WEEKS.forEach((w, wi)=>{
-    html += `<option value="${wi}" ${wi===weeklyStandingsWeek?'selected':''}>${w}</option>`;
+    html += `<option value="${wi}" ${wi===weeklyStandingsWeek?'selected':''}>${weekLabel(wi)}</option>`;
   });
   html += `</select>`;
+  if(!weekIsScored(weeklyStandingsWeek)) html += `<div style="font-size:11px; color:var(--steel); margin:8px 0 0;">Conference championship games are not scored from the schedule. Championship points are added by the Commissioner on the Rosters tab.</div>`;
   const weeklyRanked = PEOPLE.map(p=>({ person:p, points: personWeekPoints(p, weeklyStandingsWeek) }))
     .sort((a,b)=> b.points - a.points);
   const weeklyMax = Math.max(1, ...weeklyRanked.map(r=>Math.abs(r.points)));
@@ -1140,6 +1151,7 @@ function renderStandings(){
     <div class="scoreboard" style="padding:14px 18px;">`;
   let anyWeeklyWinner = false;
   for(let wi=WEEKLY_PRIZE_FIRST_WEEK; wi<=REGULAR_SEASON_LAST_WEEK; wi++){
+    if(!weekIsScored(wi)) continue;
     const info = weekWinnerInfo(wi);
     if(!info) continue;
     anyWeeklyWinner = true;
@@ -1182,7 +1194,7 @@ function renderStandings(){
   });
   html += `</tbody></table></div>
     <div style="font-size:10px; color:var(--steel); margin-top:8px;">
-      $${BUY_IN} buy-in per coach ($${BUY_IN*PEOPLE.length} pool total) · +$${WEEKLY_WINNER_PRIZE} weekly winner · +$${REG_SEASON_LEADER_PRIZE} regular-season leader (after Week 15) · +$${POSTSEASON_LEADER_PRIZE} most postseason points · final standings pay $${FINAL_PLACE_PRIZES[0]}/$${FINAL_PLACE_PRIZES[1]}/$${FINAL_PLACE_PRIZES[2]} for 1st/2nd/3rd. Net updates live as results come in, so early-season numbers are just a running projection.
+      $${BUY_IN} buy-in per coach ($${BUY_IN*PEOPLE.length} pool total) · +$${WEEKLY_WINNER_PRIZE} weekly winner · +$${REG_SEASON_LEADER_PRIZE} regular-season leader (Weeks 0-13 + Army/Navy, plus HC firings; no Week 14 prize) · +$${POSTSEASON_LEADER_PRIZE} most postseason points · final standings pay $${FINAL_PLACE_PRIZES[0]}/$${FINAL_PLACE_PRIZES[1]}/$${FINAL_PLACE_PRIZES[2]} for 1st/2nd/3rd. Net updates live as results come in, so early-season numbers are just a running projection.
     </div>
   </div>`;
 
@@ -1404,7 +1416,7 @@ function renderSchedule(){
 
   let html = `<select class="sched-week-select" id="weekSelect">`;
   WEEKS.forEach((w, wi)=>{
-    html += `<option value="${wi}" ${wi===currentWeek?'selected':''}>${w}${weekHasData[wi]?' •':''}</option>`;
+    html += `<option value="${wi}" ${wi===currentWeek?'selected':''}>${weekLabel(wi)}${weekHasData[wi]?' •':''}</option>`;
   });
   html += `</select>`;
 
@@ -1473,9 +1485,12 @@ function renderSchedule(){
         oppClass = 'undrafted';
       }
 
-      const pts = slotPoints(slot);
+      const pts = slotPoints(slot, currentWeek);
       let resultBadge;
-      if(pts === 1) resultBadge = `<span class="sched-badge win">W&nbsp;+1</span>`;
+      if(!weekIsScored(currentWeek) && slot.status === "Final" && slot.score){
+        const sp = slot.score.split('-').map(Number);
+        resultBadge = `<span style="font-size:11px; color:var(--steel);">${sp[0]>sp[1] ? 'W' : 'L'} · no pts</span>`;
+      } else if(pts === 1) resultBadge = `<span class="sched-badge win">W&nbsp;+1</span>`;
       else if(pts === 0) resultBadge = `<span class="sched-badge loss">L&nbsp;0</span>`;
       else if(pts === -1) resultBadge = `<span class="sched-badge loss-fcs">L&nbsp;-1</span>`;
       else resultBadge = `<span style="font-size:11px; color:var(--steel);">${slot.status || 'Scheduled'}</span>`;
@@ -1662,6 +1677,12 @@ function renderRules(){
       </div>`;
     });
   });
+  html += `<div class="stat-group-label" style="font-size:11px; margin-top:14px;">Regular Season vs. Postseason</div>
+    <div style="font-size:12px; color:var(--steel); line-height:1.5;">
+      Regular-season leader: game results from Weeks 0-13 plus Army/Navy in Week 15, and HC firings.<br>
+      Week 14 conference championship games are not scored from the schedule and have no weekly prize. Their points come from the championship fields above.<br>
+      Bowl eligibility, bowl appearance, Heisman, championship games and bowls/playoff count toward postseason points.
+    </div>`;
   html += '</div>';
   el.innerHTML = html;
 }
