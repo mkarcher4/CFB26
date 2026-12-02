@@ -1,7 +1,6 @@
 {
- "updated_at": "2026-10-28T16:57:10.148540+00:00",
+ "updated_at": "2026-12-02T14:44:09.174026+00:00",
  "changed_weeks": [
-  "Week 8",
   "Week 9",
   "Week 10",
   "Week 11",
@@ -72,32 +71,32 @@
     {
      "opp": "Navy",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-13"
     },
     {
      "opp": "Miami",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-24"
     },
     {
      "opp": "Boston College",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-7"
     },
     {
      "opp": "SMU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-3"
     },
     {
      "opp": "Syracuse",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "52-17"
     },
     {
      "opp": "",
@@ -176,32 +175,32 @@
     {
      "opp": "Colorado",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-27"
     },
     {
      "opp": "Oklahoma St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-66"
     },
     {
      "opp": "TCU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-20"
     },
     {
      "opp": "Arizona",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-35"
     },
     {
      "opp": "Iowa State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-38"
     },
     {
      "opp": "",
@@ -280,32 +279,32 @@
     {
      "opp": "Purdue",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-17"
     },
     {
      "opp": "Washington",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-25"
     },
     {
      "opp": "Minnesota",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-14"
     },
     {
      "opp": "Rutgers",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-25"
     },
     {
      "opp": "Maryland",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-26"
     },
     {
      "opp": "",
@@ -384,37 +383,37 @@
     {
      "opp": "New Mexico St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-0"
     },
     {
      "opp": "Sam Houston",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "47-14"
     },
     {
      "opp": "Western KY",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-34"
     },
     {
      "opp": "Missouri St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "25-20"
     },
     {
      "opp": "Delaware",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-14"
     },
     {
-     "opp": "",
+     "opp": "Liberty",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -488,32 +487,32 @@
     {
      "opp": "Ole Miss",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "15-45"
     },
     {
      "opp": "Arkansas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-23"
     },
     {
      "opp": "Mississippi St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-9"
     },
     {
      "opp": "Samford",
      "fcs": true,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "59-17"
     },
     {
      "opp": "Alabama",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-23"
     },
     {
      "opp": "",
@@ -592,37 +591,37 @@
     {
      "opp": "Nevada",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-0"
     },
     {
      "opp": "Minnesota",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-20"
     },
     {
      "opp": "Illinois",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "22-14"
     },
     {
      "opp": "Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-18"
     },
     {
      "opp": "USC",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-45"
     },
     {
-     "opp": "",
+     "opp": "Indiana",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -696,32 +695,32 @@
     {
      "opp": "Old Dominion",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "36-23"
     },
     {
      "opp": "GA Southern",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-49"
     },
     {
      "opp": "App State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-20"
     },
     {
      "opp": "Georgia St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-27"
     },
     {
      "opp": "UL Monroe",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-17"
     },
     {
      "opp": "",
@@ -800,32 +799,32 @@
     {
      "opp": "TCU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-22"
     },
     {
      "opp": "UCF",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "32-33"
     },
     {
      "opp": "West Virginia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "37-14"
     },
     {
      "opp": "BYU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "29-31"
     },
     {
      "opp": "Oklahoma St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "47-49"
     },
     {
      "opp": "",
@@ -910,26 +909,26 @@
     {
      "opp": "Mississippi St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "25-23"
     },
     {
      "opp": "Alabama",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "6-21"
     },
     {
      "opp": "Florida",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-34"
     },
     {
      "opp": "Tennessee",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "12-26"
     },
     {
      "opp": "",
@@ -1008,32 +1007,32 @@
     {
      "opp": "Louisiana Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-35"
     },
     {
      "opp": "Louisiana",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-28"
     },
     {
      "opp": "Troy",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-14"
     },
     {
      "opp": "Southern Miss",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "40-35"
     },
     {
      "opp": "App State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-13"
     },
     {
      "opp": "",
@@ -1118,26 +1117,26 @@
     {
      "opp": "Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "15-6"
     },
     {
      "opp": "Washington",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-21"
     },
     {
      "opp": "Oregon",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-45"
     },
     {
      "opp": "Rutgers",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "25-21"
     },
     {
      "opp": "",
@@ -1216,32 +1215,32 @@
     {
      "opp": "UCLA",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "0-27"
     },
     {
      "opp": "New Mexico",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "3-31"
     },
     {
      "opp": "N Illinois",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-7"
     },
     {
      "opp": "Hawai'i",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-8"
     },
     {
      "opp": "UNLV",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-34"
     },
     {
      "opp": "",
@@ -1320,32 +1319,32 @@
     {
      "opp": "Jax State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "0-24"
     },
     {
      "opp": "Liberty",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-30"
     },
     {
      "opp": "Missouri St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-27"
     },
     {
      "opp": "Delaware",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-42"
     },
     {
      "opp": "MTSU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-49"
     },
     {
      "opp": "",
@@ -1430,26 +1429,26 @@
     {
      "opp": "Ball State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-30"
     },
     {
      "opp": "Toledo",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "0-24"
     },
     {
      "opp": "Akron",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "33-34"
     },
     {
      "opp": "Bowling Green",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-13"
     },
     {
      "opp": "",
@@ -1530,8 +1529,8 @@
     {
      "opp": "Minnesota",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-16"
     },
     {
      "opp": "",
@@ -1542,25 +1541,25 @@
     {
      "opp": "USC",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-13"
     },
     {
      "opp": "Washington",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-27"
     },
     {
      "opp": "Purdue",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-14"
     },
     {
-     "opp": "",
+     "opp": "UCLA",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -1634,32 +1633,32 @@
     {
      "opp": "Syracuse",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-30"
     },
     {
      "opp": "Virginia Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "51-28"
     },
     {
      "opp": "Wake Forest",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-49"
     },
     {
      "opp": "Notre Dame",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "3-24"
     },
     {
      "opp": "Stanford",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-35"
     },
     {
      "opp": "",
@@ -1738,8 +1737,8 @@
     {
      "opp": "Ohio State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-18"
     },
     {
      "opp": "",
@@ -1750,20 +1749,20 @@
     {
      "opp": "Indiana",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-27"
     },
     {
      "opp": "Maryland",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-21"
     },
     {
      "opp": "UCLA",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "45-10"
     },
     {
      "opp": "",
@@ -1842,14 +1841,14 @@
     {
      "opp": "Memphis",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "22-49"
     },
     {
      "opp": "Air Force",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-24"
     },
     {
      "opp": "",
@@ -1860,14 +1859,14 @@
     {
      "opp": "East Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "6-10"
     },
     {
      "opp": "Rice",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-17"
     },
     {
      "opp": "",
@@ -1946,32 +1945,32 @@
     {
      "opp": "Oklahoma",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-25"
     },
     {
      "opp": "Texas A&M",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-9"
     },
     {
      "opp": "Arkansas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "6-34"
     },
     {
      "opp": "Georgia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "6-34"
     },
     {
      "opp": "Clemson",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-21"
     },
     {
      "opp": "",
@@ -2050,32 +2049,32 @@
     {
      "opp": "BYU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-27"
     },
     {
      "opp": "Colorado",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-10"
     },
     {
      "opp": "UCF",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-13"
     },
     {
      "opp": "Oklahoma St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-30"
     },
     {
      "opp": "Arizona",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-42"
     },
     {
      "opp": "",
@@ -2154,32 +2153,32 @@
     {
      "opp": "Kansas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "22-16"
     },
     {
      "opp": "Arizona",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-29"
     },
     {
      "opp": "Kansas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-10"
     },
     {
      "opp": "Utah",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-38"
     },
     {
      "opp": "Texas Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-48"
     },
     {
      "opp": "",
@@ -2258,32 +2257,32 @@
     {
      "opp": "Illinois",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-20"
     },
     {
      "opp": "Purdue",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-29"
     },
     {
      "opp": "Wisconsin",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-21"
     },
     {
      "opp": "USC",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-35"
     },
     {
      "opp": "Penn State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-27"
     },
     {
      "opp": "",
@@ -2368,26 +2367,26 @@
     {
      "opp": "Akron",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-20"
     },
     {
      "opp": "Miami OH",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-34"
     },
     {
      "opp": "Ball State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-28"
     },
     {
      "opp": "Toledo",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-34"
     },
     {
      "opp": "",
@@ -2466,32 +2465,32 @@
     {
      "opp": "Kansas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-24"
     },
     {
      "opp": "Arizona St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-20"
     },
     {
      "opp": "Houston",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-32"
     },
     {
      "opp": "Cincinnati",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-35"
     },
     {
      "opp": "UCF",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "47-28"
     },
     {
      "opp": "",
@@ -2570,32 +2569,32 @@
     {
      "opp": "Georgia St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-20"
     },
     {
      "opp": "Old Dominion",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "8-21"
     },
     {
      "opp": "Arkansas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-21"
     },
     {
      "opp": "Louisiana",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-38"
     },
     {
      "opp": "James Madison",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-66"
     },
     {
      "opp": "",
@@ -2674,32 +2673,32 @@
     {
      "opp": "Duke",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "2-47"
     },
     {
      "opp": "Florida St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-31"
     },
     {
      "opp": "Notre Dame",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-41"
     },
     {
      "opp": "Syracuse",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-15"
     },
     {
      "opp": "Miami",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "11-45"
     },
     {
      "opp": "",
@@ -2778,32 +2777,32 @@
     {
      "opp": "New Mexico",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-21"
     },
     {
      "opp": "N Illinois",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-19"
     },
     {
      "opp": "Air Force",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "3-24"
     },
     {
      "opp": "UNLV",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "22-24"
     },
     {
      "opp": "N Dakota St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-38"
     },
     {
      "opp": "",
@@ -2882,32 +2881,32 @@
     {
      "opp": "Tulane",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-38"
     },
     {
      "opp": "UAB",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "12-23"
     },
     {
      "opp": "East Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-17"
     },
     {
      "opp": "Tulsa",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-42"
     },
     {
      "opp": "Navy",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-28"
     },
     {
      "opp": "",
@@ -2988,32 +2987,32 @@
     {
      "opp": "Northwestern",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-26"
     },
     {
      "opp": "Ohio State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-28"
     },
     {
      "opp": "Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-7"
     },
     {
      "opp": "Michigan St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "45-7"
     },
     {
      "opp": "Washington",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-33"
     },
     {
      "opp": "",
@@ -3092,32 +3091,32 @@
     {
      "opp": "Rutgers",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-21"
     },
     {
      "opp": "Michigan St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "6-15"
     },
     {
      "opp": "Oregon",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-31"
     },
     {
      "opp": "UCLA",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "18-16"
     },
     {
      "opp": "Ohio State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "0-45"
     },
     {
      "opp": "",
@@ -3202,26 +3201,26 @@
     {
      "opp": "Cincinnati",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-24"
     },
     {
      "opp": "Colorado",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "32-42"
     },
     {
      "opp": "West Virginia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-31"
     },
     {
      "opp": "Baylor",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-27"
     },
     {
      "opp": "",
@@ -3306,26 +3305,26 @@
     {
      "opp": "Kentucky",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-6"
     },
     {
      "opp": "Texas A&M",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "22-7"
     },
     {
      "opp": "LSU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-13"
     },
     {
      "opp": "Vanderbilt",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-12"
     },
     {
      "opp": "",
@@ -3404,32 +3403,32 @@
     {
      "opp": "Charlotte",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-31"
     },
     {
      "opp": "Tulsa",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-60"
     },
     {
      "opp": "Rice",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-17"
     },
     {
      "opp": "North Texas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-24"
     },
     {
      "opp": "South Florida",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-34"
     },
     {
      "opp": "",
@@ -3508,32 +3507,32 @@
     {
      "opp": "California",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-10"
     },
     {
      "opp": "Duke",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "3-41"
     },
     {
      "opp": "Syracuse",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-34"
     },
     {
      "opp": "Florida St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-10"
     },
     {
      "opp": "North Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "6-35"
     },
     {
      "opp": "",
@@ -3612,32 +3611,32 @@
     {
      "opp": "Georgia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "8-27"
     },
     {
      "opp": "Oklahoma",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-23"
     },
     {
      "opp": "Kentucky",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-14"
     },
     {
      "opp": "Vanderbilt",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-27"
     },
     {
      "opp": "Florida St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-10"
     },
     {
      "opp": "",
@@ -3716,32 +3715,32 @@
     {
      "opp": "Washington",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-17"
     },
     {
      "opp": "Illinois",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-24"
     },
     {
      "opp": "Rutgers",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-0"
     },
     {
      "opp": "Ohio State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-28"
     },
     {
      "opp": "Iowa",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-31"
     },
     {
      "opp": "",
@@ -3820,32 +3819,32 @@
     {
      "opp": "Iowa",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "0-30"
     },
     {
      "opp": "Rutgers",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-10"
     },
     {
      "opp": "Maryland",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-24"
     },
     {
      "opp": "Purdue",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-10"
     },
     {
      "opp": "Minnesota",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-5"
     },
     {
      "opp": "",
@@ -3924,32 +3923,32 @@
     {
      "opp": "Air Force",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-35"
     },
     {
      "opp": "North Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-38"
     },
     {
      "opp": "James Madison",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "46-22"
     },
     {
      "opp": "Old Dominion",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "29-21"
     },
     {
      "opp": "Wyoming",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-10"
     },
     {
      "opp": "",
@@ -4028,37 +4027,37 @@
     {
      "opp": "FAU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "48-41"
     },
     {
      "opp": "Rice",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "52-23"
+    },
+    {
+     "opp": "UTSA",
+     "fcs": false,
+     "status": "Final",
+     "score": "16-35"
+    },
+    {
+     "opp": "Tulane",
+     "fcs": false,
+     "status": "Final",
+     "score": "24-28"
+    },
+    {
+     "opp": "UAB",
+     "fcs": false,
+     "status": "Final",
+     "score": "23-8"
     },
     {
      "opp": "UTSA",
      "fcs": false,
      "status": "Scheduled",
-     "score": ""
-    },
-    {
-     "opp": "Tulane",
-     "fcs": false,
-     "status": "Scheduled",
-     "score": ""
-    },
-    {
-     "opp": "UAB",
-     "fcs": false,
-     "status": "Scheduled",
-     "score": ""
-    },
-    {
-     "opp": "",
-     "fcs": false,
-     "status": "",
      "score": ""
     },
     {
@@ -4132,32 +4131,32 @@
     {
      "opp": "Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-28"
     },
     {
      "opp": "Wisconsin",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-31"
     },
     {
      "opp": "Nebraska",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "0-31"
     },
     {
      "opp": "Penn State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "25-24"
     },
     {
      "opp": "Michigan St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-25"
     },
     {
      "opp": "",
@@ -4242,26 +4241,26 @@
     {
      "opp": "FIU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-23"
     },
     {
      "opp": "New Mexico St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-21"
     },
     {
      "opp": "Jax State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-25"
     },
     {
      "opp": "Liberty",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "29-52"
     },
     {
      "opp": "",
@@ -4340,32 +4339,32 @@
     {
      "opp": "Tulane",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-38"
     },
     {
      "opp": "UAB",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "12-23"
     },
     {
      "opp": "East Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-17"
     },
     {
      "opp": "Tulsa",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-42"
     },
     {
      "opp": "Navy",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-28"
     },
     {
      "opp": "",
@@ -4446,37 +4445,37 @@
     {
      "opp": "Florida",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-8"
     },
     {
      "opp": "Ole Miss",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-7"
     },
     {
      "opp": "Missouri",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "48-21"
     },
     {
      "opp": "South Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-6"
     },
     {
      "opp": "Georgia Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "63-0"
     },
     {
-     "opp": "",
+     "opp": "Texas",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -4550,32 +4549,32 @@
     {
      "opp": "Stanford",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "52-24"
     },
     {
      "opp": "Georgia Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "44-17"
     },
     {
      "opp": "North Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-14"
     },
     {
      "opp": "Pitt",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-10"
     },
     {
      "opp": "Kentucky",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-24"
     },
     {
      "opp": "",
@@ -4654,37 +4653,37 @@
     {
      "opp": "Texas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "46-45"
     },
     {
      "opp": "Colorado St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "64-38"
     },
     {
      "opp": "Oregon St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "46-41"
+    },
+    {
+     "opp": "San Diego St",
+     "fcs": false,
+     "status": "Final",
+     "score": "20-22"
+    },
+    {
+     "opp": "Colorado St",
+     "fcs": false,
+     "status": "Final",
+     "score": "49-28"
     },
     {
      "opp": "San Diego St",
      "fcs": false,
      "status": "Scheduled",
-     "score": ""
-    },
-    {
-     "opp": "",
-     "fcs": false,
-     "status": "",
-     "score": ""
-    },
-    {
-     "opp": "",
-     "fcs": false,
-     "status": "",
      "score": ""
     },
     {
@@ -4758,8 +4757,8 @@
     {
      "opp": "Georgia Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-11"
     },
     {
      "opp": "",
@@ -4770,20 +4769,20 @@
     {
      "opp": "Florida St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-16"
     },
     {
      "opp": "Louisville",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-42"
     },
     {
      "opp": "California",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-41"
     },
     {
      "opp": "",
@@ -4862,32 +4861,32 @@
     {
      "opp": "Iowa State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "49-51"
     },
     {
      "opp": "Kansas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "66-28"
     },
     {
      "opp": "Texas Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-52"
     },
     {
      "opp": "Arizona St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-27"
     },
     {
      "opp": "Kansas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "49-47"
     },
     {
      "opp": "",
@@ -4966,8 +4965,8 @@
     {
      "opp": "Wake Forest",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-51"
     },
     {
      "opp": "",
@@ -4978,20 +4977,20 @@
     {
      "opp": "California",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "36-7"
     },
     {
      "opp": "North Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-24"
     },
     {
      "opp": "Virginia Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "37-13"
     },
     {
      "opp": "",
@@ -5076,26 +5075,26 @@
     {
      "opp": "MTSU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-51"
     },
     {
      "opp": "Jax State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-24"
     },
     {
      "opp": "Liberty",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-45"
     },
     {
      "opp": "Kennesaw St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-35"
     },
     {
      "opp": "",
@@ -5174,32 +5173,32 @@
     {
      "opp": "UCF",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-9"
     },
     {
      "opp": "Iowa State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-31"
     },
     {
      "opp": "BYU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-28"
     },
     {
      "opp": "Texas Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-20"
     },
     {
      "opp": "Houston",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-30"
     },
     {
      "opp": "",
@@ -5284,31 +5283,31 @@
     {
      "opp": "Miami OH",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-31"
     },
     {
      "opp": "Ball State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-7"
     },
     {
      "opp": "C Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "40-21"
     },
     {
      "opp": "Akron",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-9"
     },
     {
-     "opp": "",
+     "opp": "Toledo",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -5382,37 +5381,37 @@
     {
      "opp": "South Alabama",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-20"
     },
     {
      "opp": "Troy",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-17"
     },
     {
      "opp": "Southern Miss",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "63-31"
     },
     {
      "opp": "Arkansas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "48-3"
+    },
+    {
+     "opp": "GA Southern",
+     "fcs": false,
+     "status": "Final",
+     "score": "3-41"
     },
     {
      "opp": "GA Southern",
      "fcs": false,
      "status": "Scheduled",
-     "score": ""
-    },
-    {
-     "opp": "",
-     "fcs": false,
-     "status": "",
      "score": ""
     },
     {
@@ -5486,8 +5485,8 @@
     {
      "opp": "W Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-23"
     },
     {
      "opp": "",
@@ -5498,20 +5497,20 @@
     {
      "opp": "Kent State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "33-28"
     },
     {
      "opp": "Toledo",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "0-19"
     },
     {
      "opp": "UMass",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-16"
     },
     {
      "opp": "",
@@ -5596,26 +5595,26 @@
     {
      "opp": "UMass",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-31"
     },
     {
      "opp": "Buffalo",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-28"
     },
     {
      "opp": "Ohio",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-35"
     },
     {
      "opp": "C Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-17"
     },
     {
      "opp": "",
@@ -5694,20 +5693,20 @@
     {
      "opp": "Kent State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-10"
     },
     {
      "opp": "Toledo",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-20"
     },
     {
      "opp": "C Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-28"
     },
     {
      "opp": "",
@@ -5718,8 +5717,8 @@
     {
      "opp": "Hawai'i",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-16"
     },
     {
      "opp": "",
@@ -5804,26 +5803,26 @@
     {
      "opp": "Ball State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-30"
     },
     {
      "opp": "Toledo",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "0-24"
     },
     {
      "opp": "Akron",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "33-34"
     },
     {
      "opp": "Bowling Green",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-13"
     },
     {
      "opp": "",
@@ -5904,37 +5903,37 @@
     {
      "opp": "Mississippi St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-3"
     },
     {
      "opp": "Missouri",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-20"
     },
     {
      "opp": "LSU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "22-21"
     },
     {
      "opp": "Arkansas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "45-3"
     },
     {
      "opp": "Texas A&M",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-6"
     },
     {
-     "opp": "",
+     "opp": "Georgia",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -6008,37 +6007,37 @@
     {
      "opp": "FIU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "49-10"
     },
     {
      "opp": "New Mexico St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-14"
     },
     {
      "opp": "MTSU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-23"
     },
     {
      "opp": "Western KY",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "45-14"
     },
     {
      "opp": "Missouri St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "52-29"
     },
     {
-     "opp": "",
+     "opp": "Jax State",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -6112,37 +6111,37 @@
     {
      "opp": "Cincinnati",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "49-25"
     },
     {
      "opp": "BYU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-20"
     },
     {
      "opp": "Arizona",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "40-39"
     },
     {
      "opp": "TCU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-17"
     },
     {
      "opp": "West Virginia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "52-28"
     },
     {
-     "opp": "",
+     "opp": "Texas Tech",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -6216,32 +6215,32 @@
     {
      "opp": "UConn",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-26"
     },
     {
      "opp": "Army",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-21"
     },
     {
      "opp": "San Jos\u00e9 St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-3"
     },
     {
      "opp": "UTEP",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "52-3"
     },
     {
      "opp": "New Mexico",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "19-42"
     },
     {
      "opp": "",
@@ -6326,26 +6325,26 @@
     {
      "opp": "South Alabama",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-26"
     },
     {
      "opp": "UL Monroe",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-21"
     },
     {
      "opp": "Coastal",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-24"
     },
     {
      "opp": "Georgia St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "40-38"
     },
     {
      "opp": "",
@@ -6430,26 +6429,26 @@
     {
      "opp": "E Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-7"
     },
     {
      "opp": "Sacramento St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-7"
     },
     {
      "opp": "Buffalo",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-40"
     },
     {
      "opp": "Ball State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-10"
     },
     {
      "opp": "",
@@ -6528,32 +6527,32 @@
     {
      "opp": "Clemson",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-36"
     },
     {
      "opp": "Boston College",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-24"
     },
     {
      "opp": "Pitt",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-10"
     },
     {
      "opp": "NC State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-28"
     },
     {
      "opp": "Florida",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-26"
     },
     {
      "opp": "",
@@ -6632,32 +6631,32 @@
     {
      "opp": "Boise St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "45-46"
     },
     {
      "opp": "Oregon St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-21"
     },
     {
      "opp": "Fresno St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "37-35"
     },
     {
      "opp": "Washington St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-14"
     },
     {
-     "opp": "",
+     "opp": "Utah State",
      "fcs": false,
-     "status": "",
-     "score": ""
+     "status": "Final",
+     "score": "31-37"
     },
     {
      "opp": "",
@@ -6736,32 +6735,32 @@
     {
      "opp": "James Madison",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-21"
     },
     {
      "opp": "Louisiana Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-41"
     },
     {
      "opp": "South Alabama",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-27"
     },
     {
      "opp": "GA Southern",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-45"
     },
     {
      "opp": "Arkansas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-21"
     },
     {
      "opp": "",
@@ -6846,26 +6845,26 @@
     {
      "opp": "UNLV",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-35"
     },
     {
      "opp": "UTEP",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-15"
     },
     {
      "opp": "New Mexico",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-24"
     },
     {
      "opp": "UConn",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-17"
     },
     {
      "opp": "",
@@ -6944,32 +6943,32 @@
     {
      "opp": "Miami",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-38"
     },
     {
      "opp": "UConn",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-21"
     },
     {
      "opp": "Louisville",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-16"
     },
     {
      "opp": "Virginia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-41"
     },
     {
      "opp": "NC State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-6"
     },
     {
      "opp": "",
@@ -7048,32 +7047,32 @@
     {
      "opp": "Colorado St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-14"
     },
     {
      "opp": "Fresno St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-10"
     },
     {
      "opp": "San Diego St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-30"
     },
     {
      "opp": "Oregon St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-31"
     },
     {
-     "opp": "TBD",
-     "fcs": true,
-     "status": "Scheduled",
-     "score": ""
+     "opp": "Texas St",
+     "fcs": false,
+     "status": "Final",
+     "score": "37-31"
     },
     {
      "opp": "",
@@ -7152,32 +7151,32 @@
     {
      "opp": "UL Monroe",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-21"
     },
     {
      "opp": "James Madison",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-54"
     },
     {
      "opp": "Louisiana Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-63"
     },
     {
      "opp": "South Alabama",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-40"
     },
     {
      "opp": "Old Dominion",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-10"
     },
     {
      "opp": "",
@@ -7256,32 +7255,32 @@
     {
      "opp": "N Dakota St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-31"
     },
     {
      "opp": "Hawai'i",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-17"
     },
     {
      "opp": "Wyoming",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "15-27"
     },
     {
      "opp": "Air Force",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "3-52"
     },
     {
      "opp": "N Illinois",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-31"
     },
     {
      "opp": "",
@@ -7362,37 +7361,37 @@
     {
      "opp": "North Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-35"
     },
     {
      "opp": "Notre Dame",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-31"
     },
     {
      "opp": "Duke",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "36-25"
     },
     {
      "opp": "Virginia Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-20"
     },
     {
      "opp": "Boston College",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "45-11"
     },
     {
-     "opp": "",
+     "opp": "Wake Forest",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -7472,26 +7471,26 @@
     {
      "opp": "LSU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-13"
     },
     {
      "opp": "Vanderbilt",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-6"
     },
     {
      "opp": "Chattanooga",
      "fcs": true,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "47-0"
     },
     {
      "opp": "Auburn",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-30"
     },
     {
      "opp": "",
@@ -7570,32 +7569,32 @@
     {
      "opp": "UAB",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-10"
     },
     {
      "opp": "East Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-20"
     },
     {
      "opp": "Memphis",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-52"
     },
     {
      "opp": "FAU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-35"
     },
     {
      "opp": "Tulane",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-24"
     },
     {
      "opp": "",
@@ -7680,26 +7679,26 @@
     {
      "opp": "Buffalo",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-34"
     },
     {
      "opp": "Ohio",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-17"
     },
     {
      "opp": "Kent State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-3"
     },
     {
      "opp": "W Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-24"
     },
     {
      "opp": "",
@@ -7784,31 +7783,31 @@
     {
      "opp": "Sacramento St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-17"
     },
     {
      "opp": "UMass",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-0"
     },
     {
      "opp": "Bowling Green",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "19-0"
     },
     {
      "opp": "Ohio",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-31"
     },
     {
-     "opp": "",
+     "opp": "Buffalo",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -7888,26 +7887,26 @@
     {
      "opp": "UTEP",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-14"
     },
     {
      "opp": "N Dakota St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-21"
     },
     {
      "opp": "Nevada",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "8-16"
     },
     {
      "opp": "Sacramento St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-13"
     },
     {
      "opp": "",
@@ -7986,14 +7985,14 @@
     {
      "opp": "Marshall",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-36"
     },
     {
      "opp": "Coastal",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-8"
     },
     {
      "opp": "",
@@ -8004,14 +8003,14 @@
     {
      "opp": "UConn",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-29"
     },
     {
      "opp": "Southern Miss",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-27"
     },
     {
      "opp": "",
@@ -8090,32 +8089,32 @@
     {
      "opp": "Liberty",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-49"
     },
     {
      "opp": "Missouri St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-20"
     },
     {
      "opp": "Delaware",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-24"
     },
     {
      "opp": "Kennesaw St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-35"
     },
     {
      "opp": "Sam Houston",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-16"
     },
     {
      "opp": "",
@@ -8194,37 +8193,37 @@
     {
      "opp": "Virginia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "51-7"
     },
     {
      "opp": "Merrimack",
      "fcs": true,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "77-0"
     },
     {
      "opp": "SMU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "49-7"
     },
     {
      "opp": "Georgia Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "50-29"
     },
     {
      "opp": "Duke",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-7"
     },
     {
-     "opp": "",
+     "opp": "Miami",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -8298,32 +8297,32 @@
     {
      "opp": "Baylor",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "9-41"
     },
     {
      "opp": "Kansas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "33-32"
     },
     {
      "opp": "Arizona St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-26"
     },
     {
      "opp": "Iowa State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "48-17"
     },
     {
      "opp": "Colorado",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-47"
     },
     {
      "opp": "",
@@ -8402,32 +8401,32 @@
     {
      "opp": "North Texas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-48"
     },
     {
      "opp": "UTSA",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "60-29"
     },
     {
      "opp": "Tulsa",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-38"
     },
     {
      "opp": "South Florida",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-14"
     },
     {
      "opp": "East Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-16"
     },
     {
      "opp": "",
@@ -8506,32 +8505,32 @@
     {
      "opp": "Missouri",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-34"
     },
     {
      "opp": "Auburn",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-26"
     },
     {
      "opp": "South Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-6"
     },
     {
      "opp": "Texas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "3-45"
     },
     {
      "opp": "LSU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-25"
     },
     {
      "opp": "",
@@ -8610,32 +8609,32 @@
     {
      "opp": "South Florida",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-30"
     },
     {
      "opp": "Charlotte",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-12"
     },
     {
      "opp": "Temple",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "36-10"
     },
     {
      "opp": "UTSA",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-19"
     },
     {
      "opp": "North Texas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "8-23"
     },
     {
      "opp": "",
@@ -8720,26 +8719,26 @@
     {
      "opp": "North Texas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-52"
     },
     {
      "opp": "Tulane",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-20"
     },
     {
      "opp": "Temple",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-27"
     },
     {
      "opp": "Army",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-35"
     },
     {
      "opp": "",
@@ -8820,32 +8819,32 @@
     {
      "opp": "USC",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "18-30"
     },
     {
      "opp": "Oregon",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-41"
     },
     {
      "opp": "Northwestern",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-19"
     },
     {
      "opp": "Nebraska",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-31"
     },
     {
      "opp": "Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "45-0"
     },
     {
      "opp": "",
@@ -8930,26 +8929,26 @@
     {
      "opp": "Alabama",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-31"
     },
     {
      "opp": "Texas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-22"
     },
     {
      "opp": "Tennessee",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-27"
     },
     {
      "opp": "Arkansas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "25-10"
     },
     {
      "opp": "",
@@ -9028,32 +9027,32 @@
     {
      "opp": "South Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "25-42"
     },
     {
      "opp": "Florida",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-7"
     },
     {
      "opp": "Ole Miss",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-17"
     },
     {
      "opp": "Texas A&M",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-7"
     },
     {
      "opp": "Missouri",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-31"
     },
     {
      "opp": "",
@@ -9132,8 +9131,8 @@
     {
      "opp": "Army",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "49-22"
     },
     {
      "opp": "",
@@ -9144,20 +9143,20 @@
     {
      "opp": "South Florida",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "52-41"
     },
     {
      "opp": "Navy",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-38"
     },
     {
      "opp": "Temple",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-35"
     },
     {
      "opp": "",
@@ -9236,32 +9235,32 @@
     {
      "opp": "N Illinois",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-24"
     },
     {
      "opp": "Wyoming",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-41"
     },
     {
      "opp": "New Mexico",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-17"
     },
     {
      "opp": "San Jos\u00e9 St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-22"
     },
     {
      "opp": "Nevada",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-14"
     },
     {
      "opp": "",
@@ -9340,32 +9339,32 @@
     {
      "opp": "Maryland",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-17"
     },
     {
      "opp": "Nebraska",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-13"
     },
     {
      "opp": "UCLA",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-22"
     },
     {
      "opp": "Iowa",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-34"
     },
     {
      "opp": "Northwestern",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-31"
     },
     {
      "opp": "",
@@ -9450,26 +9449,26 @@
     {
      "opp": "Kennesaw St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "40-42"
     },
     {
      "opp": "FIU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-16"
     },
     {
      "opp": "New Mexico St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-30"
     },
     {
      "opp": "Jax State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-28"
     },
     {
      "opp": "",
@@ -9554,26 +9553,26 @@
     {
      "opp": "UL Monroe",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-19"
     },
     {
      "opp": "Coastal",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-28"
     },
     {
      "opp": "Louisiana Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "3-48"
     },
     {
      "opp": "Troy",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-7"
     },
     {
      "opp": "",
@@ -9658,26 +9657,26 @@
     {
      "opp": "Texas Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "48-53"
     },
     {
      "opp": "Kansas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-37"
     },
     {
      "opp": "Houston",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-34"
     },
     {
      "opp": "Utah",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-52"
     },
     {
      "opp": "",
@@ -9756,32 +9755,32 @@
     {
      "opp": "Utah",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "25-49"
     },
     {
      "opp": "Houston",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-31"
     },
     {
      "opp": "Iowa State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-41"
     },
     {
      "opp": "Colorado",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-28"
     },
     {
      "opp": "BYU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-42"
     },
     {
      "opp": "",
@@ -9866,8 +9865,8 @@
     {
      "opp": "C Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-35"
     },
     {
      "opp": "",
@@ -9878,14 +9877,14 @@
     {
      "opp": "W Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-34"
     },
     {
      "opp": "Kent State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-12"
     },
     {
      "opp": "",
@@ -9964,32 +9963,32 @@
     {
      "opp": "Texas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "3-31"
     },
     {
      "opp": "Vanderbilt",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-25"
     },
     {
      "opp": "Auburn",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "9-41"
     },
     {
      "opp": "Tennessee Tech",
      "fcs": true,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-16"
     },
     {
      "opp": "Ole Miss",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-41"
     },
     {
      "opp": "",
@@ -10074,26 +10073,26 @@
     {
      "opp": "Jax State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-47"
     },
     {
      "opp": "Kennesaw St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-26"
     },
     {
      "opp": "MTSU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-31"
     },
     {
      "opp": "FIU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-28"
     },
     {
      "opp": "",
@@ -10172,32 +10171,32 @@
     {
      "opp": "Southern Miss",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-35"
     },
     {
      "opp": "Arkansas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "19-17"
     },
     {
      "opp": "Louisiana",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-42"
     },
     {
      "opp": "App State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-17"
     },
     {
      "opp": "Marshall",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-27"
     },
     {
      "opp": "",
@@ -10278,37 +10277,37 @@
     {
      "opp": "Arizona",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-26"
     },
     {
      "opp": "West Virginia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "53-48"
     },
     {
      "opp": "Oklahoma St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "52-27"
     },
     {
      "opp": "Baylor",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-10"
     },
     {
      "opp": "TCU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "48-27"
     },
     {
-     "opp": "",
+     "opp": "Utah",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -10382,32 +10381,32 @@
     {
      "opp": "Auburn",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "45-15"
     },
     {
      "opp": "Georgia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-42"
     },
     {
      "opp": "Oklahoma",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-24"
     },
     {
      "opp": "Wofford",
      "fcs": true,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "59-17"
     },
     {
      "opp": "Mississippi St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-17"
     },
     {
      "opp": "",
@@ -10486,32 +10485,32 @@
     {
      "opp": "Wisconsin",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-0"
     },
     {
      "opp": "Northwestern",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-10"
     },
     {
      "opp": "Purdue",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-7"
     },
     {
      "opp": "Illinois",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-17"
     },
     {
      "opp": "Nebraska",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-7"
     },
     {
      "opp": "",
@@ -10596,31 +10595,31 @@
     {
      "opp": "FAU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "29-60"
+    },
+    {
+     "opp": "North Texas",
+     "fcs": false,
+     "status": "Final",
+     "score": "35-16"
+    },
+    {
+     "opp": "UAB",
+     "fcs": false,
+     "status": "Final",
+     "score": "19-17"
+    },
+    {
+     "opp": "Tulsa",
+     "fcs": false,
+     "status": "Final",
+     "score": "28-22"
     },
     {
      "opp": "North Texas",
      "fcs": false,
      "status": "Scheduled",
-     "score": ""
-    },
-    {
-     "opp": "UAB",
-     "fcs": false,
-     "status": "Scheduled",
-     "score": ""
-    },
-    {
-     "opp": "Tulsa",
-     "fcs": false,
-     "status": "Scheduled",
-     "score": ""
-    },
-    {
-     "opp": "",
-     "fcs": false,
-     "status": "",
      "score": ""
     },
     {
@@ -10694,32 +10693,32 @@
     {
      "opp": "Nebraska",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-10"
     },
     {
      "opp": "Penn State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "25-28"
     },
     {
      "opp": "Michigan St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-14"
     },
     {
      "opp": "Indiana",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-24"
     },
     {
      "opp": "Oregon",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "33-27"
     },
     {
      "opp": "",
@@ -10798,32 +10797,32 @@
     {
      "opp": "Arkansas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-10"
     },
     {
      "opp": "Texas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-34"
     },
     {
      "opp": "Georgia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-48"
     },
     {
      "opp": "Kentucky",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-14"
     },
     {
      "opp": "Oklahoma",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-34"
     },
     {
      "opp": "",
@@ -10902,8 +10901,8 @@
     {
      "opp": "Washington St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-20"
     },
     {
      "opp": "",
@@ -10914,25 +10913,25 @@
     {
      "opp": "Utah State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-13"
+    },
+    {
+     "opp": "Boise St",
+     "fcs": false,
+     "status": "Final",
+     "score": "22-20"
+    },
+    {
+     "opp": "Washington St",
+     "fcs": false,
+     "status": "Final",
+     "score": "14-20"
     },
     {
      "opp": "Boise St",
      "fcs": false,
      "status": "Scheduled",
-     "score": ""
-    },
-    {
-     "opp": "",
-     "fcs": false,
-     "status": "",
-     "score": ""
-    },
-    {
-     "opp": "",
-     "fcs": false,
-     "status": "",
      "score": ""
     },
     {
@@ -11006,32 +11005,32 @@
     {
      "opp": "Oregon St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-22"
     },
     {
      "opp": "Utah State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-17"
     },
     {
      "opp": "Texas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-37"
     },
     {
      "opp": "Colorado St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "49-42"
     },
     {
-     "opp": "TBD",
-     "fcs": true,
-     "status": "Scheduled",
-     "score": ""
+     "opp": "Oregon St",
+     "fcs": false,
+     "status": "Final",
+     "score": "10-38"
     },
     {
      "opp": "",
@@ -11116,26 +11115,26 @@
     {
      "opp": "Tennessee",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "6-34"
     },
     {
      "opp": "Florida",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-21"
     },
     {
      "opp": "Missouri",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-28"
     },
     {
      "opp": "Louisville",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-21"
     },
     {
      "opp": "",
@@ -11214,32 +11213,32 @@
     {
      "opp": "East Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "9-17"
     },
     {
      "opp": "Navy",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-42"
     },
     {
      "opp": "UAB",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-36"
     },
     {
      "opp": "Rice",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-31"
     },
     {
      "opp": "Memphis",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-31"
     },
     {
      "opp": "",
@@ -11324,26 +11323,26 @@
     {
      "opp": "Ohio",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-28"
     },
     {
      "opp": "W Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-42"
     },
     {
      "opp": "UMass",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-33"
     },
     {
      "opp": "Buffalo",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "9-17"
     },
     {
      "opp": "",
@@ -11422,32 +11421,32 @@
     {
      "opp": "Coastal",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-31"
     },
     {
      "opp": "App State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "39-23"
     },
     {
      "opp": "GA Southern",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-34"
     },
     {
      "opp": "Marshall",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-28"
     },
     {
      "opp": "Louisiana",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-40"
     },
     {
      "opp": "",
@@ -11526,32 +11525,32 @@
     {
      "opp": "Utah State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-31"
     },
     {
      "opp": "Boise St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-64"
     },
     {
      "opp": "Washington St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-73"
     },
     {
      "opp": "Fresno St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-49"
     },
     {
-     "opp": "TBD",
-     "fcs": true,
-     "status": "Scheduled",
-     "score": ""
+     "opp": "Boise St",
+     "fcs": false,
+     "status": "Final",
+     "score": "28-49"
     },
     {
      "opp": "",
@@ -11630,32 +11629,32 @@
     {
      "opp": "UNLV",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-31"
     },
     {
      "opp": "San Jos\u00e9 St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "19-30"
     },
     {
      "opp": "Nevada",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-28"
     },
     {
      "opp": "N Dakota St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "25-31"
     },
     {
      "opp": "UTEP",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-24"
     },
     {
      "opp": "",
@@ -11736,32 +11735,32 @@
     {
      "opp": "Arizona St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "27-20"
     },
     {
      "opp": "Utah",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-28"
     },
     {
      "opp": "Baylor",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-7"
     },
     {
      "opp": "Kansas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-29"
     },
     {
      "opp": "Cincinnati",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-10"
     },
     {
      "opp": "",
@@ -11846,26 +11845,26 @@
     {
      "opp": "South Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "9-17"
     },
     {
      "opp": "Tennessee",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-22"
     },
     {
      "opp": "Oklahoma",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-28"
     },
     {
      "opp": "Texas",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "6-16"
     },
     {
      "opp": "",
@@ -11944,8 +11943,8 @@
     {
      "opp": "NC State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-31"
     },
     {
      "opp": "",
@@ -11956,20 +11955,20 @@
     {
      "opp": "Virginia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-36"
     },
     {
      "opp": "Stanford",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-44"
     },
     {
      "opp": "Pitt",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-17"
     },
     {
      "opp": "",
@@ -12048,32 +12047,32 @@
     {
      "opp": "Florida St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "36-24"
     },
     {
      "opp": "Syracuse",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "18-13"
     },
     {
      "opp": "Georgia Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "6-20"
     },
     {
      "opp": "Duke",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-10"
     },
     {
      "opp": "South Carolina",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-17"
     },
     {
      "opp": "",
@@ -12152,32 +12151,32 @@
     {
      "opp": "Texas Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-34"
     },
     {
      "opp": "TCU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "29-28"
     },
     {
      "opp": "Utah",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "39-40"
     },
     {
      "opp": "Kansas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-28"
     },
     {
      "opp": "Arizona St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-21"
     },
     {
      "opp": "",
@@ -12256,32 +12255,32 @@
     {
      "opp": "Pitt",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "11-34"
     },
     {
      "opp": "Louisville",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-44"
     },
     {
      "opp": "Clemson",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-6"
     },
     {
      "opp": "Wake Forest",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "29-50"
     },
     {
      "opp": "Georgia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "0-63"
     },
     {
      "opp": "",
@@ -12366,26 +12365,26 @@
     {
      "opp": "SMU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-51"
     },
     {
      "opp": "Stanford",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "22-40"
     },
     {
      "opp": "Miami",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-28"
     },
     {
      "opp": "Virginia",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-37"
     },
     {
      "opp": "",
@@ -12464,32 +12463,32 @@
     {
      "opp": "Indiana",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-23"
     },
     {
      "opp": "UCLA",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-34"
     },
     {
      "opp": "Penn State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-42"
     },
     {
      "opp": "Northwestern",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-17"
     },
     {
      "opp": "Wisconsin",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "5-28"
     },
     {
      "opp": "",
@@ -12568,32 +12567,32 @@
     {
      "opp": "SMU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "30-27"
     },
     {
      "opp": "Clemson",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-18"
     },
     {
      "opp": "NC State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-31"
     },
     {
      "opp": "Boston College",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "15-27"
     },
     {
      "opp": "Notre Dame",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-52"
     },
     {
      "opp": "",
@@ -12678,26 +12677,26 @@
     {
      "opp": "Tulane",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "60-10"
     },
     {
      "opp": "FAU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-21"
     },
     {
      "opp": "Charlotte",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-14"
     },
     {
      "opp": "UTSA",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "22-28"
     },
     {
      "opp": "",
@@ -12776,32 +12775,32 @@
     {
      "opp": "Oregon",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-34"
     },
     {
      "opp": "Iowa",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-24"
     },
     {
      "opp": "Ohio State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "19-28"
     },
     {
      "opp": "Minnesota",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-20"
     },
     {
      "opp": "Illinois",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-17"
     },
     {
      "opp": "",
@@ -12880,32 +12879,32 @@
     {
      "opp": "Fresno St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "22-38"
     },
     {
      "opp": "Texas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-42"
     },
     {
      "opp": "Boise St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-46"
     },
     {
      "opp": "Utah State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-24"
     },
     {
-     "opp": "",
+     "opp": "Fresno St",
      "fcs": false,
-     "status": "",
-     "score": ""
+     "status": "Final",
+     "score": "38-10"
     },
     {
      "opp": "",
@@ -12984,8 +12983,8 @@
     {
      "opp": "Louisville",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-52"
     },
     {
      "opp": "",
@@ -12996,20 +12995,20 @@
     {
      "opp": "Virginia Tech",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "40-22"
     },
     {
      "opp": "California",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "44-28"
     },
     {
      "opp": "SMU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-34"
     },
     {
      "opp": "",
@@ -13088,8 +13087,8 @@
     {
      "opp": "Sacramento St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-31"
     },
     {
      "opp": "",
@@ -13100,20 +13099,20 @@
     {
      "opp": "Bowling Green",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-33"
     },
     {
      "opp": "Miami OH",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "3-20"
     },
     {
      "opp": "E Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "12-17"
     },
     {
      "opp": "",
@@ -13194,8 +13193,8 @@
     {
      "opp": "UTEP",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-7"
     },
     {
      "opp": "",
@@ -13206,25 +13205,25 @@
     {
      "opp": "Hawai'i",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-13"
     },
     {
      "opp": "N Illinois",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-25"
     },
     {
      "opp": "San Jos\u00e9 St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-31"
     },
     {
-     "opp": "",
+     "opp": "New Mexico",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -13298,20 +13297,20 @@
     {
      "opp": "Troy",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-24"
     },
     {
      "opp": "Southern Miss",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "54-23"
     },
     {
      "opp": "UConn",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "22-46"
     },
     {
      "opp": "",
@@ -13322,8 +13321,8 @@
     {
      "opp": "Coastal",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "66-10"
     },
     {
      "opp": "",
@@ -13402,8 +13401,8 @@
     {
      "opp": "Bowling Green",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-10"
     },
     {
      "opp": "",
@@ -13414,20 +13413,20 @@
     {
      "opp": "Akron",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-14"
     },
     {
      "opp": "E Michigan",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-27"
     },
     {
      "opp": "Miami OH",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-28"
     },
     {
      "opp": "",
@@ -13506,14 +13505,14 @@
     {
      "opp": "Notre Dame",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-35"
     },
     {
      "opp": "Temple",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-35"
     },
     {
      "opp": "",
@@ -13524,14 +13523,14 @@
     {
      "opp": "Memphis",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-34"
     },
     {
      "opp": "Charlotte",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-26"
     },
     {
      "opp": "",
@@ -13610,32 +13609,32 @@
     {
      "opp": "Temple",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-9"
     },
     {
      "opp": "South Florida",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-17"
     },
     {
      "opp": "Charlotte",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-16"
     },
     {
      "opp": "Army",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-6"
     },
     {
      "opp": "FAU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "16-42"
     },
     {
      "opp": "",
@@ -13714,37 +13713,37 @@
     {
      "opp": "San Jos\u00e9 St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "21-16"
     },
     {
      "opp": "Nevada",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-3"
     },
     {
      "opp": "UNLV",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-21"
     },
     {
      "opp": "Wyoming",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "24-17"
     },
     {
      "opp": "Air Force",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-19"
     },
     {
-     "opp": "",
+     "opp": "N Dakota St",
      "fcs": false,
-     "status": "",
+     "status": "Scheduled",
      "score": ""
     },
     {
@@ -13818,32 +13817,32 @@
     {
      "opp": "MTSU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "44-28"
     },
     {
      "opp": "Delaware",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "42-40"
     },
     {
      "opp": "Sam Houston",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "26-7"
     },
     {
      "opp": "FIU",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-24"
     },
     {
      "opp": "Western KY",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "35-31"
     },
     {
      "opp": "",
@@ -13922,32 +13921,32 @@
     {
      "opp": "GA Southern",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "3-19"
     },
     {
      "opp": "Georgia St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-39"
     },
     {
      "opp": "Marshall",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-16"
     },
     {
      "opp": "UL Monroe",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-16"
     },
     {
      "opp": "South Alabama",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "13-20"
     },
     {
      "opp": "",
@@ -14026,32 +14025,32 @@
     {
      "opp": "Boston College",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "47-2"
     },
     {
      "opp": "NC State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-3"
     },
     {
      "opp": "Miami",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "25-36"
     },
     {
      "opp": "Clemson",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-20"
     },
     {
      "opp": "Wake Forest",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-31"
     },
     {
      "opp": "",
@@ -14130,37 +14129,37 @@
     {
      "opp": "App State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "19-3"
     },
     {
      "opp": "Marshall",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "49-13"
     },
     {
      "opp": "Georgia St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "34-17"
     },
     {
      "opp": "Troy",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "45-7"
+    },
+    {
+     "opp": "Louisiana Tech",
+     "fcs": false,
+     "status": "Final",
+     "score": "41-3"
     },
     {
      "opp": "Louisiana Tech",
      "fcs": false,
      "status": "Scheduled",
-     "score": ""
-    },
-    {
-     "opp": "",
-     "fcs": false,
-     "status": "",
      "score": ""
     },
     {
@@ -14234,32 +14233,32 @@
     {
      "opp": "Oklahoma St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "51-49"
     },
     {
      "opp": "Baylor",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-42"
     },
     {
      "opp": "Cincinnati",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "41-13"
     },
     {
      "opp": "UCF",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-48"
     },
     {
      "opp": "Kansas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "38-20"
     },
     {
      "opp": "",
@@ -14338,8 +14337,8 @@
     {
      "opp": "San Diego St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "20-26"
     },
     {
      "opp": "",
@@ -14350,20 +14349,20 @@
     {
      "opp": "Colorado St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "73-7"
     },
     {
      "opp": "Texas St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-42"
     },
     {
-     "opp": "TBD",
-     "fcs": true,
-     "status": "Scheduled",
-     "score": ""
+     "opp": "San Diego St",
+     "fcs": false,
+     "status": "Final",
+     "score": "20-14"
     },
     {
      "opp": "",
@@ -14442,32 +14441,32 @@
     {
      "opp": "Kennesaw St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "28-44"
     },
     {
      "opp": "Western KY",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "51-42"
     },
     {
      "opp": "Liberty",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "23-28"
     },
     {
      "opp": "Sam Houston",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "31-28"
     },
     {
      "opp": "New Mexico St",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "49-35"
     },
     {
      "opp": "",
@@ -14546,32 +14545,32 @@
     {
      "opp": "Penn State",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "17-31"
     },
     {
      "opp": "Maryland",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "29-34"
     },
     {
      "opp": "Iowa",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "7-28"
     },
     {
      "opp": "Wisconsin",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "10-42"
     },
     {
      "opp": "Indiana",
      "fcs": false,
-     "status": "Scheduled",
-     "score": ""
+     "status": "Final",
+     "score": "14-41"
     },
     {
      "opp": "",
