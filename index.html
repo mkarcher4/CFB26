@@ -578,7 +578,7 @@ function normalizeTeamName(s){
 // login / manual.json). Week 14 also has no $10 weekly prize.
 const UNSCORED_WEEKS = new Set([14]);
 function weekIsScored(wi){ return !UNSCORED_WEEKS.has(wi); }
-function weekLabel(wi){ return WEEKS[wi] + (weekIsScored(wi) ? '' : ' (championship games)'); }
+function weekLabel(wi){ return WEEKS[wi] + (weekIsScored(wi) ? '' : ' (Conference Championship Games)'); }
 
 // Wins / FCS-losses derived from completed games in schedState -- Rule: 1 pt per win, -1 pt per loss to an FCS opponent.
 function getAutoRecord(person, idx){
