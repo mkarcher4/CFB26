@@ -376,7 +376,7 @@ const FIELD_GROUPS = [
   { label: "Regular Season", fields: [
     { key:"hcFired", label:"HC fired in-season", pts:-1, type:"bool" },
   ]},
-  { label:"End of Regular Season", fields:[
+  { label:"Bowls & Heisman", fields:[
     { key:"bowlEligible", label:"Bowl eligible (6+ wins)", pts:2, type:"bool" },
     { key:"bowlAppearance", label:"Bowl appearance", pts:1, type:"bool" },
     { key:"heisman", label:"Heisman winner", pts:1, type:"bool" },
@@ -784,7 +784,7 @@ function weekWinnerInfo(weekIdx){
 // postseason. Regular + Postseason always equals the full-season total in the main Standings.
 const REGULAR_SEASON_LAST_WEEK = 15; // WEEKS index -- "Week 15"; index 16 is "Postseason"
 const WEEKLY_PRIZE_FIRST_WEEK = 1; // WEEKS index -- the $10 weekly prize starts at "Week 1"; Week 0 (index 0) doesn't count
-const POSTSEASON_FIELD_GROUP_LABELS = new Set(["End of Regular Season", "Championship Games", "Bowls / Playoff"]);
+const POSTSEASON_FIELD_GROUP_LABELS = new Set(["Bowls & Heisman", "Championship Games", "Bowls / Playoff"]);
 
 function teamScoreRegularSeason(person, idx){
   const stats = state[person][idx];
