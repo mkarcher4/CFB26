@@ -300,6 +300,10 @@
   .leader-chip .lc-lbl{ font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--steel); }
   .leader-chip .mono{ color:var(--amber); }
 
+  .commish-btn{ width:32px; height:32px; padding:0; display:inline-flex; align-items:center; justify-content:center; flex:none;
+    border-radius:16px; border:1px solid rgba(255,255,255,.22); background:transparent; color:rgba(255,255,255,.75); cursor:pointer; }
+  .commish-btn.unlocked{ border-color:var(--amber); color:var(--amber); background:rgba(242,169,59,.12); }
+
   /* Bottom tab bar on phones */
   .nav{
     position:fixed; left:0; right:0; bottom:0; z-index:25; display:flex; margin:0; gap:0;
@@ -351,6 +355,7 @@
       <button type="button" class="" data-view="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><span>Rules</span></button>
     </nav>
     <div class="leader-chip" title="League leader"><span class="lc-lbl">Leader</span><span class="mono" id="leaderReadout">&mdash;</span></div>
+    <button class="commish-btn" id="commishBtn" type="button" aria-label="Commissioner login" title="Commissioner"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm8.1 4.6-1.6-.4a6.9 6.9 0 0 1-.6 1.5l.9 1.4-1.4 1.4-1.4-.9c-.5.3-1 .5-1.5.6l-.4 1.6h-2l-.4-1.6a6.9 6.9 0 0 1-1.5-.6l-1.4.9-1.4-1.4.9-1.4a6.9 6.9 0 0 1-.6-1.5l-1.6-.4v-2l1.6-.4c.1-.5.3-1 .6-1.5l-.9-1.4 1.4-1.4 1.4.9c.5-.3 1-.5 1.5-.6l.4-1.6h2l.4 1.6c.5.1 1 .3 1.5.6l1.4-.9 1.4 1.4-.9 1.4c.3.5.5 1 .6 1.5l1.6.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
   </header>
 
   <div class="wrap">
@@ -440,7 +445,7 @@ let draftRecapSortCol = "globalPick";
 let draftRecapSortDir = "asc";
 
 // Commissioner gate for the Rosters tab. Change this PIN to whatever you like.
-const COMMISSIONER_PIN = "gridiron26";
+const COMMISSIONER_PIN = "2027";
 let commissionerUnlocked = false;
 
 // Map of lowercase team name -> [{person, idx}] for every drafted team (handles duplicates like Charlotte/UMass)
@@ -1299,11 +1304,11 @@ function renderRosters(){
   html += `</select>`;
 
   html += `<div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-    <button class="jersey display" id="commissionerBtn" style="cursor:pointer; ${commissionerUnlocked?'border-color:var(--amber); color:var(--amber);':''}">${commissionerUnlocked ? '\u{1F513} Commissioner Mode — Lock' : '\u{1F512} Commissioner Login'}</button>
+    ${commissionerUnlocked ? `<span style="font-size:12px; color:var(--amber);">Commissioner mode is on. Tap the gear to lock.</span>` : ''}
     ${commissionerUnlocked ? `<button class="jersey display" id="downloadManualBtn" style="cursor:pointer;">Download manual.json</button>` : ''}
   </div>`;
   if(!commissionerUnlocked){
-    html += `<div style="font-size:11px; color:var(--steel); margin:-6px 0 14px;">Manual scoring fields are locked. Only the Commissioner can edit them.</div>`;
+    html += `<div style="font-size:11px; color:var(--steel); margin:-6px 0 14px;">Manual scoring fields are locked. Only the Commissioner can edit them (gear icon, top right).</div>`;
   } else {
     html += `<div style="font-size:11px; color:var(--steel); margin:-6px 0 14px;">Edits here only apply in your browser until you download manual.json and commit it to the repo -- that's what publishes the change for everyone else.</div>`;
   }
@@ -1368,24 +1373,6 @@ function renderRosters(){
     renderRosters();
   });
 
-  const commissionerBtn = document.getElementById('commissionerBtn');
-  if(commissionerBtn){
-    commissionerBtn.addEventListener('click', ()=>{
-      if(commissionerUnlocked){
-        commissionerUnlocked = false;
-        renderRosters();
-      } else {
-        const pin = prompt('Enter Commissioner PIN:');
-        if(pin === null) return;
-        if(pin === COMMISSIONER_PIN){
-          commissionerUnlocked = true;
-          renderRosters();
-        } else {
-          alert('Incorrect PIN.');
-        }
-      }
-    });
-  }
   const downloadManualBtn = document.getElementById('downloadManualBtn');
   if(downloadManualBtn) downloadManualBtn.addEventListener('click', downloadManualJson);
 
@@ -1732,6 +1719,25 @@ function switchView(view){
 
 document.querySelectorAll('.nav button').forEach(btn=>{
   btn.addEventListener('click', ()=>switchView(btn.dataset.view));
+});
+
+const commishBtn = document.getElementById('commishBtn');
+function syncCommishBtn(){
+  commishBtn.classList.toggle('unlocked', commissionerUnlocked);
+  commishBtn.title = commissionerUnlocked ? 'Commissioner mode on (tap to lock)' : 'Commissioner login';
+  commishBtn.setAttribute('aria-label', commishBtn.title);
+}
+commishBtn.addEventListener('click', ()=>{
+  if(commissionerUnlocked){
+    commissionerUnlocked = false;
+  } else {
+    const pin = prompt('Enter Commissioner PIN:');
+    if(pin === null) return;
+    if(pin !== COMMISSIONER_PIN){ alert('Incorrect PIN.'); return; }
+    commissionerUnlocked = true;
+  }
+  syncCommishBtn();
+  switchView(commissionerUnlocked ? 'rosters' : currentView);
 });
 
 (async function init(){
