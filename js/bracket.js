@@ -70,19 +70,20 @@ const BR_IDS = { 'alabama':333,'arizona':12,'arizona state':9,'arkansas':8,'army
 // ---------- where each game is played (2026-27 CFP) ----------
 const BR_CAMPUS = { 'texas':'Texas Memorial Stadium, Austin','tennessee':'Neyland Stadium, Knoxville','miami':'Hard Rock Stadium, Miami Gardens','miami fl':'Hard Rock Stadium, Miami Gardens','byu':'LaVell Edwards Stadium, Provo','georgia':'Sanford Stadium, Athens','utah':'Rice-Eccles Stadium, Salt Lake City','notre dame':'Notre Dame Stadium, South Bend','wake forest':'Allegacy Federal Credit Union Stadium, Winston-Salem','indiana':'Memorial Stadium, Bloomington','texas tech':'Jones AT&T Stadium, Lubbock','iowa':'Kinnick Stadium, Iowa City','boise state':'Albertsons Stadium, Boise' };
 const BR_SITES = {
-  q1: ['Peach Bowl · Jan 1', 'Mercedes-Benz Stadium, Atlanta'],
-  q2: ['Rose Bowl · Jan 1', 'Rose Bowl, Pasadena'],
-  q3: ['Fiesta Bowl · Dec 30', 'State Farm Stadium, Glendale'],
-  q4: ['Cotton Bowl · Jan 1', 'AT&T Stadium, Arlington'],
-  s1: ['Orange Bowl · Jan 14', 'Hard Rock Stadium, Miami Gardens'],
-  s2: ['Sugar Bowl · Jan 15', 'Caesars Superdome, New Orleans'],
-  nc: ['Championship · Jan 25', 'Allegiant Stadium, Las Vegas'],
+  q1: ['Peach Bowl · Jan 1 · time TBA', 'Mercedes-Benz Stadium, Atlanta'],
+  q2: ['Rose Bowl · Jan 1 · 8 PM', 'Rose Bowl, Pasadena'],
+  q3: ['Fiesta Bowl · Dec 30 · 7:30 PM', 'State Farm Stadium, Glendale'],
+  q4: ['Cotton Bowl · Jan 1 · time TBA', 'AT&T Stadium, Arlington'],
+  s1: ['Orange Bowl · Jan 14 · 7:30 PM', 'Hard Rock Stadium, Miami Gardens'],
+  s2: ['Sugar Bowl · Jan 15 · 7:30 PM', 'Caesars Superdome, New Orleans'],
+  nc: ['Jan 25 · 7:30 PM', 'Allegiant Stadium, Las Vegas'],
 };
+const BR_R1_TIMES = { r1d: 'Fri Dec 18 · 8 PM', r1b: 'Sat Dec 19 · Noon', r1a: 'Sat Dec 19 · 3:30 PM', r1c: 'Sat Dec 19 · 7:30 PM' };
 function brVenueHtml(g) {
   let a, b;
   if (g.round === 'R1') {
     const host = brNorm(brTeam(Math.min(g.a.seed, g.b.seed))).replace(/[()]/g, '');
-    a = 'First Round · Dec 18-19'; b = BR_CAMPUS[host] || `Campus of the No. ${Math.min(g.a.seed, g.b.seed)} seed`;
+    a = BR_R1_TIMES[g.id] || 'Dec 18-19'; b = BR_CAMPUS[host] || `Campus of the No. ${Math.min(g.a.seed, g.b.seed)} seed`;
   } else if (BR_SITES[g.id]) [a, b] = BR_SITES[g.id];
   else return '';
   return `<div class="bk-venue"><b>${a}</b><span>${b}</span></div>`;
@@ -285,7 +286,7 @@ function brBracketGraphic(winners, opts = {}) {
   const champ = winners.nc != null ? `<div class="bk-champ" style="grid-column:4;grid-row:7 / span 2"><span>${opts.champLabel || 'Champion'}</span><b>${brEsc(brTeam(winners.nc))}</b></div>` : '';
   return h + champ + '</div></div>';
 }
-const brNote = () => (BRL.err ? `Logos unavailable: ${BRL.err}. ` : '') + 'Seeds 1-4 have a bye into the quarterfinals. Swipe sideways on a phone to see every round.';
+const brNote = () => (BRL.err ? `Logos unavailable: ${BRL.err}. ` : '') + 'All times ET. Seeds 1-4 have a bye into the quarterfinals. Swipe sideways on a phone to see every round.';
 
 function brOfficialHtml() {
   const st = BR.state;
