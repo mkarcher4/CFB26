@@ -3,7 +3,18 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const DB_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.POSTGRES_PRISMA_URL;
+// The Neon integration normally sets DATABASE_URL / POSTGRES_URL, but a custom prefix
+// (e.g. STORAGE_URL) is possible, so fall back to any pooled postgres:// connection string.
+function findDbUrl() {
+  const env = process.env;
+  const direct = env.DATABASE_URL || env.POSTGRES_URL || env.POSTGRES_PRISMA_URL;
+  if (direct) return direct;
+  const isPg = (v) => /^postgres(ql)?:\/\//.test(v || '');
+  const names = Object.keys(env).filter((k) => isPg(env[k]));
+  const pick = names.find((k) => !/UNPOOLED|NON_POOLING/.test(k)) || names[0];
+  return pick ? env[pick] : undefined;
+}
+const DB_URL = findDbUrl();
 
 export const usingDb = !!DB_URL;
 // On Vercel without a database, memory would be per-instance and silently lose data.
