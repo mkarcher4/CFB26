@@ -84,9 +84,8 @@ function bwMineHtml() {
   const st = BW.state, n = st.games.length;
   if (!BW.verified) {
     return `<div class="card br-card"><div class="br-h">Sign in to pick</div>
-      <p class="br-note">Use your name and the same personal code as the bracket.</p>
+      <p class="br-note">Choose your name to make your picks.</p>
       <select class="sched-week-select" id="bwCoach"><option value="">Choose your name</option>${PEOPLE.map((p) => `<option ${BW.coach === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
-      <input class="br-input" id="bwCode" inputmode="numeric" autocomplete="off" placeholder="Personal code" value="${bwEsc(BW.code)}">
       <button class="br-btn primary" id="bwStart">Continue</button></div>`;
   }
   const entries = Object.entries(BW.draft);
@@ -178,8 +177,8 @@ function bwWire(el) {
   on('#bwRefresh', async () => { await bwLoad(); bwDraw(); });
   on('#bwRetry', async () => { await bwLoad(); bwDraw(); });
   on('#bwStart', async () => {
-    const coach = q('#bwCoach').value, code = q('#bwCode').value.trim();
-    if (!coach || !code) { BW.msg = 'Pick your name and enter your code.'; return bwDraw(); }
+    const coach = q('#bwCoach').value, code = '';
+    if (!coach) { BW.msg = 'Pick your name.'; return bwDraw(); }
     try {
       const j = await bwApi({ action: 'mine', coach, code });
       BW.coach = coach; BW.code = code; BW.verified = true; BW.saved = j.picks || {}; BW.draft = JSON.parse(JSON.stringify(BW.saved)); BW.msg = '';

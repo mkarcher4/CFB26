@@ -91,9 +91,7 @@ export default async function handler(req, res) {
     if (b.action === 'verify' || b.action === 'submit') {
       const coach = String(b.coach || '');
       if (!COACHES.includes(coach)) return fail(res, 400, 'Unknown coach');
-      const codes = (await store.get(K.codes)) || {};
-      if (!codes[coach]) return fail(res, 403, 'The commissioner has not issued personal codes yet.');
-      if (String(b.code || '').trim() !== codes[coach]) return fail(res, 401, 'Wrong code');
+      // Personal codes are no longer required: coaches just pick their name. One submission per coach is still enforced below.
       const existing = await store.get(K.sub(coach));
       if (b.action === 'verify') return send(res, 200, { ok: true, submission: existing || null });
 

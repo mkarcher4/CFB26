@@ -166,9 +166,8 @@ function brMineHtml() {
   const st = BR.state, C = BR.C, cfg = st.config;
   if (!BR.coach || BR.submission === undefined || !BR.verified) {
     return `<div class="card br-card"><div class="br-h">Sign in to pick</div>
-      <p class="br-note">Choose your name and enter the personal code the commissioner gave you.</p>
+      <p class="br-note">Choose your name to make or view your bracket. You get one submission.</p>
       <select class="sched-week-select" id="brCoach"><option value="">Choose your name</option>${PEOPLE.map((p) => `<option ${BR.coach === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
-      <input class="br-input" id="brCode" inputmode="numeric" autocomplete="off" placeholder="Personal code" value="${brEsc(BR.code)}">
       <button class="br-btn primary" id="brStart">Continue</button></div>`;
   }
   if (BR.submission) {
@@ -285,7 +284,7 @@ function brAdminHtml() {
     const btn = (s) => s == null ? `<span class="br-team empty">TBD</span>` : `<button class="br-team pick ${st.results[g.id] === s ? 'picked' : ''}" data-adgame="${g.id}" data-adwin="${s}"><span class="br-seed">${s}</span>${brEsc(brTeam(s))}</button>`;
     h += `<div class="br-game">${btn(a)}${btn(b)}</div>`;
   });
-  h += `</div><div class="card br-card"><div class="br-h">Personal codes</div><p class="br-note">Each coach needs their code to submit. Text each person their own code.</p>`;
+  h += `</div><div class="card br-card"><div class="br-h">Personal codes</div><p class="br-note">Codes are no longer required to sign in or submit; coaches just pick their name.</p>`;
   if (BR.codes) {
     h += PEOPLE.map((p) => `<div class="br-row"><span>${p}</span><b class="mono">${BR.codes[p] || '&ndash;'}</b></div>`).join('');
   }
@@ -307,10 +306,10 @@ function brWire(el) {
   el.querySelectorAll('[data-brtab]').forEach((b) => b.onclick = () => { BR.tab = b.dataset.brtab; BR.msg = ''; BR.confirming = false; brDraw(); });
   on('#brRefresh', async () => { await brLoad(); brDraw(); });
   on('#brStart', async () => {
-    const coach = q('#brCoach').value, code = q('#brCode').value.trim();
-    if (!coach || !code) { BR.msg = 'Pick your name and enter your code.'; return brDraw(); }
-    BR.coach = coach; BR.code = code;
-    try { const j = await brApi({ action: 'verify', coach, code }); BR.verified = true; BR.submission = j.submission; brLoadDraft(); BR.msg = ''; try { localStorage.setItem('cfb26-bracket-coach', coach); } catch {} }
+    const coach = q('#brCoach').value;
+    if (!coach) { BR.msg = 'Pick your name.'; return brDraw(); }
+    BR.coach = coach; BR.code = '';
+    try { const j = await brApi({ action: 'verify', coach }); BR.verified = true; BR.submission = j.submission; brLoadDraft(); BR.msg = ''; try { localStorage.setItem('cfb26-bracket-coach', coach); } catch {} }
     catch (e) { BR.verified = false; BR.msg = e.message; }
     brDraw();
   });

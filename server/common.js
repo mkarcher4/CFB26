@@ -24,8 +24,6 @@ export async function readBody(req) {
 // Returns an error [status, message] or null when the coach + code are valid.
 export async function checkCoach(coach, code) {
   if (!COACHES.includes(coach)) return [400, 'Unknown coach'];
-  const codes = (await store.get(CODES_KEY)) || {};
-  if (!codes[coach]) return [403, 'The commissioner has not issued personal codes yet.'];
-  if (String(code || '').trim() !== codes[coach]) return [401, 'Wrong code'];
+  // Personal codes are no longer required; the coach name is enough.
   return null;
 }
