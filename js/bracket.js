@@ -38,20 +38,32 @@ const brNorm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9 ()]/g, '')
 async function brLoadLogos() {
   if (BRL.tried) return; BRL.tried = true;
   try {
-    const c = JSON.parse(localStorage.getItem('cfb26-logos') || 'null');
+    const c = JSON.parse(localStorage.getItem('cfb26-logos2') || 'null');
     if (c && Date.now() - c.t < 7 * 864e5 && c.list && c.list.length) { BRL.map = c.list; return; }
   } catch {}
-  try {
-    const res = await fetch('https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=500&groups=80');
-    if (!res.ok) return;
-    const j = await res.json();
-    const teams = ((j.sports || [])[0] || { leagues: [{}] }).leagues[0].teams || [];
-    const list = teams.map((x) => x.team).filter((t) => t && t.logos && t.logos[0]).map((t) => ({
-      logo: t.logos[0].href.replace('http://', 'https://'),
-      keys: [t.location, t.shortDisplayName, t.abbreviation, t.displayName, t.name].map(brNorm).filter(Boolean),
-    }));
-    if (list.length) { BRL.map = list; try { localStorage.setItem('cfb26-logos', JSON.stringify({ t: Date.now(), list })); } catch {} if (BR.state) brDraw(); }
-  } catch {}
+  const base = 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/';
+  const urls = [base + 'teams?limit=1000', base + 'teams?groups=80&limit=500'];
+  const found = {};
+  for (const u of urls) {
+    try {
+      const res = await fetch(u);
+      if (!res.ok) { BRL.err = `ESPN ${res.status}`; continue; }
+      const j = await res.json();
+      const raw = [];
+      const walk = (n) => { if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(walk); if (n.team && typeof n.team === 'object' && (n.team.location || n.team.displayName)) raw.push(n.team); else Object.values(n).forEach(walk); };
+      walk(j);
+      raw.forEach((t) => {
+        const href = (t.logos && t.logos[0] && t.logos[0].href) || t.logo || (t.id ? `https://a.espncdn.com/i/teamlogos/ncaa/500/${t.id}.png` : '');
+        if (!href) return;
+        found[t.id || t.displayName] = { logo: href.replace('http://', 'https://'), keys: [t.location, t.shortDisplayName, t.abbreviation, t.displayName, t.name].map(brNorm).filter(Boolean) };
+      });
+      if (Object.keys(found).length) break;
+      BRL.err = 'ESPN returned no teams';
+    } catch (e) { BRL.err = 'browser could not reach ESPN'; }
+  }
+  const list = Object.values(found);
+  if (list.length) { BRL.map = list; BRL.err = ''; try { localStorage.setItem('cfb26-logos2', JSON.stringify({ t: Date.now(), list })); } catch {} }
+  if (BR.state) brDraw();
 }
 function brLogo(name) {
   const n = brNorm(name); if (!n || !BRL.map) return '';
@@ -164,7 +176,7 @@ function brMineHtml() {
     return `<div class="card br-card"><div class="br-h">${brEsc(BR.coach)}'s bracket <span class="br-lock">submitted</span></div>
       <div class="br-sum"><div><b>${sc.earned}</b><span>points</span></div><div><b>${sc.possible}</b><span>possible</span></div><div><b>${sc.max}</b><span>max</span></div></div>
       <p class="br-note">Submitted ${brEsc(new Date(BR.submission.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}. Tiebreaker (title game total points): ${BR.submission.tiebreaker ?? 'none'}.</p>
-      ${brBracketGraphic(BR.submission.picks, { mode: 'view', status: sc.status, points: brPoints(), champLabel: 'Your champion' })}<p class="br-note">${BK_NOTE}</p>
+      ${brBracketGraphic(BR.submission.picks, { mode: 'view', status: sc.status, points: brPoints(), champLabel: 'Your champion' })}<p class="br-note">${brNote()}</p>
       <button class="br-btn" id="brSignOut">Not you? Switch coach</button></div>`;
   }
   if (st.closed) return `<div class="card br-card"><div class="br-h">Picks are closed</div><p class="br-note">You did not submit a bracket before picks closed.</p><button class="br-btn" id="brSignOut">Switch coach</button></div>`;
@@ -172,7 +184,7 @@ function brMineHtml() {
   const picked = Object.keys(BR.draft).length;
   let h = `<div class="card br-card"><div class="br-h">${brEsc(BR.coach)}: pick your bracket <span class="br-lock">${picked}/11</span></div>
     <p class="br-note">Tap a team to advance it into the next round. Points per correct pick: ${C.ROUNDS.map((r) => r.label.replace('National ', '') + ' ' + brPoints()[r.key]).join(', ')}. Max ${C.MAX_POINTS(brPoints())}.</p>`;
-  h += brBracketGraphic(BR.draft, { mode: 'pick', points: brPoints(), champLabel: 'Your champion' }) + `<p class="br-note">${BK_NOTE}</p>`;
+  h += brBracketGraphic(BR.draft, { mode: 'pick', points: brPoints(), champLabel: 'Your champion' }) + `<p class="br-note">${brNote()}</p>`;
   h += `<div class="br-round"><div class="br-round-h"><span>Tiebreaker</span></div>
     <label class="br-note" for="brTb">Total combined points scored in the National Championship game (used only to break ties).</label>
     <input class="br-input" id="brTb" inputmode="numeric" placeholder="e.g. 52" value="${brEsc(BR.tb)}"></div>`;
@@ -247,11 +259,11 @@ function brBracketGraphic(winners, opts = {}) {
   const champ = winners.nc != null ? `<div class="bk-champ" style="grid-column:4;grid-row:7 / span 2"><span>${opts.champLabel || 'Champion'}</span><b>${brEsc(brTeam(winners.nc))}</b></div>` : '';
   return h + champ + '</div></div>';
 }
-const BK_NOTE = 'Seeds 1-4 have a bye into the quarterfinals. Swipe sideways on a phone to see every round.';
+const brNote = () => (BRL.err ? `Logos unavailable: ${BRL.err}. ` : '') + 'Seeds 1-4 have a bye into the quarterfinals. Swipe sideways on a phone to see every round.';
 
 function brOfficialHtml() {
   const st = BR.state;
-  return `<div class="card br-card"><div class="br-h">Playoff bracket</div>${brBracketGraphic(st.results)}<p class="br-note">${BK_NOTE} Winners fill in automatically as games finish.</p></div>`;
+  return `<div class="card br-card"><div class="br-h">Playoff bracket</div>${brBracketGraphic(st.results)}<p class="br-note">${brNote()} Winners fill in automatically as games finish.</p></div>`;
 }
 
 function brAdminHtml() {
