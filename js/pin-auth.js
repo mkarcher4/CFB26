@@ -12,12 +12,12 @@ const PinAuth = {
     const e = PinAuth.esc, coach = st.coach;
     if (st.stage === 'enter') return `<div class="card br-card"><div class="br-h">Welcome back, ${e(coach)}</div>
       <p class="br-note">Enter the PIN you created.</p>
-      <input class="br-input" id="${p}Pin" type="password" inputmode="text" autocomplete="off" maxlength="12" placeholder="Your PIN">
+      <input class="br-input" id="${p}Pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" placeholder="Your PIN">
       <button class="br-btn primary" id="${p}Login">Sign in</button> <button class="br-btn" id="${p}Back">Not ${e(coach)}?</button></div>`;
     if (st.stage === 'create') return `<div class="card br-card"><div class="br-h">${e(coach)}: create your PIN</div>
-      <p class="br-note">First time here. Make a PIN of 4-12 letters or numbers. You can only create it once, and you'll use it to view and edit your picks. The commissioner can see it, so don't reuse a PIN from anywhere else.</p>
-      <input class="br-input" id="${p}NewPin" type="password" autocomplete="off" maxlength="12" placeholder="Create a PIN">
-      <input class="br-input" id="${p}NewPin2" type="password" autocomplete="off" maxlength="12" placeholder="Re-enter your PIN">
+      <p class="br-note">First time here. Make a 4-digit PIN. You can only create it once, and you'll use it to view and edit your picks. The commissioner can see it, so don't reuse a PIN from anywhere else.</p>
+      <input class="br-input" id="${p}NewPin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" placeholder="Create a PIN">
+      <input class="br-input" id="${p}NewPin2" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="4" placeholder="Re-enter your PIN">
       <button class="br-btn primary" id="${p}Create">Create PIN &amp; continue</button> <button class="br-btn" id="${p}Back">Not ${e(coach)}?</button></div>`;
     return `<div class="card br-card"><div class="br-h">Sign in to pick</div>
       <p class="br-note">${intro}</p>
@@ -44,7 +44,7 @@ const PinAuth = {
     }));
     on('Create', () => run(async () => {
       const a = q('#' + p + 'NewPin').value.trim(), b = q('#' + p + 'NewPin2').value.trim();
-      if (!/^[A-Za-z0-9]{4,12}$/.test(a)) throw new Error('PIN must be 4-12 letters or numbers.');
+      if (!/^[0-9]{4}$/.test(a)) throw new Error('PIN must be exactly 4 digits.');
       if (a !== b) throw new Error('The two PINs do not match.');
       await api({ action: 'createPin', coach: st.coach, pin: a });
       await signIn(st.coach, a); PinAuth.save(st.coach, a);

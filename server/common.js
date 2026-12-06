@@ -23,7 +23,7 @@ export async function readBody(req) {
 
 // ---- coach PINs: each coach creates their own PIN once (shared by the Bracket and Bowls tabs) ----
 export const pinKey = (coach) => `cfb:pin:${coach}`;
-export const PIN_RE = /^[A-Za-z0-9]{4,12}$/;
+export const PIN_RE = /^[0-9]{4}$/;
 
 export async function getPins() {
   const vals = await store.mget(COACHES.map(pinKey));
@@ -47,7 +47,7 @@ export async function handlePin(b, res) {
   if (!COACHES.includes(coach)) { fail(res, 400, 'Unknown coach'); return true; }
   if (b.action === 'pinStatus') { send(res, 200, { ok: true, hasPin: !!(await store.get(pinKey(coach))) }); return true; }
   const pin = String(b.pin ?? '').trim();
-  if (!PIN_RE.test(pin)) { fail(res, 400, 'PIN must be 4-12 letters or numbers'); return true; }
+  if (!PIN_RE.test(pin)) { fail(res, 400, 'PIN must be exactly 4 digits'); return true; }
   const ok = await store.setIfAbsent(pinKey(coach), { pin, ts: Date.now() });
   if (!ok) { fail(res, 409, 'A PIN has already been created for this coach. Enter it to sign in, or ask the commissioner to reset it.'); return true; }
   send(res, 200, { ok: true });
