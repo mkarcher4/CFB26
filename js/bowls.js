@@ -2,6 +2,7 @@
 const BW = { C: null, state: null, tab: 'mine', coach: '', code: '', stage: 'pick', verified: false, draft: {}, saved: {}, msg: '', error: '', busy: false, lastIngest: 0 };
 const bwEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const bwTime = (iso) => new Date(iso).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
+const bwClock = (iso) => new Date(iso).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
 const bwDay = (iso) => new Date(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
 
 async function bwApi(body) {
@@ -66,6 +67,7 @@ function bwDraw() {
   else if (BW.tab === 'games') h += bwGamesHtml();
   else if (BW.tab === 'standings') h += bwStandingsHtml();
   else h += bwAdminHtml();
+  if (!n && !BW.verified && !commissionerUnlocked) h += PinAuth.html('bw', BW, 'Sign in so the app can load the bowl schedule from ESPN on your device.');
   if (!n && commissionerUnlocked) h += bwAdminHtml();
   el.innerHTML = h;
   bwWire(el);
@@ -77,12 +79,14 @@ function bwResultBadge(g, pick) {
   if (g.completed && g.winner) return pick.team === g.winner ? `<span class="br-badge ok">+${pick.conf * BW.C.POINTS_PER_CONF}</span>` : '<span class="br-badge bad">&#10005;</span>';
   return '';
 }
+// "7:30 PM ET · Camping World Stadium, Orlando, FL · ESPN"
+function bwWhere(g) { return [bwClock(g.date), [g.venue, g.city].filter(Boolean).join(', '), g.tv].filter(Boolean).join(' · '); }
 function bwStatus(g) {
   const sc = g.teams.map((t) => t.score).every((x) => x != null) && g.state !== 'pre' ? ` ${g.teams[0].abbr || g.teams[0].name} ${g.teams[0].score}, ${g.teams[1].abbr || g.teams[1].name} ${g.teams[1].score}` : '';
   if (g.void) return 'Canceled / postponed';
   if (g.completed) return 'Final.' + sc;
   if (g.state === 'in') return 'Live.' + sc;
-  return bwTime(g.date) + (g.venue ? ' · ' + g.venue : '');
+  return bwWhere(g);
 }
 
 function bwMineHtml() {
@@ -93,23 +97,21 @@ function bwMineHtml() {
   const complete = entries.filter(([, p]) => p.team && p.conf).length;
   const dirty = JSON.stringify(BW.draft) !== JSON.stringify(BW.saved);
   let h = `<div class="card br-card"><div class="br-h">${bwEsc(BW.coach)}'s picks <span class="br-lock">${complete}/${n} picked</span></div>
-    <p class="br-note">Pick a winner, then choose a confidence number. Choosing a number someone else on your card already has swaps the two. Unsaved changes are lost if you leave, so tap Save.</p>`;
+    <p class="br-note">Pick a winner, then choose a confidence number. Each number can be used once, so a number you've already used disappears from the other games' lists. To move it, clear it from its game first (choose Confidence). Unsaved changes are lost if you leave, so tap Save.</p>`;
   for (const [day, games] of bwGroups(st.games)) {
     h += `<div class="br-round"><div class="br-round-h"><span>${day}</span></div>`;
     games.forEach((g) => {
       const p = BW.draft[g.id] || {};
       const locked = g.locked;
-      h += `<div class="bw-game"><div class="bw-meta"><b>${bwEsc(g.name)}</b><span>${bwEsc(bwStatus(g))}</span></div>`;
+      h += `<div class="bw-game"><div class="bw-meta"><b>${bwEsc(g.name)}</b><span>${bwEsc(bwStatus(g))}</span>${g.completed || g.state === 'in' || g.void ? `<span>${bwEsc(bwWhere(g))}</span>` : ''}</div>`;
       if (!g.ready) { h += `<div class="br-note">Matchup not set yet.</div></div>`; return; }
       h += `<div class="br-game">${g.teams.map((t) => `<${locked ? 'div' : 'button'} class="br-team ${locked ? '' : 'pick'} ${p.team === t.id ? 'picked' + (g.completed && g.winner ? (g.winner === t.id ? ' right' : ' wrong') : '') : ''}" ${locked ? '' : `data-bwgame="${g.id}" data-bwteam="${t.id}"`}>${bwEsc(t.name)}</${locked ? 'div' : 'button'}>`).join('')}</div>`;
       if (locked) h += `<div class="bw-conf"><span class="br-note">${p.team ? 'Locked at kickoff: confidence ' + p.conf : 'Locked. You did not pick this game.'}</span> ${bwResultBadge(g, p)}</div>`;
       else {
+        // Only numbers not already used on another game (a number you picked elsewhere is hidden here).
+        const taken = new Set(Object.entries(BW.draft).filter(([id, q]) => id !== g.id && q.conf).map(([, q]) => q.conf));
         const opts = ['<option value="">Confidence</option>'];
-        for (let i = 1; i <= n; i++) {
-          const other = Object.entries(BW.draft).find(([id, q]) => q.conf === i && id !== g.id);
-          const lockedUse = other && BW.state.games.find((x) => x.id === other[0] && x.locked);
-          opts.push(`<option value="${i}" ${p.conf === i ? 'selected' : ''} ${lockedUse ? 'disabled' : ''}>${i}${other ? (lockedUse ? ' (locked)' : ' (swap)') : ''}</option>`);
-        }
+        for (let i = 1; i <= n; i++) if (!taken.has(i)) opts.push(`<option value="${i}" ${p.conf === i ? 'selected' : ''}>${i}</option>`);
         h += `<div class="bw-conf"><select class="sched-week-select" data-bwconf="${g.id}">${opts.join('')}</select> <span class="br-note">${p.conf ? '= ' + p.conf * BW.C.POINTS_PER_CONF + ' pts if right' : ''}</span></div>`;
       }
       h += '</div>';
@@ -125,7 +127,7 @@ function bwGamesHtml() {
   for (const [day, games] of bwGroups(st.games)) {
     h += `<div class="card br-card"><div class="br-h">${day}</div>`;
     games.forEach((g) => {
-      h += `<div class="bw-game"><div class="bw-meta"><b>${bwEsc(g.name)}</b><span>${bwEsc(bwStatus(g))}</span></div>
+      h += `<div class="bw-game"><div class="bw-meta"><b>${bwEsc(g.name)}</b><span>${bwEsc(bwStatus(g))}</span>${g.completed || g.state === 'in' || g.void ? `<span>${bwEsc(bwWhere(g))}</span>` : ''}</div>
         <div class="bw-vs">${g.teams.map((t) => `<span class="${g.winner === t.id ? 'win' : ''}">${bwEsc(t.name)}${t.score != null && g.state !== 'pre' ? ' ' + t.score : ''}</span>`).join('<i>vs</i>')}</div>`;
       if (g.locked && g.ready) {
         const rows = PEOPLE.map((p) => ({ p, pick: (st.picks[p] || {})[g.id] })).sort((a, b) => (b.pick ? b.pick.conf : 0) - (a.pick ? a.pick.conf : 0));

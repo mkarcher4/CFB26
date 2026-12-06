@@ -35,6 +35,8 @@ export function parseBowlEvents(events, isCfpTeamPair = () => false) {
       name: headline || 'Bowl game',
       date: new Date(ev.date).toISOString(),
       venue: (comp.venue && comp.venue.fullName) || '',
+      city: comp.venue && comp.venue.address ? [comp.venue.address.city, comp.venue.address.state].filter(Boolean).join(', ') : '',
+      tv: ((comp.broadcasts || []).flatMap((b) => b.names || [])[0]) || '',
       state: type.state || (type.completed ? 'post' : 'pre'), // pre | in | post
       completed: !!type.completed,
       void: /cancel|postpon/i.test(type.name || '') ,

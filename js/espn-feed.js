@@ -14,7 +14,8 @@ export async function fetchPostseasonEvents(from = '20261212', to = '20270131') 
       status: { type: ev.status && ev.status.type && { name: ev.status.type.name, state: ev.status.type.state, completed: ev.status.type.completed } },
       competitions: [{
         status: { type: ev.status && ev.status.type && { name: ev.status.type.name, state: ev.status.type.state, completed: ev.status.type.completed } },
-        venue: c.venue && { fullName: c.venue.fullName },
+        venue: c.venue && { fullName: c.venue.fullName, address: c.venue.address && { city: c.venue.address.city, state: c.venue.address.state } },
+        broadcasts: (c.broadcasts || []).slice(0, 2).map((b) => ({ names: b.names })),
         competitors: (c.competitors || []).map((k) => ({ homeAway: k.homeAway, score: k.score, winner: k.winner, team: k.team && { id: k.team.id, location: k.team.location, displayName: k.team.displayName, shortDisplayName: k.team.shortDisplayName, abbreviation: k.team.abbreviation } })),
       }],
     };
