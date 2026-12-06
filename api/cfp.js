@@ -7,10 +7,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import * as store from '../server/store.js';
 import * as C from '../js/cfp-core.js';
+import { fetchPlayoffEvents, resultsFromEvents } from '../server/espn-cfp.js';
 
 const COACHES = ['Kneidel', 'Karcher', 'Greckel', 'DeFreese', 'Clack', 'Eber', 'Williamson', 'Stubel', 'Olvaney', 'Henley'];
 const K = {
-  config: 'cfb:cfp:config', results: 'cfb:cfp:results', codes: 'cfb:cfp:codes',
+  config: 'cfb:cfp:config', results: 'cfb:cfp:results', codes: 'cfb:cfp:codes', sync: 'cfb:cfp:lastsync',
   sub: (c) => `cfb:cfp:sub:${c}`,
 };
 const ADMIN_PIN = () => String(process.env.CFB_ADMIN_PIN || '2027');
@@ -48,6 +49,23 @@ async function loadSubs() {
   return out;
 }
 
+
+// Fill in finished playoff games from ESPN (at most once a minute, and only while games remain).
+async function autoSync(cfg, results) {
+  try {
+    if (cfg.autoScore === false || C.GAME_IDS.every((id) => results[id] != null)) return results;
+    const last = (await store.get(K.sync)) || 0;
+    if (Date.now() - last < 60_000) return results;
+    await store.set(K.sync, Date.now());
+    const events = await fetchPlayoffEvents(cfg.syncFrom || '20261215');
+    const r = resultsFromEvents(events, cfg.field, results);
+    if (!r.changed) return results;
+    await store.set(K.results, r.results);
+    if (r.titleTotal != null && cfg.titleTotal == null) await store.set(K.config, { ...((await store.get(K.config)) || {}), titleTotal: r.titleTotal });
+    return r.results;
+  } catch (e) { console.warn('cfp autosync failed', e.message); return results; }
+}
+
 const isClosed = (cfg) => cfg.mode === 'locked' || (cfg.deadline && Date.now() > Date.parse(cfg.deadline));
 
 export default async function handler(req, res) {
@@ -55,12 +73,14 @@ export default async function handler(req, res) {
     if (!store.storageReady) return fail(res, 503, 'Bracket storage is not set up yet. The commissioner needs to connect a Neon database in Vercel.');
 
     if (req.method === 'GET') {
-      const [cfg, results, subs] = await Promise.all([loadConfig(), store.get(K.results), loadSubs()]);
+      const cfg0 = await loadConfig();
+      const results = await autoSync(cfg0, (await store.get(K.results)) || {});
+      const [cfg, subs] = await Promise.all([loadConfig(), loadSubs()]);
       const reveal = cfg.mode !== 'open' || isClosed(cfg);
       const submitted = {};
       for (const [c, s] of Object.entries(subs)) submitted[c] = { ts: s.ts };
       return send(res, 200, {
-        config: cfg, results: results || {}, submitted, closed: !!isClosed(cfg), now: Date.now(),
+        config: cfg, results, submitted, closed: !!isClosed(cfg), now: Date.now(),
         subs: reveal ? subs : {},
       });
     }
@@ -114,6 +134,7 @@ export default async function handler(req, res) {
           if (b.deadline && !Number.isFinite(Date.parse(b.deadline))) return fail(res, 400, 'Bad deadline');
           next.deadline = b.deadline || null;
         }
+        if ('autoScore' in b) next.autoScore = !!b.autoScore;
         if ('titleTotal' in b) next.titleTotal = b.titleTotal == null || b.titleTotal === '' ? null : Number(b.titleTotal);
         if (b.field) {
           const f = b.field.map((t) => ({ seed: Number(t.seed), name: String(t.name || '').trim().slice(0, 40) }));

@@ -183,7 +183,7 @@ function brOfficialHtml() {
   const field = st.config.field.map((t) => `<div class="br-row"><span><span class="br-seed">${t.seed}</span>${brEsc(t.name)}</span><span class="faint">${t.seed <= 4 ? 'bye' : 'first round'}</span></div>`).join('');
   const status = {}; C.GAMES.forEach((g) => { status[g.id] = ''; });
   return `<div class="card br-card"><div class="br-h">Playoff field</div>${field}</div>
-    <div class="card br-card"><div class="br-h">Actual results</div>${brBracketHtml(st.results, null, brPoints())}</div>`;
+    <div class="card br-card"><div class="br-h">Actual results</div><p class="br-note">${st.config.autoScore === false ? '' : 'Updated automatically from ESPN as games finish.'}</p>${brBracketHtml(st.results, null, brPoints())}</div>`;
 }
 
 function brAdminHtml() {
@@ -193,12 +193,13 @@ function brAdminHtml() {
     <select class="sched-week-select" id="adMode"><option value="practice" ${cfg.mode === 'practice' ? 'selected' : ''}>Practice (mock field, test picks)</option><option value="open" ${cfg.mode === 'open' ? 'selected' : ''}>Open (official, picks hidden)</option><option value="locked" ${cfg.mode === 'locked' ? 'selected' : ''}>Locked (picks closed and revealed)</option></select>
     <label class="br-note">Auto-lock deadline (optional, your local time)</label><input class="br-input" type="datetime-local" id="adDeadline" value="${dl}">
     <label class="br-note">Actual title game total points (for tiebreaks, after the game)</label><input class="br-input" id="adTitleTotal" inputmode="numeric" value="${cfg.titleTotal ?? ''}">
+    <label class="br-note"><input type="checkbox" id="adAuto" ${cfg.autoScore === false ? '' : 'checked'}> Score games automatically from ESPN (checks every minute once games are final)</label>
     <button class="br-btn primary" id="adSaveStatus">Save status</button></div>`;
   h += `<div class="card br-card"><div class="br-h">Playoff field</div><p class="br-note">Seeds 1-4 get byes. Saving a new field clears all results.</p>`
     + cfg.field.map((t) => `<div class="br-fieldrow"><span class="br-seed">${t.seed}</span><input class="br-input" data-adseed="${t.seed}" value="${brEsc(t.name)}"></div>`).join('')
     + `<label class="br-note"><input type="checkbox" id="adClearSubs"> Also clear all submitted brackets (use when publishing the official field)</label>
     <button class="br-btn primary" id="adSaveField">Save field</button></div>`;
-  h += `<div class="card br-card"><div class="br-h">Game results</div><p class="br-note">Tap the winner once a game ends. Tap again to clear.</p>`;
+  h += `<div class="card br-card"><div class="br-h">Game results</div><p class="br-note">${cfg.autoScore === false ? 'Automatic scoring is off.' : 'Results fill in automatically from ESPN when each game ends.'} Tap a winner to override, or tap it again to clear.</p>`;
   C.GAMES.forEach((g) => {
     const [a, b] = C.participants(g, st.results);
     const btn = (s) => s == null ? `<span class="br-team empty">TBD</span>` : `<button class="br-team pick ${st.results[g.id] === s ? 'picked' : ''}" data-adgame="${g.id}" data-adwin="${s}"><span class="br-seed">${s}</span>${brEsc(brTeam(s))}</button>`;
@@ -251,7 +252,7 @@ function brWire(el) {
   const pin = () => COMMISSIONER_PIN;
   on('#adSaveStatus', () => brAct(async () => {
     const d = q('#adDeadline').value; const tt = q('#adTitleTotal').value.trim();
-    await brApi({ pin: pin(), action: 'setConfig', mode: q('#adMode').value, deadline: d ? new Date(d).toISOString() : null, titleTotal: tt === '' ? null : Number(tt) });
+    await brApi({ pin: pin(), action: 'setConfig', mode: q('#adMode').value, deadline: d ? new Date(d).toISOString() : null, titleTotal: tt === '' ? null : Number(tt), autoScore: q('#adAuto').checked });
     BR.msg = 'Status saved.';
   }));
   on('#adSaveField', () => brAct(async () => {
