@@ -1148,7 +1148,7 @@ async function autoSyncFromESPN(){
     }
     liveSyncStatus = anyAttempt ? (anySuccess ? "done" : "unavailable") : "done";
     if(!weekManuallySelected) currentWeek = computeCurrentWeekDefault();
-    if(!weeklyStandingsManuallySelected) weeklyStandingsWeek = computeCurrentWeekDefault();
+    if(!weeklyStandingsManuallySelected) weeklyStandingsWeek = WEEKS.length - 1; // default to Postseason
   }finally{
     if(currentView === 'standings') renderStandings();
     if(currentView === 'schedule') renderSchedule();
@@ -1176,7 +1176,7 @@ async function load(){
   buildTeamOwners();
   ensureSchedState();
   currentWeek = computeCurrentWeekDefault();
-  weeklyStandingsWeek = computeCurrentWeekDefault();
+  weeklyStandingsWeek = WEEKS.length - 1; // default to Postseason
 }
 
 // "Current week" defaults to the week in progress: the latest week with a final game, or the next
