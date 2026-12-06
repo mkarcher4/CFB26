@@ -32,6 +32,32 @@ async function brLoad() {
     else { BR.state = j; BR.error = ''; await brIngestIfNeeded(); }
   } catch (e) { BR.error = 'Could not reach the bracket service.'; BR.state = null; }
 }
+// ---------- team logos (ESPN, fetched in the browser and cached) ----------
+const BRL = { map: null, tried: false };
+const brNorm = (x) => String(x || '').toLowerCase().replace(/[^a-z0-9 ()]/g, '').replace(/\s+/g, ' ').trim();
+async function brLoadLogos() {
+  if (BRL.tried) return; BRL.tried = true;
+  try {
+    const c = JSON.parse(localStorage.getItem('cfb26-logos') || 'null');
+    if (c && Date.now() - c.t < 7 * 864e5 && c.list && c.list.length) { BRL.map = c.list; return; }
+  } catch {}
+  try {
+    const res = await fetch('https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams?limit=500&groups=80');
+    if (!res.ok) return;
+    const j = await res.json();
+    const teams = ((j.sports || [])[0] || { leagues: [{}] }).leagues[0].teams || [];
+    const list = teams.map((x) => x.team).filter((t) => t && t.logos && t.logos[0]).map((t) => ({
+      logo: t.logos[0].href.replace('http://', 'https://'),
+      keys: [t.location, t.shortDisplayName, t.abbreviation, t.displayName, t.name].map(brNorm).filter(Boolean),
+    }));
+    if (list.length) { BRL.map = list; try { localStorage.setItem('cfb26-logos', JSON.stringify({ t: Date.now(), list })); } catch {} if (BR.state) brDraw(); }
+  } catch {}
+}
+function brLogo(name) {
+  const n = brNorm(name); if (!n || !BRL.map) return '';
+  let t = BRL.map.find((x) => x.keys[0] === n || x.keys[1] === n || x.keys[3] === n) || BRL.map.find((x) => x.keys.includes(n));
+  return t ? `<img class="bk-logo" src="${t.logo}" alt="" loading="lazy" onerror="this.remove()">` : '';
+}
 const brTeam = (seed) => {
   if (seed == null) return null;
   const t = BR.state && BR.state.config.field.find((x) => x.seed === seed);
@@ -96,6 +122,7 @@ async function renderBracket() {
   const el = document.getElementById('bracketView');
   if (!BR.C || !BR.state) { el.innerHTML = '<div class="br-note">Loading bracket&hellip;</div>'; await brLoad(); }
   brDraw();
+  brLoadLogos();
 }
 function brDraw() {
   const el = document.getElementById('bracketView');
@@ -196,7 +223,7 @@ function brBracketGraphic(winners, opts = {}) {
       return `<div class="bk-team tbd"><span class="bk-seed">&ndash;</span><span class="bk-name">${lbl}</span></div>`;
     }
     const bye = g.round === 'QF' && side === 0 ? '<span class="bk-bye">BYE</span>' : '';
-    const inner = `<span class="bk-seed">${seed}</span><span class="bk-name">${brEsc(brTeam(seed))}</span>${bye}`;
+    const inner = `<span class="bk-seed">${seed}</span>${brLogo(brTeam(seed))}<span class="bk-name">${brEsc(brTeam(seed))}</span>${bye}`;
     const w = winners[g.id];
     if (mode === 'pick') return `<button class="bk-team pick${w === seed ? ' picked' : ''}" data-game="${g.id}" data-seed="${seed}">${inner}</button>`;
     if (mode === 'view') return `<div class="bk-team${w === seed ? ' picked ' + (status[g.id] || '') : ''}">${inner}${w === seed ? brBadge(status[g.id], g) : ''}</div>`;
