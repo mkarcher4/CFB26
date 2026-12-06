@@ -3,8 +3,7 @@
 //   POST {action:'verify'}   coach + code check
 //   POST {action:'submit'}   one submission per coach
 //   POST {pin, action:...}   commissioner actions
-import fs from 'node:fs';
-import path from 'node:path';
+import defaultConfig from '../server/cfp-default.js';
 import * as store from '../server/store.js';
 import * as C from '../js/cfp-core.js';
 import { fetchPlayoffEvents, resultsFromEvents } from '../server/espn-cfp.js';
@@ -16,14 +15,7 @@ const K = {
 };
 const ADMIN_PIN = () => String(process.env.CFB_ADMIN_PIN || '2027');
 
-let defaults = null;
-function loadDefaults() {
-  if (!defaults) {
-    try { defaults = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'cfp-default.json'), 'utf8')); }
-    catch { defaults = { mode: 'practice', deadline: null, field: [] }; }
-  }
-  return defaults;
-}
+const loadDefaults = () => defaultConfig;
 async function loadConfig() { return { ...loadDefaults(), ...((await store.get(K.config)) || {}) }; }
 
 function send(res, status, body) {
