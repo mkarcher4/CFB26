@@ -192,12 +192,37 @@ function brStandingsHtml() {
   return h;
 }
 
+// A real 12-team bracket: First Round -> Quarterfinals -> Semifinals -> Championship, with connector lines.
+function brBracketGraphic(results) {
+  const C = BR.C;
+  const team = (seed, g, side) => {
+    if (seed == null) {
+      const slot = side === 0 ? g.a : g.b;
+      const feeder = slot.from ? C.gameById(slot.from) : null;
+      const lbl = feeder && feeder.round === 'R1' ? `Winner ${feeder.a.seed}/${feeder.b.seed}` : 'TBD';
+      return `<div class="bk-team tbd"><span class="bk-seed">&ndash;</span><span class="bk-name">${lbl}</span></div>`;
+    }
+    const w = results[g.id], cls = w == null ? '' : w === seed ? ' won' : ' lost';
+    return `<div class="bk-team${cls}"><span class="bk-seed">${seed}</span><span class="bk-name">${brEsc(brTeam(seed))}</span>${g.round === 'QF' && g[side === 0 ? 'a' : 'b'].seed != null && side === 0 ? '<span class="bk-bye">BYE</span>' : ''}</div>`;
+  };
+  const card = (id, col, row, span, extra = '') => {
+    const g = C.gameById(id), [a, b] = C.participants(g, results);
+    return `<div class="bk-slot ${extra}" style="grid-column:${col};grid-row:${row} / span ${span}"><div class="bk-game">${team(a, g, 0)}${team(b, g, 1)}</div></div>`;
+  };
+  const heads = C.ROUNDS.map((r, i) => `<div class="bk-head" style="grid-column:${i + 1};grid-row:1">${r.label.replace('National ', '')}</div>`).join('');
+  let h = `<div class="bk-scroll"><div class="bk-grid">${heads}`;
+  // rows start at 2 (row 1 holds the round names); each first-round / quarterfinal game spans 2 rows
+  ['r1d', 'r1a', 'r1c', 'r1b'].forEach((id, i) => { h += card(id, 1, 2 + i * 2, 2, 'bk-out'); });
+  ['q1', 'q2', 'q3', 'q4'].forEach((id, i) => { h += card(id, 2, 2 + i * 2, 2, 'bk-out'); });
+  ['s1', 's2'].forEach((id, i) => { h += card(id, 3, 2 + i * 4, 4, 'bk-join bk-out'); });
+  h += card('nc', 4, 2, 8, 'bk-join champ');
+  const champ = results.nc != null ? `<div class="bk-champ" style="grid-column:4;grid-row:7 / span 2"><span>Champion</span><b>${brEsc(brTeam(results.nc))}</b></div>` : '';
+  return h + champ + '</div></div><p class="br-note">Seeds 1-4 have a bye into the quarterfinals. Swipe sideways on a phone to see every round. Winners fill in automatically as games finish.</p>';
+}
+
 function brOfficialHtml() {
-  const st = BR.state, C = BR.C;
-  const field = st.config.field.map((t) => `<div class="br-row"><span><span class="br-seed">${t.seed}</span>${brEsc(t.name)}</span><span class="faint">${t.seed <= 4 ? 'bye' : 'first round'}</span></div>`).join('');
-  const status = {}; C.GAMES.forEach((g) => { status[g.id] = ''; });
-  return `<div class="card br-card"><div class="br-h">Playoff field</div>${field}</div>
-    <div class="card br-card"><div class="br-h">Actual results</div><p class="br-note">${st.config.autoScore === false ? '' : 'Updated automatically from ESPN as games finish.'}</p>${brBracketHtml(st.results, null, brPoints())}</div>`;
+  const st = BR.state;
+  return `<div class="card br-card"><div class="br-h">Playoff bracket</div>${brBracketGraphic(st.results)}</div>`;
 }
 
 function brAdminHtml() {
