@@ -39,12 +39,19 @@ export function resultsFromEvents(events, field, results = {}) {
   return { results: out, titleTotal, changed };
 }
 
-export async function fetchPlayoffEvents(from = '20261215', to = '20270201', limit = 300) {
-  const url = `https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=${from}-${to}&groups=80&limit=${limit}`;
-  const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
-  try {
-    const res = await fetch(url, { signal: ctl.signal });
-    if (!res.ok) throw new Error(`ESPN ${res.status}`);
-    return (await res.json()).events || [];
-  } finally { clearTimeout(t); }
+// ESPN rejects the long dates= range with HTTP 400, so use the same postseason query the schedule fetcher uses
+// (seasontype=3, week=1...) and merge the weeks it returns.
+export async function fetchPlayoffEvents() {
+  const seen = new Map(); let firstErr = null;
+  for (const week of [1, 2, 3, 4]) {
+    const url = `https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&week=${week}&seasontype=3&year=2026&limit=100`;
+    const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
+    try {
+      const res = await fetch(url, { signal: ctl.signal });
+      if (!res.ok) throw new Error(`ESPN ${res.status}`);
+      for (const ev of (await res.json()).events || []) seen.set(ev.id, ev);
+    } catch (e) { if (week === 1) firstErr = e; } finally { clearTimeout(t); }
+    if (week === 1 && firstErr) throw firstErr;
+  }
+  return [...seen.values()];
 }
