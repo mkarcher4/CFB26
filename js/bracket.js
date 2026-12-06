@@ -137,24 +137,15 @@ function brMineHtml() {
     return `<div class="card br-card"><div class="br-h">${brEsc(BR.coach)}'s bracket <span class="br-lock">submitted</span></div>
       <div class="br-sum"><div><b>${sc.earned}</b><span>points</span></div><div><b>${sc.possible}</b><span>possible</span></div><div><b>${sc.max}</b><span>max</span></div></div>
       <p class="br-note">Submitted ${brEsc(new Date(BR.submission.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}. Tiebreaker (title game total points): ${BR.submission.tiebreaker ?? 'none'}.</p>
-      ${brBracketHtml(BR.submission.picks, sc.status, brPoints())}
+      ${brBracketGraphic(BR.submission.picks, { mode: 'view', status: sc.status, points: brPoints(), champLabel: 'Your champion' })}<p class="br-note">${BK_NOTE}</p>
       <button class="br-btn" id="brSignOut">Not you? Switch coach</button></div>`;
   }
   if (st.closed) return `<div class="card br-card"><div class="br-h">Picks are closed</div><p class="br-note">You did not submit a bracket before picks closed.</p><button class="br-btn" id="brSignOut">Switch coach</button></div>`;
   // pick UI
   const picked = Object.keys(BR.draft).length;
   let h = `<div class="card br-card"><div class="br-h">${brEsc(BR.coach)}: pick your bracket <span class="br-lock">${picked}/11</span></div>
-    <p class="br-note">Tap a team to advance it. Points per correct pick: ${C.ROUNDS.map((r) => r.label.replace('National ', '') + ' ' + brPoints()[r.key]).join(', ')}. Max ${C.MAX_POINTS(brPoints())}.</p>`;
-  C.ROUNDS.forEach((r) => {
-    h += `<div class="br-round"><div class="br-round-h"><span>${r.label}</span><span class="br-pts">${brPoints()[r.key]} pts each</span></div>`;
-    C.GAMES.filter((g) => g.round === r.key).forEach((g) => {
-      const [a, b] = C.participants(g, BR.draft);
-      const btn = (s) => s == null ? `<div class="br-team empty">Winner of earlier game</div>`
-        : `<button class="br-team pick ${BR.draft[g.id] === s ? 'picked' : ''}" data-game="${g.id}" data-seed="${s}"><span class="br-seed">${s}</span>${brEsc(brTeam(s))}</button>`;
-      h += `<div class="br-game">${btn(a)}${btn(b)}</div>`;
-    });
-    h += '</div>';
-  });
+    <p class="br-note">Tap a team to advance it into the next round. Points per correct pick: ${C.ROUNDS.map((r) => r.label.replace('National ', '') + ' ' + brPoints()[r.key]).join(', ')}. Max ${C.MAX_POINTS(brPoints())}.</p>`;
+  h += brBracketGraphic(BR.draft, { mode: 'pick', points: brPoints(), champLabel: 'Your champion' }) + `<p class="br-note">${BK_NOTE}</p>`;
   h += `<div class="br-round"><div class="br-round-h"><span>Tiebreaker</span></div>
     <label class="br-note" for="brTb">Total combined points scored in the National Championship game (used only to break ties).</label>
     <input class="br-input" id="brTb" inputmode="numeric" placeholder="e.g. 52" value="${brEsc(BR.tb)}"></div>`;
@@ -193,8 +184,10 @@ function brStandingsHtml() {
 }
 
 // A real 12-team bracket: First Round -> Quarterfinals -> Semifinals -> Championship, with connector lines.
-function brBracketGraphic(results) {
-  const C = BR.C;
+// Draws the 12-team bracket. winners: {game: seed}. opts: { mode: 'results' | 'pick' | 'view', status, champLabel }
+//  results: official results (won/lost); pick: tappable draft picks; view: a submitted bracket with per-pick status.
+function brBracketGraphic(winners, opts = {}) {
+  const C = BR.C, mode = opts.mode || 'results', status = opts.status || {};
   const team = (seed, g, side) => {
     if (seed == null) {
       const slot = side === 0 ? g.a : g.b;
@@ -202,27 +195,36 @@ function brBracketGraphic(results) {
       const lbl = feeder && feeder.round === 'R1' ? `Winner ${feeder.a.seed}/${feeder.b.seed}` : 'TBD';
       return `<div class="bk-team tbd"><span class="bk-seed">&ndash;</span><span class="bk-name">${lbl}</span></div>`;
     }
-    const w = results[g.id], cls = w == null ? '' : w === seed ? ' won' : ' lost';
-    return `<div class="bk-team${cls}"><span class="bk-seed">${seed}</span><span class="bk-name">${brEsc(brTeam(seed))}</span>${g.round === 'QF' && g[side === 0 ? 'a' : 'b'].seed != null && side === 0 ? '<span class="bk-bye">BYE</span>' : ''}</div>`;
+    const bye = g.round === 'QF' && side === 0 ? '<span class="bk-bye">BYE</span>' : '';
+    const inner = `<span class="bk-seed">${seed}</span><span class="bk-name">${brEsc(brTeam(seed))}</span>${bye}`;
+    const w = winners[g.id];
+    if (mode === 'pick') return `<button class="bk-team pick${w === seed ? ' picked' : ''}" data-game="${g.id}" data-seed="${seed}">${inner}</button>`;
+    if (mode === 'view') return `<div class="bk-team${w === seed ? ' picked ' + (status[g.id] || '') : ''}">${inner}${w === seed ? brBadge(status[g.id], g) : ''}</div>`;
+    const cls = w == null ? '' : w === seed ? ' won' : ' lost';
+    return `<div class="bk-team${cls}">${inner}</div>`;
+  };
+  const brBadge = (st, g) => {
+    const pts = (opts.points || C.POINTS)[g.round];
+    return st === 'right' ? `<span class="br-badge ok">+${pts}</span>` : st === 'wrong' ? `<span class="br-badge bad">&#10005;</span>` : st === 'dead' ? `<span class="br-badge dead">out</span>` : '';
   };
   const card = (id, col, row, span, extra = '') => {
-    const g = C.gameById(id), [a, b] = C.participants(g, results);
+    const g = C.gameById(id), [a, b] = C.participants(g, winners);
     return `<div class="bk-slot ${extra}" style="grid-column:${col};grid-row:${row} / span ${span}"><div class="bk-game">${team(a, g, 0)}${team(b, g, 1)}</div></div>`;
   };
-  const heads = C.ROUNDS.map((r, i) => `<div class="bk-head" style="grid-column:${i + 1};grid-row:1">${r.label.replace('National ', '')}</div>`).join('');
+  const heads = C.ROUNDS.map((r, i) => `<div class="bk-head" style="grid-column:${i + 1};grid-row:1">${r.label.replace('National ', '')}<small>${(opts.points || C.POINTS)[r.key]} pts</small></div>`).join('');
   let h = `<div class="bk-scroll"><div class="bk-grid">${heads}`;
-  // rows start at 2 (row 1 holds the round names); each first-round / quarterfinal game spans 2 rows
   ['r1d', 'r1a', 'r1c', 'r1b'].forEach((id, i) => { h += card(id, 1, 2 + i * 2, 2, 'bk-out'); });
   ['q1', 'q2', 'q3', 'q4'].forEach((id, i) => { h += card(id, 2, 2 + i * 2, 2, 'bk-out'); });
   ['s1', 's2'].forEach((id, i) => { h += card(id, 3, 2 + i * 4, 4, 'bk-join bk-out'); });
   h += card('nc', 4, 2, 8, 'bk-join champ');
-  const champ = results.nc != null ? `<div class="bk-champ" style="grid-column:4;grid-row:7 / span 2"><span>Champion</span><b>${brEsc(brTeam(results.nc))}</b></div>` : '';
-  return h + champ + '</div></div><p class="br-note">Seeds 1-4 have a bye into the quarterfinals. Swipe sideways on a phone to see every round. Winners fill in automatically as games finish.</p>';
+  const champ = winners.nc != null ? `<div class="bk-champ" style="grid-column:4;grid-row:7 / span 2"><span>${opts.champLabel || 'Champion'}</span><b>${brEsc(brTeam(winners.nc))}</b></div>` : '';
+  return h + champ + '</div></div>';
 }
+const BK_NOTE = 'Seeds 1-4 have a bye into the quarterfinals. Swipe sideways on a phone to see every round.';
 
 function brOfficialHtml() {
   const st = BR.state;
-  return `<div class="card br-card"><div class="br-h">Playoff bracket</div>${brBracketGraphic(st.results)}</div>`;
+  return `<div class="card br-card"><div class="br-h">Playoff bracket</div>${brBracketGraphic(st.results)}<p class="br-note">${BK_NOTE} Winners fill in automatically as games finish.</p></div>`;
 }
 
 function brAdminHtml() {
