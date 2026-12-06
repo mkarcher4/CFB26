@@ -70,10 +70,10 @@ const BR_IDS = { 'alabama':333,'arizona':12,'arizona state':9,'arkansas':8,'army
 // ---------- where each game is played (2026-27 CFP) ----------
 const BR_CAMPUS = { 'texas':'Texas Memorial Stadium, Austin','tennessee':'Neyland Stadium, Knoxville','miami':'Hard Rock Stadium, Miami Gardens','miami fl':'Hard Rock Stadium, Miami Gardens','byu':'LaVell Edwards Stadium, Provo','georgia':'Sanford Stadium, Athens','utah':'Rice-Eccles Stadium, Salt Lake City','notre dame':'Notre Dame Stadium, South Bend','wake forest':'Allegacy Federal Credit Union Stadium, Winston-Salem','indiana':'Memorial Stadium, Bloomington','texas tech':'Jones AT&T Stadium, Lubbock','iowa':'Kinnick Stadium, Iowa City','boise state':'Albertsons Stadium, Boise' };
 const BR_SITES = {
-  q1: ['Peach Bowl · Jan 1 · time TBA', 'Mercedes-Benz Stadium, Atlanta'],
+  q1: ['Peach Bowl · Jan 1 · 4 PM', 'Mercedes-Benz Stadium, Atlanta'],
   q2: ['Rose Bowl · Jan 1 · 8 PM', 'Rose Bowl, Pasadena'],
   q3: ['Fiesta Bowl · Dec 30 · 7:30 PM', 'State Farm Stadium, Glendale'],
-  q4: ['Cotton Bowl · Jan 1 · time TBA', 'AT&T Stadium, Arlington'],
+  q4: ['Cotton Bowl · Jan 1 · Noon', 'AT&T Stadium, Arlington'],
   s1: ['Orange Bowl · Jan 14 · 7:30 PM', 'Hard Rock Stadium, Miami Gardens'],
   s2: ['Sugar Bowl · Jan 15 · 7:30 PM', 'Caesars Superdome, New Orleans'],
   nc: ['Jan 25 · 7:30 PM', 'Allegiant Stadium, Las Vegas'],
