@@ -1,0 +1,79 @@
+// Bowl pick'em logic shared by the browser and the API.
+// Confidence pool: every pick gets a unique confidence number (1 = least sure, N = most sure).
+// A correct pick earns confidence x POINTS_PER_CONF points.
+
+export const POINTS_PER_CONF = 10;
+
+const clean = (s) => String(s || '').replace(/\s+presented by.*$/i, '').replace(/\s+/g, ' ').trim();
+const UNKNOWN = /\b(tbd|tba|to be determined|winner of|loser of)\b/i;
+
+// Turn ESPN scoreboard events into bowl games. CFP games are skipped (those are the Bracket tab).
+// isCfpTeamPair(nameA, nameB) lets the caller also drop games between two bracket-field teams.
+export function parseBowlEvents(events, isCfpTeamPair = () => false) {
+  const games = [];
+  for (const ev of events || []) {
+    const comp = ev.competitions && ev.competitions[0];
+    if (!comp || !ev.id || !ev.date) continue;
+    const cs = comp.competitors || [];
+    if (cs.length !== 2) continue;
+    const headline = clean((ev.notes && ev.notes[0] && ev.notes[0].headline) || (comp.notes && comp.notes[0] && comp.notes[0].headline) || ev.name || ev.shortName);
+    const probe = `${headline} ${ev.name || ''}`;
+    if (/college football playoff|\bcfp\b|national championship/i.test(probe)) continue;
+    const seasonType = ev.season && ev.season.type;
+    if (seasonType != null && Number(seasonType) !== 3) continue;
+    const type = (comp.status || ev.status || {}).type || {};
+    const teams = cs.map((c) => {
+      const t = c.team || {};
+      const name = t.location || t.shortDisplayName || t.displayName || '';
+      const known = !!t.id && !!name && !UNKNOWN.test(`${t.displayName || ''} ${name}`);
+      return { id: known ? String(t.id) : null, name: known ? name : 'TBD', abbr: t.abbreviation || '', score: c.score != null && c.score !== '' ? Number(c.score) : null, winner: c.winner === true, home: c.homeAway === 'home' };
+    });
+    if (teams[0].id && teams[1].id && isCfpTeamPair(teams[0].name, teams[1].name)) continue;
+    const win = teams.find((t) => t.winner);
+    games.push({
+      id: String(ev.id),
+      name: headline || 'Bowl game',
+      date: new Date(ev.date).toISOString(),
+      venue: (comp.venue && comp.venue.fullName) || '',
+      state: type.state || (type.completed ? 'post' : 'pre'), // pre | in | post
+      completed: !!type.completed,
+      void: /cancel|postpon/i.test(type.name || '') ,
+      teams: teams.map(({ winner, ...t }) => t),
+      winner: win ? win.id : null,
+    });
+  }
+  games.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  return games;
+}
+
+export const gameReady = (g) => !!(g.teams[0].id && g.teams[1].id);
+// Locked once kickoff time has passed or ESPN says it has started.
+export const isLocked = (g, now = Date.now()) => now >= Date.parse(g.date) || g.state !== 'pre';
+export const isDecided = (g) => g.completed && !g.void && !!g.winner;
+
+// Validate a coach's complete pick set. picks: { gameId: { team, conf } }. Returns an error string or null.
+export function validatePickSet(picks, games) {
+  const n = games.length, used = new Map();
+  for (const [id, p] of Object.entries(picks)) {
+    const g = games.find((x) => x.id === id);
+    if (!g) return `Unknown game ${id}`;
+    if (!gameReady(g)) return `${g.name} does not have both teams yet`;
+    if (!g.teams.some((t) => t.id === p.team)) return `Pick for ${g.name} is not in that game`;
+    if (!Number.isInteger(p.conf) || p.conf < 1 || p.conf > n) return `Confidence must be a whole number from 1 to ${n}`;
+    if (used.has(p.conf)) return `Confidence ${p.conf} is used twice (${used.get(p.conf)} and ${g.name})`;
+    used.set(p.conf, g.name);
+  }
+  return null;
+}
+
+// Score one coach. earned: points locked in. possible: points still reachable.
+export function scoreCoach(picks, games) {
+  let earned = 0, possible = 0, right = 0, wrong = 0;
+  for (const g of games) {
+    const p = picks[g.id]; if (!p) continue;
+    if (g.void) continue;
+    if (isDecided(g)) { if (p.team === g.winner) { earned += p.conf * POINTS_PER_CONF; right++; } else wrong++; }
+    else possible += p.conf * POINTS_PER_CONF;
+  }
+  return { earned, possible, max: earned + possible, right, wrong };
+}

@@ -39,8 +39,8 @@ export function resultsFromEvents(events, field, results = {}) {
   return { results: out, titleTotal, changed };
 }
 
-export async function fetchPlayoffEvents(from = '20261215', to = '20270201') {
-  const url = `https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=${from}-${to}&groups=80&limit=300`;
+export async function fetchPlayoffEvents(from = '20261215', to = '20270201', limit = 300) {
+  const url = `https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=${from}-${to}&groups=80&limit=${limit}`;
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 6000);
   try {
     const res = await fetch(url, { signal: ctl.signal });

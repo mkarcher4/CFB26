@@ -1,0 +1,22 @@
+// Browser-side ESPN postseason fetch. Used as a fallback when the server cannot reach ESPN.
+// Returns a slimmed-down event list that the API re-parses itself.
+export async function fetchPostseasonEvents(from = '20261212', to = '20270131') {
+  const url = `https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=${from}-${to}&groups=80&limit=400`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`ESPN ${res.status}`);
+  const data = await res.json();
+  return (data.events || []).map((ev) => {
+    const c = (ev.competitions && ev.competitions[0]) || {};
+    return {
+      id: ev.id, date: ev.date, name: ev.name, shortName: ev.shortName,
+      season: ev.season && { type: ev.season.type },
+      notes: (ev.notes || c.notes || []).slice(0, 1).map((n) => ({ headline: n.headline })),
+      status: { type: ev.status && ev.status.type && { name: ev.status.type.name, state: ev.status.type.state, completed: ev.status.type.completed } },
+      competitions: [{
+        status: { type: ev.status && ev.status.type && { name: ev.status.type.name, state: ev.status.type.state, completed: ev.status.type.completed } },
+        venue: c.venue && { fullName: c.venue.fullName },
+        competitors: (c.competitors || []).map((k) => ({ homeAway: k.homeAway, score: k.score, winner: k.winner, team: k.team && { id: k.team.id, location: k.team.location, displayName: k.team.displayName, shortDisplayName: k.team.shortDisplayName, abbreviation: k.team.abbreviation } })),
+      }],
+    };
+  });
+}

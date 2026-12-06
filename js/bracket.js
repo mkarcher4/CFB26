@@ -9,13 +9,27 @@ async function brApi(body) {
   if (!res.ok) throw new Error(j.error || `Request failed (${res.status})`);
   return j;
 }
+let brLastIngest = 0;
+// If the server could not reach ESPN, a signed-in browser fetches it and hands it over.
+async function brIngestIfNeeded() {
+  const st = BR.state;
+  if (!st || !st.needsClientSync || Date.now() - brLastIngest < 120000) return;
+  const auth = commissionerUnlocked ? { pin: COMMISSIONER_PIN } : (BR.verified ? { coach: BR.coach, code: BR.code } : null);
+  if (!auth) return;
+  brLastIngest = Date.now();
+  try {
+    const { fetchPostseasonEvents } = await import('/js/espn-feed.js');
+    await brApi({ action: 'ingest', ...auth, events: await fetchPostseasonEvents('20261215') });
+    const res = await fetch('/api/cfp', { cache: 'no-store' }); if (res.ok) BR.state = await res.json();
+  } catch (e) { /* leave the manual override available */ }
+}
 async function brLoad() {
   if (!BR.C) BR.C = await import('/js/cfp-core.js');
   try {
     const res = await fetch('/api/cfp', { cache: 'no-store' });
     const j = await res.json().catch(() => ({}));
     if (!res.ok) { BR.error = j.error || `Could not load the bracket (${res.status})`; BR.state = null; }
-    else { BR.state = j; BR.error = ''; }
+    else { BR.state = j; BR.error = ''; await brIngestIfNeeded(); }
   } catch (e) { BR.error = 'Could not reach the bracket service.'; BR.state = null; }
 }
 const brTeam = (seed) => {

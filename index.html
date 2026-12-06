@@ -302,6 +302,7 @@
 
   .commish-btn{ width:32px; height:32px; padding:0; display:inline-flex; align-items:center; justify-content:center; flex:none;
     border-radius:16px; border:1px solid rgba(255,255,255,.22); background:transparent; color:rgba(255,255,255,.75); cursor:pointer; }
+  .topbar{ gap:8px; } .leader-chip{ padding:0 10px; }
   .commish-btn.unlocked{ border-color:var(--amber); color:var(--amber); background:rgba(242,169,59,.12); }
 
   /* Bottom tab bar on phones */
@@ -383,6 +384,16 @@
   .br-sel{ margin-top:14px; border-top:1px solid var(--line); padding-top:12px; }
   .br-click{ cursor:pointer; } .br-expand{ padding:10px 4px 14px !important; white-space:normal !important; }
   .br-fieldrow{ display:flex; align-items:center; gap:8px; } .br-fieldrow .br-input{ margin:3px 0; }
+
+  /* ===== Bowls tab ===== */
+  .bw-game{ background:rgba(244,241,230,.04); border:1px solid var(--line); border-radius:12px; padding:10px; margin-bottom:10px; }
+  .bw-meta{ display:flex; flex-direction:column; gap:1px; margin-bottom:8px; } .bw-meta b{ font-size:14px; } .bw-meta span{ font-size:11.5px; color:var(--chalk-dim); }
+  .bw-conf{ display:flex; align-items:center; gap:10px; margin-top:8px; } .bw-conf .sched-week-select{ width:auto; min-width:150px; margin:0; }
+  .bw-vs{ display:flex; align-items:center; gap:8px; font-weight:700; font-size:15px; flex-wrap:wrap; } .bw-vs i{ font-style:normal; font-size:11px; color:var(--steel); } .bw-vs .win{ color:#7fd493; }
+  .bw-picks{ display:grid; grid-template-columns:1fr 1fr; gap:4px 12px; margin-top:8px; }
+  .bw-pick{ display:flex; justify-content:space-between; font-size:13px; padding:3px 6px; border-radius:6px; } .bw-pick.ok{ background:rgba(90,170,110,.2); } .bw-pick.bad{ background:rgba(193,68,59,.18); }
+  .bw-savebar{ position:sticky; bottom:calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 8px); background:var(--card-bg); padding:10px 0 2px; border-top:1px solid var(--line); margin-top:10px; }
+  @media (min-width:900px){ .bw-savebar{ bottom:0; } }
   @media (max-width:520px){
     .team-grid{ grid-template-columns: 1fr; }
   }
@@ -396,10 +407,11 @@
       <button type="button" class="" data-view="rosters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-3A3.5 3.5 0 0 0 6 17.5V19M11 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 8.5a2.5 2.5 0 0 1 0 5M20 19v-1a3 3 0 0 0-2-2.8"/></svg><span>Rosters</span></button>
       <button type="button" class="" data-view="schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v13H5zM5 10h14M9 4v4M15 4v4"/></svg><span>Schedule</span></button>
       <button type="button" class="" data-view="bracket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h5v4H3zM3 15h5v4H3zM16 10h5v4h-5zM8 7h3v10H8M11 12h5"/></svg><span>Bracket</span></button>
+      <button type="button" class="" data-view="bowls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18a9 9 0 0 1-18 0zM8 21h8M12 20v1"/><path d="M8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3"/></svg><span>Bowls</span></button>
       <button type="button" class="" data-view="stats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Stats</span></button>
-      <button type="button" class="" data-view="rules"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/></svg><span>Rules</span></button>
     </nav>
     <div class="leader-chip" title="League leader"><span class="lc-lbl">Leader</span><span class="mono" id="leaderReadout">&mdash;</span></div>
+    <button class="commish-btn" id="rulesBtn" type="button" aria-label="Rules" title="Rules"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5zM5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3M9 7h6M9 10.5h6"/></svg></button>
     <button class="commish-btn" id="commishBtn" type="button" aria-label="Commissioner login" title="Commissioner"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm8.1 4.6-1.6-.4a6.9 6.9 0 0 1-.6 1.5l.9 1.4-1.4 1.4-1.4-.9c-.5.3-1 .5-1.5.6l-.4 1.6h-2l-.4-1.6a6.9 6.9 0 0 1-1.5-.6l-1.4.9-1.4-1.4.9-1.4a6.9 6.9 0 0 1-.6-1.5l-1.6-.4v-2l1.6-.4c.1-.5.3-1 .6-1.5l-.9-1.4 1.4-1.4 1.4.9c.5-.3 1-.5 1.5-.6l.4-1.6h2l.4 1.6c.5.1 1 .3 1.5.6l1.4-.9 1.4 1.4-.9 1.4c.3.5.5 1 .6 1.5l1.6.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
   </header>
 
@@ -409,6 +421,7 @@
   <div id="rostersView" style="display:none;"></div>
   <div id="scheduleView" style="display:none;"></div>
   <div id="bracketView" style="display:none;"></div>
+  <div id="bowlsView" style="display:none;"></div>
   <div id="statsView" style="display:none;"></div>
   <div id="rulesView" style="display:none;"></div>
 
@@ -1751,16 +1764,19 @@ function renderRules(){
 function switchView(view){
   currentView = view;
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active', b.dataset.view===view));
+  document.getElementById('rulesBtn').classList.toggle('unlocked', view==='rules');
   document.getElementById('standingsView').style.display = view==='standings' ? '' : 'none';
   document.getElementById('rostersView').style.display = view==='rosters' ? '' : 'none';
   document.getElementById('scheduleView').style.display = view==='schedule' ? '' : 'none';
   document.getElementById('bracketView').style.display = view==='bracket' ? '' : 'none';
+  document.getElementById('bowlsView').style.display = view==='bowls' ? '' : 'none';
   document.getElementById('statsView').style.display = view==='stats' ? '' : 'none';
   document.getElementById('rulesView').style.display = view==='rules' ? '' : 'none';
   if(view==='standings') renderStandings();
   if(view==='rosters') renderRosters();
   if(view==='schedule') renderSchedule();
   if(view==='bracket') renderBracket();
+  if(view==='bowls') renderBowls();
   if(view==='stats') renderStats();
   if(view==='rules') renderRules();
 }
@@ -1768,6 +1784,8 @@ function switchView(view){
 document.querySelectorAll('.nav button').forEach(btn=>{
   btn.addEventListener('click', ()=>switchView(btn.dataset.view));
 });
+
+document.getElementById('rulesBtn').addEventListener('click', ()=>switchView('rules'));
 
 const commishBtn = document.getElementById('commishBtn');
 function syncCommishBtn(){
@@ -1795,5 +1813,6 @@ commishBtn.addEventListener('click', ()=>{
 })();
 </script>
 <script src="js/bracket.js"></script>
+<script src="js/bowls.js"></script>
 </body>
 </html>

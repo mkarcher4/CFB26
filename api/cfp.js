@@ -4,13 +4,14 @@
 //   POST {action:'submit'}   one submission per coach
 //   POST {pin, action:...}   commissioner actions
 import defaultConfig from '../server/cfp-default.js';
+import { checkCoach } from '../server/common.js';
 import * as store from '../server/store.js';
 import * as C from '../js/cfp-core.js';
 import { fetchPlayoffEvents, resultsFromEvents } from '../server/espn-cfp.js';
 
 const COACHES = ['Kneidel', 'Karcher', 'Greckel', 'DeFreese', 'Clack', 'Eber', 'Williamson', 'Stubel', 'Olvaney', 'Henley'];
 const K = {
-  config: 'cfb:cfp:config', results: 'cfb:cfp:results', codes: 'cfb:cfp:codes', sync: 'cfb:cfp:lastsync',
+  config: 'cfb:cfp:config', results: 'cfb:cfp:results', codes: 'cfb:cfp:codes', sync: 'cfb:cfp:lastsync', syncerr: 'cfb:cfp:syncerr',
   sub: (c) => `cfb:cfp:sub:${c}`,
 };
 const ADMIN_PIN = () => String(process.env.CFB_ADMIN_PIN || '2027');
@@ -50,12 +51,13 @@ async function autoSync(cfg, results) {
     if (Date.now() - last < 60_000) return results;
     await store.set(K.sync, Date.now());
     const events = await fetchPlayoffEvents(cfg.syncFrom || '20261215');
+    await store.del(K.syncerr);
     const r = resultsFromEvents(events, cfg.field, results);
     if (!r.changed) return results;
     await store.set(K.results, r.results);
     if (r.titleTotal != null && cfg.titleTotal == null) await store.set(K.config, { ...((await store.get(K.config)) || {}), titleTotal: r.titleTotal });
     return r.results;
-  } catch (e) { console.warn('cfp autosync failed', e.message); return results; }
+  } catch (e) { console.warn('cfp autosync failed', e.message); await store.set(K.syncerr, { ts: Date.now(), msg: e.message }).catch(() => {}); return results; }
 }
 
 const isClosed = (cfg) => cfg.mode === 'locked' || (cfg.deadline && Date.now() > Date.parse(cfg.deadline));
@@ -74,11 +76,17 @@ export default async function handler(req, res) {
       return send(res, 200, {
         config: cfg, results, submitted, closed: !!isClosed(cfg), now: Date.now(),
         subs: reveal ? subs : {},
+        needsClientSync: !!(await store.get(K.syncerr)) && cfg.autoScore !== false && !C.GAME_IDS.every((id) => results[id] != null),
       });
     }
     if (req.method !== 'POST') return fail(res, 405, 'GET or POST only');
     const b = await readBody(req);
 
+    if (b.action === 'ingest' && !b.pin) { // browser-fetched ESPN events, used when the server can't reach ESPN
+      const bad = await checkCoach(String(b.coach || ''), b.code);
+      if (bad) return fail(res, bad[0], bad[1]);
+      return ingestEvents(res, b);
+    }
     // ---- coach actions ----
     if (b.action === 'verify' || b.action === 'submit') {
       const coach = String(b.coach || '');
@@ -108,6 +116,7 @@ export default async function handler(req, res) {
     if (String(b.pin || '') !== ADMIN_PIN()) return fail(res, 401, 'Wrong commissioner PIN');
     const cfg = await loadConfig();
     switch (b.action) {
+      case 'ingest': return ingestEvents(res, b);
       case 'checkPin': return send(res, 200, { ok: true });
       case 'getCodes': return send(res, 200, { ok: true, codes: (await store.get(K.codes)) || {} });
       case 'setAllCodes': { // give every coach the same code
@@ -178,4 +187,17 @@ export default async function handler(req, res) {
     console.error(e);
     return fail(res, 500, e.message || 'Server error');
   }
+}
+
+async function ingestEvents(res, b) {
+  if (!Array.isArray(b.events) || b.events.length > 1500) return fail(res, 400, 'Bad events');
+  const cfg = await loadConfig();
+  const results = (await store.get(K.results)) || {};
+  const r = resultsFromEvents(b.events, cfg.field, results);
+  if (r.changed) {
+    await store.set(K.results, r.results);
+    if (r.titleTotal != null && cfg.titleTotal == null) await store.set(K.config, { ...((await store.get(K.config)) || {}), titleTotal: r.titleTotal });
+  }
+  await store.del(K.syncerr);
+  return send(res, 200, { ok: true, changed: r.changed });
 }
