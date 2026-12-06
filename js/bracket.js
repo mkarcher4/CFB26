@@ -65,10 +65,18 @@ async function brLoadLogos() {
   if (list.length) { BRL.map = list; BRL.err = ''; try { localStorage.setItem('cfb26-logos2', JSON.stringify({ t: Date.now(), list })); } catch {} }
   if (BR.state) brDraw();
 }
+// ESPN team ids for the usual playoff contenders. Used first, so common teams never depend on name matching.
+const BR_IDS = { 'alabama':333,'arizona':12,'arizona state':9,'arkansas':8,'army':349,'auburn':2,'baylor':239,'boise state':68,'boston college':103,'byu':252,'brigham young':252,'california':25,'cincinnati':2132,'clemson':228,'colorado':38,'duke':150,'florida':57,'florida state':52,'fresno state':278,'georgia':61,'georgia tech':59,'houston':248,'illinois':356,'indiana':84,'iowa':2294,'iowa state':66,'james madison':256,'kansas':2305,'kansas state':2306,'kentucky':96,'liberty':2335,'louisiana':309,'louisville':97,'lsu':99,'maryland':120,'memphis':235,'miami':2390,'miami fl':2390,'miami florida':2390,'miami hurricanes':2390,'michigan':130,'michigan state':127,'minnesota':135,'mississippi state':344,'missouri':142,'navy':2426,'nc state':152,'nebraska':158,'north carolina':153,'north texas':249,'northwestern':77,'notre dame':87,'ohio state':194,'oklahoma':201,'oklahoma state':197,'ole miss':145,'mississippi':145,'oregon':2483,'oregon state':204,'penn state':213,'pittsburgh':221,'pitt':221,'purdue':2509,'rutgers':164,'san diego state':21,'smu':2567,'south carolina':2579,'south florida':58,'stanford':24,'syracuse':183,'tcu':2628,'tennessee':2633,'texas':251,'texas a&m':245,'texas am':245,'texas tech':2641,'toledo':2649,'troy':2653,'tulane':2655,'ucf':2116,'ucla':26,'usc':30,'utah':254,'vanderbilt':238,'virginia':258,'virginia tech':259,'wake forest':154,'washington':264,'washington state':265,'west virginia':277,'wisconsin':275 };
+const brImg = (src) => `<img class="bk-logo" src="${src}" alt="" loading="lazy" onerror="this.remove()">`;
 function brLogo(name) {
-  const n = brNorm(name); if (!n || !BRL.map) return '';
-  let t = BRL.map.find((x) => x.keys[0] === n || x.keys[1] === n || x.keys[3] === n) || BRL.map.find((x) => x.keys.includes(n));
-  return t ? `<img class="bk-logo" src="${t.logo}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  let n = brNorm(name); if (!n) return '';
+  const plain = n.replace(/\s*\(fl\)$/, ' fl').replace(/\s*\(florida\)$/, ' fl').replace(/[()]/g, '').replace(/^the /, '').replace(/^university of /, '').trim();
+  const id = BR_IDS[plain] || BR_IDS[n];
+  if (id) return brImg(`https://a.espncdn.com/i/teamlogos/ncaa/500/${id}.png`);
+  if (!BRL.map) return '';
+  const hit = BRL.map.find((x) => x.keys[0] === n || x.keys[1] === n || x.keys[3] === n) || BRL.map.find((x) => x.keys.includes(n) || x.keys.includes(plain))
+    || BRL.map.find((x) => x.keys.some((k) => k.length > 3 && n.startsWith(k + ' ')));
+  return hit ? brImg(hit.logo) : '';
 }
 const brTeam = (seed) => {
   if (seed == null) return null;
