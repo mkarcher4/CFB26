@@ -246,7 +246,7 @@
    "bowlAppearance": false,
    "heisman": false,
    "p4ChampAppear": true,
-   "p4ChampWin": false,
+   "p4ChampWin": true,
    "g5ChampAppear": false,
    "g5ChampWin": false,
    "nonPlayoffBowlWin": false,
