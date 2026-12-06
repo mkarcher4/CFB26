@@ -110,6 +110,13 @@ export default async function handler(req, res) {
     switch (b.action) {
       case 'checkPin': return send(res, 200, { ok: true });
       case 'getCodes': return send(res, 200, { ok: true, codes: (await store.get(K.codes)) || {} });
+      case 'setAllCodes': { // give every coach the same code
+        const code = String(b.code || '').trim();
+        if (!/^[A-Za-z0-9]{3,12}$/.test(code)) return fail(res, 400, 'Code must be 3-12 letters or numbers');
+        const codes = {}; for (const c of COACHES) codes[c] = code;
+        await store.set(K.codes, codes);
+        return send(res, 200, { ok: true, codes });
+      }
       case 'genCodes': { // fill in missing codes; regenerate all when b.all
         const codes = b.all ? {} : ((await store.get(K.codes)) || {});
         for (const c of COACHES) if (!codes[c]) codes[c] = C.newCode();

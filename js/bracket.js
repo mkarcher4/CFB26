@@ -209,7 +209,7 @@ function brAdminHtml() {
   if (BR.codes) {
     h += PEOPLE.map((p) => `<div class="br-row"><span>${p}</span><b class="mono">${BR.codes[p] || '&ndash;'}</b></div>`).join('');
   }
-  h += `<button class="br-btn" id="adShowCodes">Show codes</button> <button class="br-btn primary" id="adGenCodes">Create missing codes</button> <button class="br-btn" id="adRegenCodes">Regenerate all</button></div>`;
+  h += `<label class="br-note">Or give everyone the same code</label><input class="br-input" id="adSameCode" value="2027" maxlength="12"><button class="br-btn primary" id="adSetSame">Set all codes to this</button><br><button class="br-btn" id="adShowCodes">Show codes</button> <button class="br-btn primary" id="adGenCodes">Create missing codes</button> <button class="br-btn" id="adRegenCodes">Regenerate all</button></div>`;
   h += `<div class="card br-card"><div class="br-h">Submissions</div>`
     + PEOPLE.map((p) => `<div class="br-row"><span>${p}</span><span>${st.submitted[p] ? `<span class="ok">Submitted</span> <button class="br-btn sm" data-adreset="${p}">Reset</button>` : '<span class="faint">None</span>'}</span></div>`).join('')
     + `<button class="br-btn danger" id="adResetAll">Clear all brackets and results</button></div>`;
@@ -264,6 +264,7 @@ function brWire(el) {
     const same = BR.state.results[b.dataset.adgame] === Number(b.dataset.adwin);
     await brApi({ pin: pin(), action: 'setResult', game: b.dataset.adgame, winner: same ? null : Number(b.dataset.adwin) });
   }));
+  on('#adSetSame', () => brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'setAllCodes', code: q('#adSameCode').value })).codes; BR.msg = 'All coaches now use that code.'; }));
   on('#adShowCodes', () => brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'getCodes' })).codes; }));
   on('#adGenCodes', () => brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'genCodes' })).codes; }));
   on('#adRegenCodes', () => { if (confirm('Regenerate ALL codes? Coaches who already have a code will need the new one.')) brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'genCodes', all: true })).codes; }); });
