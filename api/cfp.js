@@ -52,7 +52,7 @@ const isClosed = (cfg) => cfg.mode === 'locked' || (cfg.deadline && Date.now() >
 
 export default async function handler(req, res) {
   try {
-    if (!store.storageReady) return fail(res, 503, 'Bracket storage is not set up yet. The commissioner needs to connect Upstash Redis in Vercel.');
+    if (!store.storageReady) return fail(res, 503, 'Bracket storage is not set up yet. The commissioner needs to connect a Neon database in Vercel.');
 
     if (req.method === 'GET') {
       const [cfg, results, subs] = await Promise.all([loadConfig(), store.get(K.results), loadSubs()]);

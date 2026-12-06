@@ -1,24 +1,23 @@
-// Tiny key-value layer: Upstash Redis over its REST API in production,
+// Tiny key-value layer: Neon Postgres (over HTTP) in production,
 // an in-memory map (saved to .data/dev-store.json) for local dev.
 import fs from 'node:fs';
 import path from 'node:path';
 
-const URL_ = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-const TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+const DB_URL = process.env.DATABASE_URL || process.env.POSTGRES_URL || process.env.POSTGRES_PRISMA_URL;
 
-export const usingRedis = !!(URL_ && TOKEN);
-// On Vercel without Redis, memory would be per-instance and silently lose data.
-export const storageReady = usingRedis || !process.env.VERCEL;
+export const usingDb = !!DB_URL;
+// On Vercel without a database, memory would be per-instance and silently lose data.
+export const storageReady = usingDb || !process.env.VERCEL;
 
-async function redis(cmds) {
-  const res = await fetch(`${URL_}/pipeline`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(cmds),
-  });
-  if (!res.ok) throw new Error(`Redis ${res.status}: ${await res.text()}`);
-  const out = await res.json();
-  return out.map((r) => { if (r.error) throw new Error(`Redis: ${r.error}`); return r.result; });
+let _sql = null, _ready = null;
+async function sql() {
+  if (!_sql) {
+    const { neon } = await import('@neondatabase/serverless');
+    _sql = neon(DB_URL);
+  }
+  if (!_ready) _ready = _sql`CREATE TABLE IF NOT EXISTS cfb_kv (key text PRIMARY KEY, value text NOT NULL)`.catch((e) => { _ready = null; throw e; });
+  await _ready;
+  return _sql;
 }
 
 const DEV_FILE = path.join(process.cwd(), '.data', 'dev-store.json');
@@ -37,29 +36,37 @@ function saveMem() {
 const parse = (s) => { if (s == null) return null; try { return JSON.parse(s); } catch { return s; } };
 
 export async function get(key) {
-  if (!usingRedis) return parse(memory().get(key) ?? null);
-  const [v] = await redis([['GET', key]]);
-  return parse(v);
+  if (!usingDb) return parse(memory().get(key) ?? null);
+  const q = await sql();
+  const rows = await q`SELECT value FROM cfb_kv WHERE key = ${key}`;
+  return rows.length ? parse(rows[0].value) : null;
 }
 export async function mget(keys) {
   if (!keys.length) return [];
-  if (!usingRedis) return keys.map((k) => parse(memory().get(k) ?? null));
-  const [vals] = await redis([['MGET', ...keys]]);
-  return vals.map(parse);
+  if (!usingDb) return keys.map((k) => parse(memory().get(k) ?? null));
+  const q = await sql();
+  const rows = await q`SELECT key, value FROM cfb_kv WHERE key = ANY(${keys}::text[])`;
+  const m = new Map(rows.map((r) => [r.key, r.value]));
+  return keys.map((k) => parse(m.get(k) ?? null));
 }
 export async function set(key, value) {
-  if (!usingRedis) { memory().set(key, JSON.stringify(value)); saveMem(); return; }
-  await redis([['SET', key, JSON.stringify(value)]]);
+  if (!usingDb) { memory().set(key, JSON.stringify(value)); saveMem(); return; }
+  const q = await sql();
+  const v = JSON.stringify(value);
+  await q`INSERT INTO cfb_kv (key, value) VALUES (${key}, ${v}) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`;
 }
 // Set only if the key does not exist yet. Returns true when written. Makes "one submission" race-proof.
 export async function setIfAbsent(key, value) {
-  if (!usingRedis) { if (memory().has(key)) return false; memory().set(key, JSON.stringify(value)); saveMem(); return true; }
-  const [r] = await redis([['SET', key, JSON.stringify(value), 'NX']]);
-  return r === 'OK';
+  if (!usingDb) { if (memory().has(key)) return false; memory().set(key, JSON.stringify(value)); saveMem(); return true; }
+  const q = await sql();
+  const v = JSON.stringify(value);
+  const rows = await q`INSERT INTO cfb_kv (key, value) VALUES (${key}, ${v}) ON CONFLICT (key) DO NOTHING RETURNING key`;
+  return rows.length === 1;
 }
 export async function del(keys) {
   keys = [].concat(keys);
   if (!keys.length) return;
-  if (!usingRedis) { keys.forEach((k) => memory().delete(k)); saveMem(); return; }
-  await redis([['DEL', ...keys]]);
+  if (!usingDb) { keys.forEach((k) => memory().delete(k)); saveMem(); return; }
+  const q = await sql();
+  await q`DELETE FROM cfb_kv WHERE key = ANY(${keys}::text[])`;
 }
