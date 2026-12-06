@@ -397,7 +397,7 @@
 
   /* ===== 12-team bracket graphic ===== */
   .bk-scroll{ overflow-x:auto; padding:2px 0 8px; margin:0 -4px; -webkit-overflow-scrolling:touch; }
-  .bk-grid{ display:grid; grid-template-columns:repeat(4, 158px); grid-template-rows:26px repeat(8, 40px); column-gap:28px; min-width:max-content; padding:0 4px; }
+  .bk-grid{ display:grid; grid-template-columns:repeat(4, 178px); grid-template-rows:26px repeat(8, 52px); column-gap:28px; min-width:max-content; padding:0 4px; }
   .bk-head{ font-size:11px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); align-self:start; }
   .bk-slot{ position:relative; display:flex; align-items:center; }
   .bk-game{ width:100%; background:var(--turf); border:1px solid var(--line); border-radius:8px; overflow:hidden; position:relative; z-index:1; }
@@ -414,6 +414,9 @@
   .bk-team.picked.wrong, .bk-team.picked.dead{ color:var(--steel); background:rgba(244,241,230,.04); } .bk-team.picked.wrong .bk-name, .bk-team.picked.dead .bk-name{ text-decoration:line-through; text-decoration-color:rgba(244,241,230,.35); }
   .bk-team .br-badge{ position:static; margin-left:auto; flex:none; }
   .bk-logo{ width:18px; height:18px; object-fit:contain; flex:none; }
+  .bk-venue{ display:flex; flex-direction:column; gap:1px; padding:4px 8px 5px; background:rgba(0,0,0,.18); border-top:1px solid var(--line); line-height:1.2; }
+  .bk-venue b{ font-size:9px; letter-spacing:.04em; color:var(--amber); font-weight:800; white-space:nowrap; }
+  .bk-venue span{ font-size:9px; color:var(--steel); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .bk-bye{ font-size:9px; letter-spacing:.08em; color:var(--steel); font-weight:800; }
   .bk-team.tbd{ color:var(--steel); font-weight:400; font-style:italic; }
   .bk-team.won{ background:rgba(90,170,110,.22); color:#c8f0d2; } .bk-team.won .bk-seed{ background:#5aaa6e; color:var(--turf-dark); }
