@@ -74,8 +74,8 @@ const BR_SITES = {
   q2: ['Rose Bowl · Jan 1', 'Rose Bowl, Pasadena'],
   q3: ['Fiesta Bowl · Dec 30', 'State Farm Stadium, Glendale'],
   q4: ['Cotton Bowl · Jan 1', 'AT&T Stadium, Arlington'],
-  s1: ['Semifinal · Jan 14-15', 'Orange Bowl or Sugar Bowl'],
-  s2: ['Semifinal · Jan 14-15', 'Orange Bowl or Sugar Bowl'],
+  s1: ['Orange Bowl · Jan 14', 'Hard Rock Stadium, Miami Gardens'],
+  s2: ['Sugar Bowl · Jan 15', 'Caesars Superdome, New Orleans'],
   nc: ['Championship · Jan 25', 'Allegiant Stadium, Las Vegas'],
 };
 function brVenueHtml(g) {
