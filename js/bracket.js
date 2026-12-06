@@ -1,0 +1,271 @@
+// Bracket tab: pick the 12-team College Football Playoff, 1 submission per coach.
+// Classic script; shares globals (PEOPLE, commissionerUnlocked, COMMISSIONER_PIN) with index.html.
+const BR = { C: null, state: null, tab: 'mine', coach: '', code: '', submission: null, draft: {}, tb: '', confirming: false, msg: '', busy: false, open: null, codes: null, error: '' };
+const brEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+async function brApi(body) {
+  const res = await fetch('/api/cfp', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+  let j = {}; try { j = await res.json(); } catch {}
+  if (!res.ok) throw new Error(j.error || `Request failed (${res.status})`);
+  return j;
+}
+async function brLoad() {
+  if (!BR.C) BR.C = await import('/js/cfp-core.js');
+  try {
+    const res = await fetch('/api/cfp', { cache: 'no-store' });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok) { BR.error = j.error || `Could not load the bracket (${res.status})`; BR.state = null; }
+    else { BR.state = j; BR.error = ''; }
+  } catch (e) { BR.error = 'Could not reach the bracket service.'; BR.state = null; }
+}
+const brTeam = (seed) => {
+  if (seed == null) return null;
+  const t = BR.state && BR.state.config.field.find((x) => x.seed === seed);
+  return t ? t.name : `Seed ${seed}`;
+};
+const brDraftKey = () => `cfb26-bracket-draft-${BR.coach}`;
+function brSaveDraft() { try { localStorage.setItem(brDraftKey(), JSON.stringify({ picks: BR.draft, tb: BR.tb })); } catch {} }
+function brLoadDraft() {
+  BR.draft = {}; BR.tb = '';
+  try { const d = JSON.parse(localStorage.getItem(brDraftKey()) || 'null'); if (d) { BR.draft = BR.C.cleanPicks(d.picks || {}); BR.tb = d.tb ?? ''; } } catch {}
+}
+
+// ---------- rendering helpers ----------
+function brGameLabel(g) {
+  const names = { r1a: '5 vs 12', r1b: '6 vs 11', r1c: '7 vs 10', r1d: '8 vs 9' };
+  return names[g.id] || '';
+}
+// Read-only view of one bracket. picks: {game: seed}; status: per-game from scoreBracket (optional).
+function brBracketHtml(picks, status, points) {
+  const C = BR.C; let h = '';
+  C.ROUNDS.forEach((r) => {
+    h += `<div class="br-round"><div class="br-round-h"><span>${r.label}</span><span class="br-pts">${points[r.key]} pts each</span></div>`;
+    C.GAMES.filter((g) => g.round === r.key).forEach((g) => {
+      const [a, b] = C.participants(g, picks);
+      const st = status ? status[g.id] : '';
+      const pick = picks[g.id];
+      const side = (s) => s == null ? `<div class="br-team empty">TBD</div>`
+        : `<div class="br-team ${pick === s ? 'picked ' + (st || '') : ''}"><span class="br-seed">${s}</span>${brEsc(brTeam(s))}</div>`;
+      const badge = st === 'right' ? `<span class="br-badge ok">+${points[r.key]}</span>` : st === 'wrong' ? `<span class="br-badge bad">&#10005;</span>`
+        : st === 'dead' ? `<span class="br-badge dead">out</span>` : st === 'alive' ? `<span class="br-badge pend">pending</span>` : '';
+      h += `<div class="br-game">${side(a)}${side(b)}${badge}</div>`;
+    });
+    h += '</div>';
+  });
+  return h;
+}
+function brScoreFor(sub) { return BR.C.scoreBracket(sub.picks, BR.state.results, BR.state.config.points || BR.C.POINTS); }
+const brPoints = () => (BR.state && BR.state.config.points) || BR.C.POINTS;
+
+function brStandingsRows() {
+  const st = BR.state, C = BR.C; const tot = st.config.titleTotal;
+  const rows = PEOPLE.map((p) => {
+    const sub = st.subs[p]; const has = !!st.submitted[p];
+    const sc = sub ? brScoreFor(sub) : null;
+    return { p, has, sub, sc };
+  });
+  rows.sort((a, b) => {
+    if (!a.sc || !b.sc) return (b.sc ? 1 : 0) - (a.sc ? 1 : 0) || (b.has - a.has);
+    if (b.sc.earned !== a.sc.earned) return b.sc.earned - a.sc.earned;
+    if (tot != null && a.sub.tiebreaker != null && b.sub.tiebreaker != null) {
+      const d = Math.abs(a.sub.tiebreaker - tot) - Math.abs(b.sub.tiebreaker - tot);
+      if (d) return d;
+    }
+    return b.sc.possible - a.sc.possible;
+  });
+  return rows;
+}
+
+// ---------- main render ----------
+async function renderBracket() {
+  if (!BR.coach) { try { BR.coach = localStorage.getItem('cfb26-bracket-coach') || ''; } catch {} }
+  const el = document.getElementById('bracketView');
+  if (!BR.C || !BR.state) { el.innerHTML = '<div class="br-note">Loading bracket&hellip;</div>'; await brLoad(); }
+  brDraw();
+}
+function brDraw() {
+  const el = document.getElementById('bracketView');
+  if (BR.error || !BR.state) {
+    el.innerHTML = `<div class="card br-card"><div class="br-h">Bracket</div><p class="br-note">${brEsc(BR.error || 'Not available.')}</p><button class="br-btn" id="brRetry">Try again</button></div>`;
+    document.getElementById('brRetry').onclick = async () => { await brLoad(); brDraw(); };
+    return;
+  }
+  const st = BR.state, cfg = st.config;
+  if (!commissionerUnlocked && BR.tab === 'admin') BR.tab = 'mine';
+  const tabs = [['mine', 'My Bracket'], ['standings', 'Standings'], ['official', 'Results']];
+  if (commissionerUnlocked) tabs.push(['admin', 'Commissioner']);
+  let h = `<div class="br-tabs">${tabs.map(([k, l]) => `<button class="${BR.tab === k ? 'active' : ''}" data-brtab="${k}">${l}</button>`).join('')}<button class="br-refresh" id="brRefresh" title="Refresh">&#8635;</button></div>`;
+  const modeNote = cfg.mode === 'practice'
+    ? `<div class="br-banner practice"><b>Practice mode.</b> The field below is a mock based on the Dec. 1 committee rankings. All practice brackets will be cleared when the official field is posted.</div>`
+    : st.closed ? `<div class="br-banner locked"><b>Picks are closed.</b> Brackets are locked in.</div>`
+    : `<div class="br-banner open"><b>Picks are open.</b> One submission per coach, and it is final.${cfg.deadline ? ' Deadline: ' + brEsc(new Date(cfg.deadline).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })) + '.' : ''}</div>`;
+  h += modeNote;
+  if (BR.msg) h += `<div class="br-msg">${brEsc(BR.msg)}</div>`;
+  if (BR.tab === 'mine') h += brMineHtml();
+  else if (BR.tab === 'standings') h += brStandingsHtml();
+  else if (BR.tab === 'official') h += brOfficialHtml();
+  else h += brAdminHtml();
+  el.innerHTML = h;
+  brWire(el);
+}
+
+function brMineHtml() {
+  const st = BR.state, C = BR.C, cfg = st.config;
+  if (!BR.coach || BR.submission === undefined || !BR.verified) {
+    return `<div class="card br-card"><div class="br-h">Sign in to pick</div>
+      <p class="br-note">Choose your name and enter the personal code the commissioner gave you.</p>
+      <select class="sched-week-select" id="brCoach"><option value="">Choose your name</option>${PEOPLE.map((p) => `<option ${BR.coach === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
+      <input class="br-input" id="brCode" inputmode="numeric" autocomplete="off" placeholder="Personal code" value="${brEsc(BR.code)}">
+      <button class="br-btn primary" id="brStart">Continue</button></div>`;
+  }
+  if (BR.submission) {
+    const sc = brScoreFor(BR.submission);
+    return `<div class="card br-card"><div class="br-h">${brEsc(BR.coach)}'s bracket <span class="br-lock">submitted</span></div>
+      <div class="br-sum"><div><b>${sc.earned}</b><span>points</span></div><div><b>${sc.possible}</b><span>possible</span></div><div><b>${sc.max}</b><span>max</span></div></div>
+      <p class="br-note">Submitted ${brEsc(new Date(BR.submission.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}. Tiebreaker (title game total points): ${BR.submission.tiebreaker ?? 'none'}.</p>
+      ${brBracketHtml(BR.submission.picks, sc.status, brPoints())}
+      <button class="br-btn" id="brSignOut">Not you? Switch coach</button></div>`;
+  }
+  if (st.closed) return `<div class="card br-card"><div class="br-h">Picks are closed</div><p class="br-note">You did not submit a bracket before picks closed.</p><button class="br-btn" id="brSignOut">Switch coach</button></div>`;
+  // pick UI
+  const picked = Object.keys(BR.draft).length;
+  let h = `<div class="card br-card"><div class="br-h">${brEsc(BR.coach)}: pick your bracket <span class="br-lock">${picked}/11</span></div>
+    <p class="br-note">Tap a team to advance it. Points per correct pick: ${C.ROUNDS.map((r) => r.label.replace('National ', '') + ' ' + brPoints()[r.key]).join(', ')}. Max ${C.MAX_POINTS(brPoints())}.</p>`;
+  C.ROUNDS.forEach((r) => {
+    h += `<div class="br-round"><div class="br-round-h"><span>${r.label}</span><span class="br-pts">${brPoints()[r.key]} pts each</span></div>`;
+    C.GAMES.filter((g) => g.round === r.key).forEach((g) => {
+      const [a, b] = C.participants(g, BR.draft);
+      const btn = (s) => s == null ? `<div class="br-team empty">Winner of earlier game</div>`
+        : `<button class="br-team pick ${BR.draft[g.id] === s ? 'picked' : ''}" data-game="${g.id}" data-seed="${s}"><span class="br-seed">${s}</span>${brEsc(brTeam(s))}</button>`;
+      h += `<div class="br-game">${btn(a)}${btn(b)}</div>`;
+    });
+    h += '</div>';
+  });
+  h += `<div class="br-round"><div class="br-round-h"><span>Tiebreaker</span></div>
+    <label class="br-note" for="brTb">Total combined points scored in the National Championship game (used only to break ties).</label>
+    <input class="br-input" id="brTb" inputmode="numeric" placeholder="e.g. 52" value="${brEsc(BR.tb)}"></div>`;
+  if (BR.confirming) {
+    h += `<div class="br-banner locked"><b>Submit final bracket?</b> You only get one submission and it cannot be changed.</div>
+      <button class="br-btn primary" id="brConfirm" ${BR.busy ? 'disabled' : ''}>Yes, submit my bracket</button> <button class="br-btn" id="brCancel">Go back</button>`;
+  } else {
+    h += `<button class="br-btn primary" id="brSubmit" ${picked < 11 ? 'disabled' : ''}>Review &amp; submit</button> <button class="br-btn" id="brSignOut">Switch coach</button>`;
+    if (cfg.mode === 'practice') h += `<p class="br-note">Practice mode: submitting now is a test run and will be cleared when the official bracket is set.</p>`;
+  }
+  return h + '</div>';
+}
+
+function brStandingsHtml() {
+  const st = BR.state, rows = brStandingsRows(), reveal = Object.keys(st.subs).length > 0 || st.closed || st.config.mode !== 'open';
+  const anyDecided = Object.keys(st.results).length > 0;
+  let h = `<div class="card br-card"><div class="br-h">Bracket standings</div>`;
+  if (!reveal) {
+    h += `<p class="br-note">Picks are hidden until the bracket locks. Here is who has submitted:</p>`;
+    h += PEOPLE.map((p) => `<div class="br-row"><span>${p}</span><span class="${st.submitted[p] ? 'ok' : 'faint'}">${st.submitted[p] ? 'Submitted' : 'Not yet'}</span></div>`).join('');
+    return h + '</div>';
+  }
+  h += `<div class="table-scroll"><table class="data-table br-table"><thead><tr><th>#</th><th>Coach</th><th class="num">Points</th><th class="num">Possible</th><th class="num">Max</th></tr></thead><tbody>`;
+  let rank = 0, prev = null;
+  rows.forEach((r, i) => {
+    if (r.sc) { const key = r.sc.earned + '|' + r.sc.possible; if (key !== prev) { rank = i + 1; prev = key; } }
+    const open = BR.open === r.p;
+    h += `<tr class="${r.sc ? 'br-click' : ''}${open ? ' br-open' : ''}" data-brrow="${r.p}"><td>${r.sc ? rank : '&ndash;'}</td><td>${r.p}${r.sc ? '' : ' <span class="faint">(no bracket)</span>'}</td>`
+      + (r.sc ? `<td class="num pos">${r.sc.earned}</td><td class="num">${r.sc.possible}</td><td class="num">${r.sc.max}</td>` : `<td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">&ndash;</td>`) + '</tr>';
+  });
+  h += `</tbody></table></div>`;
+  const sel = BR.open && rows.find((r) => r.p === BR.open && r.sc);
+  if (sel) h += `<div class="br-sel"><div class="br-h">${brEsc(sel.p)}'s bracket</div>${brBracketHtml(sel.sub.picks, sel.sc.status, brPoints())}<div class="br-note">Tiebreaker: ${sel.sub.tiebreaker ?? 'none'}</div></div>`;
+  h += `<p class="br-note">${anyDecided ? '' : 'No games have been played yet. '}Possible = points still reachable from picks whose team is alive. Tap a coach to see their bracket. Ties are broken by the title game total, then by points possible.</p></div>`;
+  return h;
+}
+
+function brOfficialHtml() {
+  const st = BR.state, C = BR.C;
+  const field = st.config.field.map((t) => `<div class="br-row"><span><span class="br-seed">${t.seed}</span>${brEsc(t.name)}</span><span class="faint">${t.seed <= 4 ? 'bye' : 'first round'}</span></div>`).join('');
+  const status = {}; C.GAMES.forEach((g) => { status[g.id] = ''; });
+  return `<div class="card br-card"><div class="br-h">Playoff field</div>${field}</div>
+    <div class="card br-card"><div class="br-h">Actual results</div>${brBracketHtml(st.results, null, brPoints())}</div>`;
+}
+
+function brAdminHtml() {
+  const st = BR.state, C = BR.C, cfg = st.config;
+  const dl = cfg.deadline ? new Date(Date.parse(cfg.deadline) - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+  let h = `<div class="card br-card"><div class="br-h">Status</div>
+    <select class="sched-week-select" id="adMode"><option value="practice" ${cfg.mode === 'practice' ? 'selected' : ''}>Practice (mock field, test picks)</option><option value="open" ${cfg.mode === 'open' ? 'selected' : ''}>Open (official, picks hidden)</option><option value="locked" ${cfg.mode === 'locked' ? 'selected' : ''}>Locked (picks closed and revealed)</option></select>
+    <label class="br-note">Auto-lock deadline (optional, your local time)</label><input class="br-input" type="datetime-local" id="adDeadline" value="${dl}">
+    <label class="br-note">Actual title game total points (for tiebreaks, after the game)</label><input class="br-input" id="adTitleTotal" inputmode="numeric" value="${cfg.titleTotal ?? ''}">
+    <button class="br-btn primary" id="adSaveStatus">Save status</button></div>`;
+  h += `<div class="card br-card"><div class="br-h">Playoff field</div><p class="br-note">Seeds 1-4 get byes. Saving a new field clears all results.</p>`
+    + cfg.field.map((t) => `<div class="br-fieldrow"><span class="br-seed">${t.seed}</span><input class="br-input" data-adseed="${t.seed}" value="${brEsc(t.name)}"></div>`).join('')
+    + `<label class="br-note"><input type="checkbox" id="adClearSubs"> Also clear all submitted brackets (use when publishing the official field)</label>
+    <button class="br-btn primary" id="adSaveField">Save field</button></div>`;
+  h += `<div class="card br-card"><div class="br-h">Game results</div><p class="br-note">Tap the winner once a game ends. Tap again to clear.</p>`;
+  C.GAMES.forEach((g) => {
+    const [a, b] = C.participants(g, st.results);
+    const btn = (s) => s == null ? `<span class="br-team empty">TBD</span>` : `<button class="br-team pick ${st.results[g.id] === s ? 'picked' : ''}" data-adgame="${g.id}" data-adwin="${s}"><span class="br-seed">${s}</span>${brEsc(brTeam(s))}</button>`;
+    h += `<div class="br-game">${btn(a)}${btn(b)}</div>`;
+  });
+  h += `</div><div class="card br-card"><div class="br-h">Personal codes</div><p class="br-note">Each coach needs their code to submit. Text each person their own code.</p>`;
+  if (BR.codes) {
+    h += PEOPLE.map((p) => `<div class="br-row"><span>${p}</span><b class="mono">${BR.codes[p] || '&ndash;'}</b></div>`).join('');
+  }
+  h += `<button class="br-btn" id="adShowCodes">Show codes</button> <button class="br-btn primary" id="adGenCodes">Create missing codes</button> <button class="br-btn" id="adRegenCodes">Regenerate all</button></div>`;
+  h += `<div class="card br-card"><div class="br-h">Submissions</div>`
+    + PEOPLE.map((p) => `<div class="br-row"><span>${p}</span><span>${st.submitted[p] ? `<span class="ok">Submitted</span> <button class="br-btn sm" data-adreset="${p}">Reset</button>` : '<span class="faint">None</span>'}</span></div>`).join('')
+    + `<button class="br-btn danger" id="adResetAll">Clear all brackets and results</button></div>`;
+  return h;
+}
+
+// ---------- events ----------
+async function brAct(fn) {
+  BR.busy = true; BR.msg = '';
+  try { await fn(); } catch (e) { BR.msg = e.message; }
+  BR.busy = false; await brLoad(); brDraw();
+}
+function brWire(el) {
+  const q = (s) => el.querySelector(s), on = (s, f) => { const n = q(s); if (n) n.onclick = f; };
+  el.querySelectorAll('[data-brtab]').forEach((b) => b.onclick = () => { BR.tab = b.dataset.brtab; BR.msg = ''; BR.confirming = false; brDraw(); });
+  on('#brRefresh', async () => { await brLoad(); brDraw(); });
+  on('#brStart', async () => {
+    const coach = q('#brCoach').value, code = q('#brCode').value.trim();
+    if (!coach || !code) { BR.msg = 'Pick your name and enter your code.'; return brDraw(); }
+    BR.coach = coach; BR.code = code;
+    try { const j = await brApi({ action: 'verify', coach, code }); BR.verified = true; BR.submission = j.submission; brLoadDraft(); BR.msg = ''; try { localStorage.setItem('cfb26-bracket-coach', coach); } catch {} }
+    catch (e) { BR.verified = false; BR.msg = e.message; }
+    brDraw();
+  });
+  on('#brSignOut', () => { BR.verified = false; BR.submission = null; BR.code = ''; BR.confirming = false; BR.msg = ''; brDraw(); });
+  el.querySelectorAll('[data-game]').forEach((b) => b.onclick = () => {
+    BR.draft[b.dataset.game] = Number(b.dataset.seed); BR.draft = BR.C.cleanPicks(BR.draft); brSaveDraft(); BR.confirming = false; const y = window.scrollY; brDraw(); window.scrollTo(0, y);
+  });
+  const tb = q('#brTb'); if (tb) tb.oninput = () => { BR.tb = tb.value; brSaveDraft(); };
+  on('#brSubmit', () => { BR.confirming = true; brDraw(); window.scrollTo(0, document.body.scrollHeight); });
+  on('#brCancel', () => { BR.confirming = false; brDraw(); });
+  on('#brConfirm', () => brAct(async () => {
+    const j = await brApi({ action: 'submit', coach: BR.coach, code: BR.code, picks: BR.draft, tiebreaker: BR.tb === '' ? null : Number(BR.tb) });
+    BR.submission = j.submission; BR.confirming = false; BR.msg = 'Bracket submitted. Good luck!';
+    try { localStorage.removeItem(brDraftKey()); } catch {}
+    window.scrollTo(0, 0);
+  }));
+  el.querySelectorAll('[data-brrow]').forEach((r) => r.onclick = () => { if (!BR.state.subs[r.dataset.brrow]) return; BR.open = BR.open === r.dataset.brrow ? null : r.dataset.brrow; brDraw(); });
+  // admin
+  const pin = () => COMMISSIONER_PIN;
+  on('#adSaveStatus', () => brAct(async () => {
+    const d = q('#adDeadline').value; const tt = q('#adTitleTotal').value.trim();
+    await brApi({ pin: pin(), action: 'setConfig', mode: q('#adMode').value, deadline: d ? new Date(d).toISOString() : null, titleTotal: tt === '' ? null : Number(tt) });
+    BR.msg = 'Status saved.';
+  }));
+  on('#adSaveField', () => brAct(async () => {
+    const field = [...el.querySelectorAll('[data-adseed]')].map((i) => ({ seed: Number(i.dataset.adseed), name: i.value }));
+    await brApi({ pin: pin(), action: 'setConfig', field, resetSubmissions: q('#adClearSubs').checked });
+    BR.msg = 'Field saved. Results were cleared.';
+  }));
+  el.querySelectorAll('[data-adgame]').forEach((b) => b.onclick = () => brAct(async () => {
+    const same = BR.state.results[b.dataset.adgame] === Number(b.dataset.adwin);
+    await brApi({ pin: pin(), action: 'setResult', game: b.dataset.adgame, winner: same ? null : Number(b.dataset.adwin) });
+  }));
+  on('#adShowCodes', () => brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'getCodes' })).codes; }));
+  on('#adGenCodes', () => brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'genCodes' })).codes; }));
+  on('#adRegenCodes', () => { if (confirm('Regenerate ALL codes? Coaches who already have a code will need the new one.')) brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'genCodes', all: true })).codes; }); });
+  el.querySelectorAll('[data-adreset]').forEach((b) => b.onclick = () => { if (confirm(`Reset ${b.dataset.adreset}'s submission? They will be able to submit again.`)) brAct(() => brApi({ pin: pin(), action: 'resetCoach', coach: b.dataset.adreset })); });
+  on('#adResetAll', () => { if (confirm('Delete ALL submitted brackets and results?')) brAct(() => brApi({ pin: pin(), action: 'resetAll' })); });
+}

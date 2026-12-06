@@ -1,0 +1,161 @@
+// /api/cfp  —  College Football Playoff bracket contest.
+//   GET                      public state (config, results, who submitted, picks when revealed)
+//   POST {action:'verify'}   coach + code check
+//   POST {action:'submit'}   one submission per coach
+//   POST {pin, action:...}   commissioner actions
+import fs from 'node:fs';
+import path from 'node:path';
+import * as store from '../server/store.js';
+import * as C from '../js/cfp-core.js';
+
+const COACHES = ['Kneidel', 'Karcher', 'Greckel', 'DeFreese', 'Clack', 'Eber', 'Williamson', 'Stubel', 'Olvaney', 'Henley'];
+const K = {
+  config: 'cfb:cfp:config', results: 'cfb:cfp:results', codes: 'cfb:cfp:codes',
+  sub: (c) => `cfb:cfp:sub:${c}`,
+};
+const ADMIN_PIN = () => String(process.env.CFB_ADMIN_PIN || '2027');
+
+let defaults = null;
+function loadDefaults() {
+  if (!defaults) {
+    try { defaults = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'cfp-default.json'), 'utf8')); }
+    catch { defaults = { mode: 'practice', deadline: null, field: [] }; }
+  }
+  return defaults;
+}
+async function loadConfig() { return { ...loadDefaults(), ...((await store.get(K.config)) || {}) }; }
+
+function send(res, status, body) {
+  res.setHeader('Content-Type', 'application/json');
+  res.setHeader('Cache-Control', 'no-store');
+  res.statusCode = status;
+  res.end(JSON.stringify(body));
+}
+async function readBody(req) {
+  if (req.body && typeof req.body === 'object') return req.body;
+  if (typeof req.body === 'string') return JSON.parse(req.body || '{}');
+  const chunks = [];
+  for await (const c of req) chunks.push(c);
+  const s = Buffer.concat(chunks).toString('utf8');
+  return s ? JSON.parse(s) : {};
+}
+const fail = (res, status, error) => send(res, status, { error });
+
+async function loadSubs() {
+  const vals = await store.mget(COACHES.map(K.sub));
+  const out = {};
+  COACHES.forEach((c, i) => { if (vals[i]) out[c] = vals[i]; });
+  return out;
+}
+
+const isClosed = (cfg) => cfg.mode === 'locked' || (cfg.deadline && Date.now() > Date.parse(cfg.deadline));
+
+export default async function handler(req, res) {
+  try {
+    if (!store.storageReady) return fail(res, 503, 'Bracket storage is not set up yet. The commissioner needs to connect Upstash Redis in Vercel.');
+
+    if (req.method === 'GET') {
+      const [cfg, results, subs] = await Promise.all([loadConfig(), store.get(K.results), loadSubs()]);
+      const reveal = cfg.mode !== 'open' || isClosed(cfg);
+      const submitted = {};
+      for (const [c, s] of Object.entries(subs)) submitted[c] = { ts: s.ts };
+      return send(res, 200, {
+        config: cfg, results: results || {}, submitted, closed: !!isClosed(cfg), now: Date.now(),
+        subs: reveal ? subs : {},
+      });
+    }
+    if (req.method !== 'POST') return fail(res, 405, 'GET or POST only');
+    const b = await readBody(req);
+
+    // ---- coach actions ----
+    if (b.action === 'verify' || b.action === 'submit') {
+      const coach = String(b.coach || '');
+      if (!COACHES.includes(coach)) return fail(res, 400, 'Unknown coach');
+      const codes = (await store.get(K.codes)) || {};
+      if (!codes[coach]) return fail(res, 403, 'The commissioner has not issued personal codes yet.');
+      if (String(b.code || '').trim() !== codes[coach]) return fail(res, 401, 'Wrong code');
+      const existing = await store.get(K.sub(coach));
+      if (b.action === 'verify') return send(res, 200, { ok: true, submission: existing || null });
+
+      const cfg = await loadConfig();
+      if (isClosed(cfg)) return fail(res, 403, 'Picks are closed.');
+      if (existing) return fail(res, 409, 'You have already submitted a bracket. Only one submission is allowed.');
+      const err = C.validatePicks(b.picks);
+      if (err) return fail(res, 400, err);
+      const picks = {};
+      C.GAME_IDS.forEach((id) => { picks[id] = Number(b.picks[id]); });
+      const tb = b.tiebreaker === '' || b.tiebreaker == null ? null : Number(b.tiebreaker);
+      if (tb != null && (!Number.isFinite(tb) || tb < 0 || tb > 200)) return fail(res, 400, 'Tiebreaker must be a number from 0 to 200');
+      const sub = { picks, tiebreaker: tb, ts: Date.now() };
+      const ok = await store.setIfAbsent(K.sub(coach), sub);
+      if (!ok) return fail(res, 409, 'You have already submitted a bracket. Only one submission is allowed.');
+      return send(res, 200, { ok: true, submission: sub });
+    }
+
+    // ---- commissioner actions ----
+    if (String(b.pin || '') !== ADMIN_PIN()) return fail(res, 401, 'Wrong commissioner PIN');
+    const cfg = await loadConfig();
+    switch (b.action) {
+      case 'checkPin': return send(res, 200, { ok: true });
+      case 'getCodes': return send(res, 200, { ok: true, codes: (await store.get(K.codes)) || {} });
+      case 'genCodes': { // fill in missing codes; regenerate all when b.all
+        const codes = b.all ? {} : ((await store.get(K.codes)) || {});
+        for (const c of COACHES) if (!codes[c]) codes[c] = C.newCode();
+        await store.set(K.codes, codes);
+        return send(res, 200, { ok: true, codes });
+      }
+      case 'setConfig': { // { mode, deadline, field, resetSubmissions }
+        const next = { ...cfg };
+        if (b.mode != null) {
+          if (!['practice', 'open', 'locked'].includes(b.mode)) return fail(res, 400, 'Bad mode');
+          next.mode = b.mode;
+        }
+        if ('deadline' in b) {
+          if (b.deadline && !Number.isFinite(Date.parse(b.deadline))) return fail(res, 400, 'Bad deadline');
+          next.deadline = b.deadline || null;
+        }
+        if ('titleTotal' in b) next.titleTotal = b.titleTotal == null || b.titleTotal === '' ? null : Number(b.titleTotal);
+        if (b.field) {
+          const f = b.field.map((t) => ({ seed: Number(t.seed), name: String(t.name || '').trim().slice(0, 40) }));
+          if (f.length !== 12 || f.some((t, i) => t.seed !== i + 1 || !t.name)) return fail(res, 400, 'Field needs 12 team names, seeds 1-12');
+          next.field = f;
+        }
+        await store.set(K.config, next);
+        if (b.resetSubmissions) await store.del(COACHES.map(K.sub));
+        if (b.field || b.resetSubmissions) { /* a new field makes old results meaningless */ if (b.field) await store.set(K.results, {}); }
+        return send(res, 200, { ok: true, config: next });
+      }
+      case 'setResult': { // { game, winner|null }
+        const g = C.gameById(b.game);
+        if (!g) return fail(res, 400, 'Unknown game');
+        const results = (await store.get(K.results)) || {};
+        if (b.winner == null) {
+          // clearing a game also clears every later game that depended on it
+          const clear = (id) => { delete results[id]; C.GAMES.filter((x) => x.a.from === id || x.b.from === id).forEach((x) => clear(x.id)); };
+          clear(g.id);
+        } else {
+          const [pa, pb] = C.participants(g, results);
+          const w = Number(b.winner);
+          if (w !== pa && w !== pb) return fail(res, 400, 'That team is not in this game yet');
+          if (results[g.id] != null && results[g.id] !== w) {
+            const clear = (id) => { C.GAMES.filter((x) => x.a.from === id || x.b.from === id).forEach((x) => { delete results[x.id]; clear(x.id); }); };
+            clear(g.id);
+          }
+          results[g.id] = w;
+        }
+        await store.set(K.results, results);
+        return send(res, 200, { ok: true, results });
+      }
+      case 'resetCoach': {
+        if (!COACHES.includes(b.coach)) return fail(res, 400, 'Unknown coach');
+        await store.del(K.sub(b.coach));
+        return send(res, 200, { ok: true });
+      }
+      case 'resetAll': await store.del(COACHES.map(K.sub)); await store.set(K.results, {}); return send(res, 200, { ok: true });
+      default: return fail(res, 400, 'Unknown action');
+    }
+  } catch (e) {
+    console.error(e);
+    return fail(res, 500, e.message || 'Server error');
+  }
+}
