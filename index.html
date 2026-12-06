@@ -853,13 +853,16 @@ function personWeekPoints(person, weekIdx){
 
 // Conference championship game points (P4/G5 appearance + win), entered by the Commissioner.
 // Returns the coach's total plus which teams earned it, for the Week 14 Weekly Standings view.
-function champGamePoints(person){
-  const group = FIELD_GROUPS.find(g=>g.label==="Championship Games");
+function champGamePoints(person, labels){
+  const groups = FIELD_GROUPS.filter(g=> (labels || ["Championship Games"]).includes(g.label));
   let total = 0; const parts = [];
   DRAFT[person].forEach((team, i)=>{
     const st = state[person][i] || {};
     let t = 0;
-    group.fields.forEach(f=>{ if(st[f.key]) t += f.pts; });
+    groups.forEach(g=> g.fields.forEach(f=>{
+      const v = st[f.key];
+      if(f.type==="bool"){ if(v) t += f.pts; } else t += (Number(v)||0) * f.pts;
+    }));
     if(t){ total += t; parts.push({ team, pts:t }); }
   });
   return { total, parts };
@@ -1244,10 +1247,12 @@ function renderStandings(){
     html += `<option value="${wi}" ${wi===weeklyStandingsWeek?'selected':''}>${weekLabel(wi)}</option>`;
   });
   html += `</select>`;
-  const champMode = !weekIsScored(weeklyStandingsWeek);
-  if(champMode) html += `<div style="font-size:11px; color:var(--steel); margin:8px 0 0;">Championship game points (appearance and win) as entered by the Commissioner. These games aren't scored from the schedule, and there is no weekly prize.</div>`;
+  const postWeek = weeklyStandingsWeek === WEEKS.length - 1; // "Postseason"
+  const champMode = !weekIsScored(weeklyStandingsWeek) || postWeek;
+  if(postWeek) html += `<div style="font-size:11px; color:var(--steel); margin:8px 0 0;">Postseason points: Bowls &amp; Heisman (bowl eligible, bowl appearance, Heisman) plus Championship Games (appearance and win) plus Bowls / Playoff (non-playoff bowl wins, CFP appearance, bye, semifinal, CFP wins, National Championship appearance and win), as entered by the Commissioner.</div>`;
+  else if(champMode) html += `<div style="font-size:11px; color:var(--steel); margin:8px 0 0;">Championship game points (appearance and win) as entered by the Commissioner. These games aren't scored from the schedule, and there is no weekly prize.</div>`;
   const weeklyRanked = PEOPLE.map(p=>{
-    if(champMode){ const c = champGamePoints(p); return { person:p, points:c.total, parts:c.parts }; }
+    if(champMode){ const c = champGamePoints(p, postWeek ? ["Bowls & Heisman","Championship Games","Bowls / Playoff"] : null); return { person:p, points:c.total, parts:c.parts }; }
     return { person:p, points: personWeekPoints(p, weeklyStandingsWeek), parts:null };
   }).sort((a,b)=> b.points - a.points);
   const weeklyMax = Math.max(1, ...weeklyRanked.map(r=>Math.abs(r.points)));
@@ -1263,7 +1268,7 @@ function renderStandings(){
             <div class="rank-score mono">${r.points>0?'+':''}${r.points}</div>
           </div>
           <div class="track"><div class="track-fill" style="width:${pct}%;"></div></div>
-          ${champMode ? `<div style="font-size:11px; color:var(--steel); margin-top:3px;">${r.parts.length ? r.parts.map(x=>`${x.team} +${x.pts}`).join(' · ') : 'No championship game teams'}</div>` : ''}
+          ${champMode ? `<div style="font-size:11px; color:var(--steel); margin-top:3px;">${r.parts.length ? r.parts.map(x=>`${x.team} +${x.pts}`).join(' · ') : (postWeek ? 'No postseason points yet' : 'No championship game teams')}</div>` : ''}
         </div>
         <div></div>
       </div>`;
