@@ -1,6 +1,6 @@
 // Bracket tab: pick the 12-team College Football Playoff, 1 submission per coach.
 // Classic script; shares globals (PEOPLE, commissionerUnlocked, COMMISSIONER_PIN) with index.html.
-const BR = { C: null, state: null, tab: 'mine', coach: '', code: '', submission: null, draft: {}, tb: '', confirming: false, msg: '', busy: false, open: null, codes: null, error: '' };
+const BR = { C: null, state: null, tab: 'mine', coach: '', code: '', stage: 'pick', submission: null, draft: {}, tb: '', confirming: false, msg: '', busy: false, open: null, codes: null, error: '' };
 const brEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 async function brApi(body) {
@@ -129,8 +129,12 @@ function brStandingsRows() {
 }
 
 // ---------- main render ----------
+async function brSignIn(coach, pin) {
+  const j = await brApi({ action: 'verify', coach, code: pin });
+  BR.coach = coach; BR.code = pin; BR.verified = true; BR.submission = j.submission; brLoadDraft(); BR.msg = '';
+}
 async function renderBracket() {
-  if (!BR.coach) { try { BR.coach = localStorage.getItem('cfb26-bracket-coach') || ''; } catch {} }
+  if (!BR.verified) { const a = PinAuth.saved(); if (a) { try { await brSignIn(a.coach, a.pin); } catch { PinAuth.clear(); } } }
   const el = document.getElementById('bracketView');
   if (!BR.C || !BR.state) { el.innerHTML = '<div class="br-note">Loading bracket&hellip;</div>'; await brLoad(); }
   brDraw();
@@ -164,12 +168,7 @@ function brDraw() {
 
 function brMineHtml() {
   const st = BR.state, C = BR.C, cfg = st.config;
-  if (!BR.coach || BR.submission === undefined || !BR.verified) {
-    return `<div class="card br-card"><div class="br-h">Sign in to pick</div>
-      <p class="br-note">Choose your name to make or view your bracket. You get one submission.</p>
-      <select class="sched-week-select" id="brCoach"><option value="">Choose your name</option>${PEOPLE.map((p) => `<option ${BR.coach === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
-      <button class="br-btn primary" id="brStart">Continue</button></div>`;
-  }
+  if (!BR.verified) return PinAuth.html('br', BR, 'Choose your name to make or view your bracket. You get one submission.');
   if (BR.submission) {
     const sc = brScoreFor(BR.submission);
     return `<div class="card br-card"><div class="br-h">${brEsc(BR.coach)}'s bracket <span class="br-lock">submitted</span></div>
@@ -284,11 +283,11 @@ function brAdminHtml() {
     const btn = (s) => s == null ? `<span class="br-team empty">TBD</span>` : `<button class="br-team pick ${st.results[g.id] === s ? 'picked' : ''}" data-adgame="${g.id}" data-adwin="${s}"><span class="br-seed">${s}</span>${brEsc(brTeam(s))}</button>`;
     h += `<div class="br-game">${btn(a)}${btn(b)}</div>`;
   });
-  h += `</div><div class="card br-card"><div class="br-h">Personal codes</div><p class="br-note">Codes are no longer required to sign in or submit; coaches just pick their name.</p>`;
+  h += `</div><div class="card br-card"><div class="br-h">Coach PINs</div><p class="br-note">Each coach creates their own PIN once (used on the Bracket and Bowls tabs). Reset a PIN if a coach forgets it, and they can create a new one.</p>`;
   if (BR.codes) {
-    h += PEOPLE.map((p) => `<div class="br-row"><span>${p}</span><b class="mono">${BR.codes[p] || '&ndash;'}</b></div>`).join('');
+    h += PEOPLE.map((p) => `<div class="br-row"><span>${p}</span><span>${BR.codes[p] ? `<b class="mono">${BR.codes[p]}</b> <button class="br-btn sm" data-adresetpin="${p}">Reset</button>` : '<span class="faint">not created</span>'}</span></div>`).join('');
   }
-  h += `<label class="br-note">Or give everyone the same code</label><input class="br-input" id="adSameCode" value="2027" maxlength="12"><button class="br-btn primary" id="adSetSame">Set all codes to this</button><br><button class="br-btn" id="adShowCodes">Show codes</button> <button class="br-btn primary" id="adGenCodes">Create missing codes</button> <button class="br-btn" id="adRegenCodes">Regenerate all</button></div>`;
+  h += `<button class="br-btn" id="adShowCodes">${BR.codes ? 'Refresh PINs' : 'Show PINs'}</button></div>`;
   h += `<div class="card br-card"><div class="br-h">Submissions</div>`
     + PEOPLE.map((p) => `<div class="br-row"><span>${p}</span><span>${st.submitted[p] ? `<span class="ok">Submitted</span> <button class="br-btn sm" data-adreset="${p}">Reset</button>` : '<span class="faint">None</span>'}</span></div>`).join('')
     + `<button class="br-btn danger" id="adResetAll">Clear all brackets and results</button></div>`;
@@ -305,15 +304,8 @@ function brWire(el) {
   const q = (s) => el.querySelector(s), on = (s, f) => { const n = q(s); if (n) n.onclick = f; };
   el.querySelectorAll('[data-brtab]').forEach((b) => b.onclick = () => { BR.tab = b.dataset.brtab; BR.msg = ''; BR.confirming = false; brDraw(); });
   on('#brRefresh', async () => { await brLoad(); brDraw(); });
-  on('#brStart', async () => {
-    const coach = q('#brCoach').value;
-    if (!coach) { BR.msg = 'Pick your name.'; return brDraw(); }
-    BR.coach = coach; BR.code = '';
-    try { const j = await brApi({ action: 'verify', coach }); BR.verified = true; BR.submission = j.submission; brLoadDraft(); BR.msg = ''; try { localStorage.setItem('cfb26-bracket-coach', coach); } catch {} }
-    catch (e) { BR.verified = false; BR.msg = e.message; }
-    brDraw();
-  });
-  on('#brSignOut', () => { BR.verified = false; BR.submission = null; BR.code = ''; BR.confirming = false; BR.msg = ''; brDraw(); });
+  PinAuth.wire(q, 'br', BR, { api: brApi, redraw: brDraw, setMsg: (m) => { BR.msg = m; }, signIn: brSignIn });
+  on('#brSignOut', () => { PinAuth.clear(); BR.verified = false; BR.submission = null; BR.code = ''; BR.stage = 'pick'; BR.confirming = false; BR.msg = ''; brDraw(); });
   el.querySelectorAll('[data-game]').forEach((b) => b.onclick = () => {
     BR.draft[b.dataset.game] = Number(b.dataset.seed); BR.draft = BR.C.cleanPicks(BR.draft); brSaveDraft(); BR.confirming = false; const y = window.scrollY; brDraw(); window.scrollTo(0, y);
   });
@@ -343,10 +335,8 @@ function brWire(el) {
     const same = BR.state.results[b.dataset.adgame] === Number(b.dataset.adwin);
     await brApi({ pin: pin(), action: 'setResult', game: b.dataset.adgame, winner: same ? null : Number(b.dataset.adwin) });
   }));
-  on('#adSetSame', () => brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'setAllCodes', code: q('#adSameCode').value })).codes; BR.msg = 'All coaches now use that code.'; }));
   on('#adShowCodes', () => brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'getCodes' })).codes; }));
-  on('#adGenCodes', () => brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'genCodes' })).codes; }));
-  on('#adRegenCodes', () => { if (confirm('Regenerate ALL codes? Coaches who already have a code will need the new one.')) brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'genCodes', all: true })).codes; }); });
+  el.querySelectorAll('[data-adresetpin]').forEach((b) => b.onclick = () => { if (confirm(`Reset ${b.dataset.adresetpin}'s PIN? They will be able to create a new one.`)) brAct(async () => { BR.codes = (await brApi({ pin: pin(), action: 'resetPin', coach: b.dataset.adresetpin })).codes; }); });
   el.querySelectorAll('[data-adreset]').forEach((b) => b.onclick = () => { if (confirm(`Reset ${b.dataset.adreset}'s submission? They will be able to submit again.`)) brAct(() => brApi({ pin: pin(), action: 'resetCoach', coach: b.dataset.adreset })); });
   on('#adResetAll', () => { if (confirm('Delete ALL submitted brackets and results?')) brAct(() => brApi({ pin: pin(), action: 'resetAll' })); });
 }

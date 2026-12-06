@@ -21,9 +21,35 @@ export async function readBody(req) {
   return s ? JSON.parse(s) : {};
 }
 
-// Returns an error [status, message] or null when the coach + code are valid.
-export async function checkCoach(coach, code) {
+// ---- coach PINs: each coach creates their own PIN once (shared by the Bracket and Bowls tabs) ----
+export const pinKey = (coach) => `cfb:pin:${coach}`;
+export const PIN_RE = /^[A-Za-z0-9]{4,12}$/;
+
+export async function getPins() {
+  const vals = await store.mget(COACHES.map(pinKey));
+  const out = {}; COACHES.forEach((c, i) => { out[c] = vals[i] ? vals[i].pin : null; });
+  return out;
+}
+
+// Returns an error [status, message] or null when the coach + PIN are valid.
+export async function checkCoach(coach, pin) {
   if (!COACHES.includes(coach)) return [400, 'Unknown coach'];
-  // Personal codes are no longer required; the coach name is enough.
+  const rec = await store.get(pinKey(coach));
+  if (!rec) return [403, 'Create your PIN first.'];
+  if (String(pin ?? '').trim() !== rec.pin) return [401, 'Wrong PIN'];
   return null;
+}
+
+// Handles the 'pinStatus' and 'createPin' actions for either API. Returns true when it answered.
+export async function handlePin(b, res) {
+  if (b.action !== 'pinStatus' && b.action !== 'createPin') return false;
+  const coach = String(b.coach || '');
+  if (!COACHES.includes(coach)) { fail(res, 400, 'Unknown coach'); return true; }
+  if (b.action === 'pinStatus') { send(res, 200, { ok: true, hasPin: !!(await store.get(pinKey(coach))) }); return true; }
+  const pin = String(b.pin ?? '').trim();
+  if (!PIN_RE.test(pin)) { fail(res, 400, 'PIN must be 4-12 letters or numbers'); return true; }
+  const ok = await store.setIfAbsent(pinKey(coach), { pin, ts: Date.now() });
+  if (!ok) { fail(res, 409, 'A PIN has already been created for this coach. Enter it to sign in, or ask the commissioner to reset it.'); return true; }
+  send(res, 200, { ok: true });
+  return true;
 }

@@ -1,5 +1,5 @@
 // Bowls tab: confidence pick'em. Classic script; shares PEOPLE, commissionerUnlocked, COMMISSIONER_PIN with index.html.
-const BW = { C: null, state: null, tab: 'mine', coach: '', code: '', verified: false, draft: {}, saved: {}, msg: '', error: '', busy: false, lastIngest: 0 };
+const BW = { C: null, state: null, tab: 'mine', coach: '', code: '', stage: 'pick', verified: false, draft: {}, saved: {}, msg: '', error: '', busy: false, lastIngest: 0 };
 const bwEsc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const bwTime = (iso) => new Date(iso).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' }) + ' ET';
 const bwDay = (iso) => new Date(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric', timeZone: 'America/New_York' });
@@ -32,9 +32,14 @@ async function bwIngestIfNeeded() {
   } catch (e) { /* try again later */ }
 }
 
+async function bwSignIn(coach, pin) {
+  const j = await bwApi({ action: 'mine', coach, code: pin });
+  BW.coach = coach; BW.code = pin; BW.verified = true; BW.saved = j.picks || {}; BW.draft = JSON.parse(JSON.stringify(BW.saved)); BW.msg = '';
+  await bwIngestIfNeeded();
+}
 async function renderBowls() {
   const el = document.getElementById('bowlsView');
-  if (!BW.coach) { try { BW.coach = localStorage.getItem('cfb26-bracket-coach') || ''; } catch {} }
+  if (!BW.verified) { const a = PinAuth.saved(); if (a) { try { await bwSignIn(a.coach, a.pin); } catch { PinAuth.clear(); } } }
   if (!BW.C || !BW.state) { el.innerHTML = '<div class="br-note">Loading bowl games&hellip;</div>'; await bwLoad(); }
   bwDraw();
 }
@@ -82,12 +87,7 @@ function bwStatus(g) {
 
 function bwMineHtml() {
   const st = BW.state, n = st.games.length;
-  if (!BW.verified) {
-    return `<div class="card br-card"><div class="br-h">Sign in to pick</div>
-      <p class="br-note">Choose your name to make your picks.</p>
-      <select class="sched-week-select" id="bwCoach"><option value="">Choose your name</option>${PEOPLE.map((p) => `<option ${BW.coach === p ? 'selected' : ''}>${p}</option>`).join('')}</select>
-      <button class="br-btn primary" id="bwStart">Continue</button></div>`;
-  }
+  if (!BW.verified) return PinAuth.html('bw', BW, 'Choose your name to make your picks.');
   const entries = Object.entries(BW.draft);
   const used = new Set(entries.map(([, p]) => p.conf).filter(Boolean));
   const complete = entries.filter(([, p]) => p.team && p.conf).length;
@@ -176,18 +176,8 @@ function bwWire(el) {
   el.querySelectorAll('[data-bwtab]').forEach((b) => b.onclick = () => { BW.tab = b.dataset.bwtab; BW.msg = ''; bwDraw(); });
   on('#bwRefresh', async () => { await bwLoad(); bwDraw(); });
   on('#bwRetry', async () => { await bwLoad(); bwDraw(); });
-  on('#bwStart', async () => {
-    const coach = q('#bwCoach').value, code = '';
-    if (!coach) { BW.msg = 'Pick your name.'; return bwDraw(); }
-    try {
-      const j = await bwApi({ action: 'mine', coach, code });
-      BW.coach = coach; BW.code = code; BW.verified = true; BW.saved = j.picks || {}; BW.draft = JSON.parse(JSON.stringify(BW.saved)); BW.msg = '';
-      try { localStorage.setItem('cfb26-bracket-coach', coach); } catch {}
-      await bwIngestIfNeeded();
-    } catch (e) { BW.msg = e.message; }
-    bwDraw();
-  });
-  on('#bwSignOut', () => { BW.verified = false; BW.code = ''; BW.draft = {}; BW.saved = {}; bwDraw(); });
+  PinAuth.wire(q, 'bw', BW, { api: bwApi, redraw: bwDraw, setMsg: (m) => { BW.msg = m; }, signIn: bwSignIn });
+  on('#bwSignOut', () => { PinAuth.clear(); BW.verified = false; BW.code = ''; BW.stage = 'pick'; BW.draft = {}; BW.saved = {}; bwDraw(); });
   el.querySelectorAll('[data-bwgame]').forEach((b) => b.onclick = () => {
     const id = b.dataset.bwgame, d = BW.draft[id] || {};
     BW.draft[id] = { ...d, team: b.dataset.bwteam }; const y = window.scrollY; bwDraw(); window.scrollTo(0, y);

@@ -7,7 +7,7 @@
 import * as store from '../server/store.js';
 import defaultCfp from '../server/cfp-default.js';
 import { fetchPlayoffEvents } from '../server/espn-cfp.js';
-import { COACHES, ADMIN_PIN, send, fail, readBody, checkCoach } from '../server/common.js';
+import { COACHES, ADMIN_PIN, send, fail, readBody, checkCoach, handlePin } from '../server/common.js';
 import * as B from '../js/bowl-core.js';
 
 const K = { feed: 'cfb:bowl:feed', cfg: 'cfb:bowl:cfg', picks: (c) => `cfb:bowl:picks:${c}` };
@@ -76,6 +76,7 @@ export default async function handler(req, res) {
     const b = await readBody(req);
 
     // ---- coach actions ----
+    if (await handlePin(b, res)) return;
     if (['mine', 'save', 'ingest'].includes(b.action) && !b.pin) {
       const bad = await checkCoach(String(b.coach || ''), b.code);
       if (bad) return fail(res, bad[0], bad[1]);

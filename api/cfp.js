@@ -4,7 +4,7 @@
 //   POST {action:'submit'}   one submission per coach
 //   POST {pin, action:...}   commissioner actions
 import defaultConfig from '../server/cfp-default.js';
-import { checkCoach } from '../server/common.js';
+import { checkCoach, handlePin, getPins, pinKey } from '../server/common.js';
 import * as store from '../server/store.js';
 import * as C from '../js/cfp-core.js';
 import { fetchPlayoffEvents, resultsFromEvents } from '../server/espn-cfp.js';
@@ -88,10 +88,12 @@ export default async function handler(req, res) {
       return ingestEvents(res, b);
     }
     // ---- coach actions ----
+    if (await handlePin(b, res)) return;
     if (b.action === 'verify' || b.action === 'submit') {
       const coach = String(b.coach || '');
       if (!COACHES.includes(coach)) return fail(res, 400, 'Unknown coach');
-      // Personal codes are no longer required: coaches just pick their name. One submission per coach is still enforced below.
+      const bad = await checkCoach(coach, b.code);
+      if (bad) return fail(res, bad[0], bad[1]);
       const existing = await store.get(K.sub(coach));
       if (b.action === 'verify') return send(res, 200, { ok: true, submission: existing || null });
 
@@ -116,19 +118,11 @@ export default async function handler(req, res) {
     switch (b.action) {
       case 'ingest': return ingestEvents(res, b);
       case 'checkPin': return send(res, 200, { ok: true });
-      case 'getCodes': return send(res, 200, { ok: true, codes: (await store.get(K.codes)) || {} });
-      case 'setAllCodes': { // give every coach the same code
-        const code = String(b.code || '').trim();
-        if (!/^[A-Za-z0-9]{3,12}$/.test(code)) return fail(res, 400, 'Code must be 3-12 letters or numbers');
-        const codes = {}; for (const c of COACHES) codes[c] = code;
-        await store.set(K.codes, codes);
-        return send(res, 200, { ok: true, codes });
-      }
-      case 'genCodes': { // fill in missing codes; regenerate all when b.all
-        const codes = b.all ? {} : ((await store.get(K.codes)) || {});
-        for (const c of COACHES) if (!codes[c]) codes[c] = C.newCode();
-        await store.set(K.codes, codes);
-        return send(res, 200, { ok: true, codes });
+      case 'getCodes': return send(res, 200, { ok: true, codes: await getPins() });
+      case 'resetPin': { // lets a coach create a new PIN
+        if (!COACHES.includes(String(b.coach))) return fail(res, 400, 'Unknown coach');
+        await store.del(pinKey(String(b.coach)));
+        return send(res, 200, { ok: true, codes: await getPins() });
       }
       case 'setConfig': { // { mode, deadline, field, resetSubmissions }
         const next = { ...cfg };
