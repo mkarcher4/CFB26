@@ -3,7 +3,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -37,7 +37,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -54,7 +54,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -71,7 +71,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -88,7 +88,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": true,
    "p4ChampWin": false,
@@ -105,6 +105,74 @@
   {
    "hcFired": false,
    "bowlEligible": true,
+   "bowlAppearance": true,
+   "heisman": false,
+   "p4ChampAppear": false,
+   "p4ChampWin": false,
+   "g5ChampAppear": false,
+   "g5ChampWin": false,
+   "nonPlayoffBowlWin": false,
+   "cfpAppearance": false,
+   "cfpBye": false,
+   "cfpSemi": false,
+   "cfpWins": 0,
+   "natChampAppear": false,
+   "cfpNattyWin": false
+  },
+  {
+   "hcFired": false,
+   "bowlEligible": false,
+   "bowlAppearance": false,
+   "heisman": false,
+   "p4ChampAppear": false,
+   "p4ChampWin": false,
+   "g5ChampAppear": false,
+   "g5ChampWin": false,
+   "nonPlayoffBowlWin": false,
+   "cfpAppearance": false,
+   "cfpBye": false,
+   "cfpSemi": false,
+   "cfpWins": 0,
+   "natChampAppear": false,
+   "cfpNattyWin": false
+  },
+  {
+   "hcFired": false,
+   "bowlEligible": false,
+   "bowlAppearance": false,
+   "heisman": false,
+   "p4ChampAppear": false,
+   "p4ChampWin": false,
+   "g5ChampAppear": false,
+   "g5ChampWin": false,
+   "nonPlayoffBowlWin": false,
+   "cfpAppearance": false,
+   "cfpBye": false,
+   "cfpSemi": false,
+   "cfpWins": 0,
+   "natChampAppear": false,
+   "cfpNattyWin": false
+  },
+  {
+   "hcFired": false,
+   "bowlEligible": true,
+   "bowlAppearance": true,
+   "heisman": false,
+   "p4ChampAppear": false,
+   "p4ChampWin": false,
+   "g5ChampAppear": false,
+   "g5ChampWin": false,
+   "nonPlayoffBowlWin": false,
+   "cfpAppearance": false,
+   "cfpBye": false,
+   "cfpSemi": false,
+   "cfpWins": 0,
+   "natChampAppear": false,
+   "cfpNattyWin": false
+  },
+  {
+   "hcFired": false,
+   "bowlEligible": false,
    "bowlAppearance": false,
    "heisman": false,
    "p4ChampAppear": false,
@@ -156,75 +224,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
-   "heisman": false,
-   "p4ChampAppear": false,
-   "p4ChampWin": false,
-   "g5ChampAppear": false,
-   "g5ChampWin": false,
-   "nonPlayoffBowlWin": false,
-   "cfpAppearance": false,
-   "cfpBye": false,
-   "cfpSemi": false,
-   "cfpWins": 0,
-   "natChampAppear": false,
-   "cfpNattyWin": false
-  },
-  {
-   "hcFired": false,
-   "bowlEligible": false,
-   "bowlAppearance": false,
-   "heisman": false,
-   "p4ChampAppear": false,
-   "p4ChampWin": false,
-   "g5ChampAppear": false,
-   "g5ChampWin": false,
-   "nonPlayoffBowlWin": false,
-   "cfpAppearance": false,
-   "cfpBye": false,
-   "cfpSemi": false,
-   "cfpWins": 0,
-   "natChampAppear": false,
-   "cfpNattyWin": false
-  },
-  {
-   "hcFired": false,
-   "bowlEligible": false,
-   "bowlAppearance": false,
-   "heisman": false,
-   "p4ChampAppear": false,
-   "p4ChampWin": false,
-   "g5ChampAppear": false,
-   "g5ChampWin": false,
-   "nonPlayoffBowlWin": false,
-   "cfpAppearance": false,
-   "cfpBye": false,
-   "cfpSemi": false,
-   "cfpWins": 0,
-   "natChampAppear": false,
-   "cfpNattyWin": false
-  },
-  {
-   "hcFired": false,
-   "bowlEligible": false,
-   "bowlAppearance": false,
-   "heisman": false,
-   "p4ChampAppear": false,
-   "p4ChampWin": false,
-   "g5ChampAppear": false,
-   "g5ChampWin": false,
-   "nonPlayoffBowlWin": false,
-   "cfpAppearance": false,
-   "cfpBye": false,
-   "cfpSemi": false,
-   "cfpWins": 0,
-   "natChampAppear": false,
-   "cfpNattyWin": false
-  },
-  {
-   "hcFired": false,
-   "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -243,7 +243,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": true,
    "p4ChampWin": true,
@@ -260,7 +260,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -277,7 +277,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -294,7 +294,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -311,7 +311,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -328,7 +328,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -379,7 +379,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -483,7 +483,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -517,7 +517,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -534,7 +534,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -551,7 +551,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -585,7 +585,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -602,7 +602,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -619,7 +619,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -636,7 +636,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -653,7 +653,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -723,7 +723,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": true,
    "p4ChampWin": true,
@@ -740,7 +740,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -757,7 +757,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -774,7 +774,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -791,7 +791,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -808,7 +808,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -842,7 +842,7 @@
   {
    "hcFired": true,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -859,7 +859,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -876,7 +876,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -944,7 +944,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -963,7 +963,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": true,
    "p4ChampWin": false,
@@ -980,7 +980,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -997,7 +997,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": true,
    "p4ChampWin": true,
@@ -1014,7 +1014,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1031,7 +1031,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1048,7 +1048,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1082,7 +1082,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1116,7 +1116,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1133,7 +1133,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1203,7 +1203,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": true,
    "p4ChampWin": false,
@@ -1220,7 +1220,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1254,7 +1254,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1271,7 +1271,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1339,7 +1339,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": true,
    "p4ChampWin": true,
@@ -1356,7 +1356,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1373,7 +1373,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1460,7 +1460,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1477,7 +1477,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1494,7 +1494,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1511,7 +1511,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1528,7 +1528,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1545,7 +1545,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1596,7 +1596,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1683,7 +1683,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": true,
    "p4ChampWin": false,
@@ -1700,7 +1700,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1717,7 +1717,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1734,7 +1734,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1751,7 +1751,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1768,7 +1768,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1785,7 +1785,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1802,7 +1802,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1819,7 +1819,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1923,7 +1923,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1974,7 +1974,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -1991,7 +1991,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2025,7 +2025,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2042,7 +2042,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2076,7 +2076,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2093,7 +2093,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2110,7 +2110,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2127,7 +2127,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2163,7 +2163,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2180,7 +2180,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2197,7 +2197,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2231,7 +2231,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2248,7 +2248,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2265,7 +2265,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2282,7 +2282,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2299,7 +2299,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2316,7 +2316,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2333,7 +2333,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
@@ -2367,7 +2367,7 @@
   {
    "hcFired": false,
    "bowlEligible": true,
-   "bowlAppearance": false,
+   "bowlAppearance": true,
    "heisman": false,
    "p4ChampAppear": false,
    "p4ChampWin": false,
