@@ -115,7 +115,10 @@
   .st-full-table .c{ text-align:center; }
   .st-full-table th.st-rank{ width:30px; text-align:center; } .st-full-table td.num.faint:first-child{ text-align:center; }
   .st-full-table th.c{ width:46px; } .st-full-table th.c:nth-child(3){ width:56px; }
-  #teamCard .st-filters{ display:flex; gap:8px; padding:10px 12px 6px; } #teamCard .st-filters select{ flex:1; min-width:0; margin:0; }
+  #teamCard .st-filters{ padding:10px 12px 6px; } #teamCard .st-filters select{ width:100%; margin:8px 0 0; }
+  .tm-chips{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; } .tm-chips::-webkit-scrollbar{ display:none; }
+  .tm-chips button{ flex:none; border:1px solid var(--line,#2a4a3a); background:transparent; color:inherit; border-radius:999px; padding:5px 12px; font-size:13px; font-weight:600; font-family:inherit; }
+  .tm-chips button[aria-pressed="true"]{ background:var(--gold,#F5C451); border-color:var(--gold,#F5C451); color:#1a1a00; }
   .st-full-table th.st-sort{ cursor:pointer; user-select:none; -webkit-user-select:none; }
   .st-full-table th.st-sort.on{ color:var(--amber); background:rgba(232,168,56,.1); }
   .st-arrow{ font-size:8px; margin-left:2px; vertical-align:1px; }
@@ -1426,13 +1429,13 @@ function renderTeamCard(person, i, team){
 
 // ---- Team Season Points table (sortable, filterable by coach and conference, paged) ----
 // 2026 conference alignment for every drafted team.
-const CONF_TEAMS = {"SEC": ["Alabama", "Arkansas", "Auburn", "Florida", "Georgia", "Kentucky", "LSU", "Mississippi State", "Missouri", "Ole Miss", "Oklahoma", "South Carolina", "Tennessee", "Texas", "Texas A&M", "Vanderbilt"], "Big Ten": ["Illinois", "Indiana", "Iowa", "Maryland", "Michigan", "Michigan State", "Minnesota", "Nebraska", "Northwestern", "Ohio State", "Oregon", "Penn State", "Purdue", "Rutgers", "UCLA", "USC", "Washington", "Wisconsin"], "Big 12": ["Arizona", "Arizona State", "Baylor", "BYU", "Cincinnati", "Colorado", "Houston", "Iowa State", "Kansas", "Kansas State", "Oklahoma State", "TCU", "Texas Tech", "UCF", "Utah", "West Virginia"], "ACC": ["Boston College", "California", "Clemson", "Duke", "Florida State", "Georgia Tech", "Louisville", "Miami", "NC State", "North Carolina", "Pittsburgh", "SMU", "Stanford", "Syracuse", "Virginia", "Virginia Tech", "Wake Forest"], "American": ["Army", "Charlotte", "East Carolina", "FAU", "Memphis", "Navy", "North Texas", "Rice", "South Florida", "Temple", "Tulane", "Tulsa", "UAB", "UTSA"], "Sun Belt": ["Appalachian State", "Arkansas State", "Coastal Carolina", "Georgia Southern", "Georgia State", "James Madison", "Louisiana", "Louisiana-Monroe", "Marshall", "Old Dominion", "South Alabama", "Southern Miss", "Troy"], "MAC": ["Akron", "Ball State", "Bowling Green", "Buffalo", "Central Michigan", "Eastern Michigan", "Kent State", "Miami (OH)", "Ohio", "Toledo", "Western Michigan", "UMass"], "Conference USA": ["Delaware", "FIU", "Jacksonville State", "Kennesaw State", "Liberty", "Louisiana Tech", "Middle Tennessee", "Missouri State", "New Mexico State", "Sam Houston State", "Western Kentucky"], "Mountain West": ["Air Force", "Hawaii", "Nevada", "New Mexico", "San Jose State", "UNLV", "Wyoming", "Northern Illinois", "UTEP", "Sacramento State"], "Pac-12": ["Boise State", "Colorado State", "Fresno State", "San Diego St", "Utah State", "Oregon State", "Washington State", "Texas State"], "Independent": ["Notre Dame", "UConn"], "FCS": ["North Dakota State"]};
+const CONF_TEAMS = {"SEC": ["Alabama", "Arkansas", "Auburn", "Florida", "Georgia", "Kentucky", "LSU", "Mississippi State", "Missouri", "Ole Miss", "Oklahoma", "South Carolina", "Tennessee", "Texas", "Texas A&M", "Vanderbilt"], "Big Ten": ["Illinois", "Indiana", "Iowa", "Maryland", "Michigan", "Michigan State", "Minnesota", "Nebraska", "Northwestern", "Ohio State", "Oregon", "Penn State", "Purdue", "Rutgers", "UCLA", "USC", "Washington", "Wisconsin"], "Big 12": ["Arizona", "Arizona State", "Baylor", "BYU", "Cincinnati", "Colorado", "Houston", "Iowa State", "Kansas", "Kansas State", "Oklahoma State", "TCU", "Texas Tech", "UCF", "Utah", "West Virginia"], "ACC": ["Boston College", "California", "Clemson", "Duke", "Florida State", "Georgia Tech", "Louisville", "Miami", "NC State", "North Carolina", "Pittsburgh", "SMU", "Stanford", "Syracuse", "Virginia", "Virginia Tech", "Wake Forest"], "American": ["Army", "Charlotte", "East Carolina", "FAU", "Memphis", "Navy", "North Texas", "Rice", "South Florida", "Temple", "Tulane", "Tulsa", "UAB", "UTSA"], "Sun Belt": ["Appalachian State", "Arkansas State", "Coastal Carolina", "Georgia Southern", "Georgia State", "James Madison", "Louisiana", "Louisiana-Monroe", "Marshall", "Old Dominion", "South Alabama", "Southern Miss", "Troy"], "MAC": ["Akron", "Ball State", "Bowling Green", "Buffalo", "Central Michigan", "Eastern Michigan", "Kent State", "Miami (OH)", "Ohio", "Toledo", "Western Michigan", "UMass", "Sacramento State"], "Conference USA": ["Delaware", "FIU", "Jacksonville State", "Kennesaw State", "Liberty", "Louisiana Tech", "Middle Tennessee", "Missouri State", "New Mexico State", "Sam Houston State", "Western Kentucky"], "Mountain West": ["Air Force", "Hawaii", "Nevada", "New Mexico", "San Jose State", "UNLV", "Wyoming", "Northern Illinois", "UTEP", "North Dakota State"], "Pac-12": ["Boise State", "Colorado State", "Fresno State", "San Diego St", "Utah State", "Oregon State", "Washington State", "Texas State"], "Independent": ["Notre Dame", "UConn"]};
 const TEAM_CONF = {}; Object.entries(CONF_TEAMS).forEach(([c, ts])=> ts.forEach(t=>{ TEAM_CONF[t] = c; }));
 
 const TEAM_PAGE = 25;
-const teamTbl = { key:"total", dir:-1, coach:"ALL", conf:"ALL", all:false };
+const teamTbl = { key:"total", dir:-1, coaches:[], conf:"ALL", all:false };
 function teamTableRows(){
-  const people = teamTbl.coach === "ALL" ? PEOPLE : [teamTbl.coach];
+  const people = teamTbl.coaches.length ? PEOPLE.filter(p=>teamTbl.coaches.includes(p)) : PEOPLE;
   const rows = [];
   people.forEach(person=>{
     DRAFT[person].forEach((team, idx)=>{
@@ -1458,7 +1461,7 @@ function teamBodyHtml(){
     const d = key === "team" ? a.team.localeCompare(b.team) * dir : (b[key] - a[key]) * -dir;
     return d || b.total - a.total || b.wins - a.wins || a.team.localeCompare(b.team);
   });
-  const paged = teamTbl.coach === "ALL" && teamTbl.conf === "ALL" && !teamTbl.all && rows.length > TEAM_PAGE;
+  const paged = !teamTbl.coaches.length && teamTbl.conf === "ALL" && !teamTbl.all && rows.length > TEAM_PAGE;
   const show = paged ? rows.slice(0, TEAM_PAGE) : rows;
   const sgn = n => n > 0 ? "+" + n : String(n);
   const html = show.map((r,i)=>`<tr>
@@ -1475,7 +1478,7 @@ function teamPointsCardHtml(){
   return `<div class="sub-table-wrap" style="margin-top:0;" id="teamCard">
     <div class="sub-table-head display">Team Season Points <span class="right faint" id="teamCount">${body.count} teams</span></div>
     <div class="st-filters">
-      <select class="sched-week-select" id="teamCoachSel" aria-label="Filter by coach"><option value="ALL">All Coaches</option>${PEOPLE.map(p=>`<option value="${p}" ${teamTbl.coach===p?'selected':''}>${p}</option>`).join('')}</select>
+      <div class="tm-chips" id="teamChips">${[["ALL","All"],...PEOPLE.map(p=>[p,p])].map(([k,l])=>`<button type="button" data-tcoach="${k}" aria-pressed="${k==="ALL"?!teamTbl.coaches.length:teamTbl.coaches.includes(k)}">${l}</button>`).join('')}</div>
       <select class="sched-week-select" id="teamConfSel" aria-label="Filter by conference"><option value="ALL">All Conferences</option>${Object.keys(CONF_TEAMS).map(c=>`<option value="${c}" ${teamTbl.conf===c?'selected':''}>${c}</option>`).join('')}</select>
     </div>
     <div class="scroll"><table class="stats-table st-full-table"><thead id="teamHead">${teamHeadHtml()}</thead><tbody id="teamRows">${body.html}</tbody></table></div>
@@ -1498,14 +1501,21 @@ function wireTeamTable(){
     if(teamTbl.key === k) teamTbl.dir = -teamTbl.dir; else { teamTbl.key = k; teamTbl.dir = k === 'team' ? 1 : -1; }
     refresh();
   });
-  document.getElementById('teamCoachSel').onchange = e=>{ teamTbl.coach = e.target.value; teamTbl.all = false; refresh(); };
+  document.querySelectorAll('#teamChips [data-tcoach]').forEach(b=> b.onclick = ()=>{
+    const k = b.dataset.tcoach;
+    if(k === 'ALL') teamTbl.coaches = [];
+    else teamTbl.coaches = teamTbl.coaches.includes(k) ? teamTbl.coaches.filter(x=>x!==k) : [...teamTbl.coaches, k];
+    teamTbl.all = false;
+    document.querySelectorAll('#teamChips [data-tcoach]').forEach(x=>{ const kk=x.dataset.tcoach; x.setAttribute('aria-pressed', String(kk==='ALL' ? !teamTbl.coaches.length : teamTbl.coaches.includes(kk))); });
+    refresh();
+  });
   document.getElementById('teamConfSel').onchange = e=>{ teamTbl.conf = e.target.value; teamTbl.all = false; refresh(); };
   refresh();
 }
 
 function renderRosters(){
   const el = document.getElementById('rostersView');
-  teamTbl.coach = currentPerson; // the table starts on the coach picked above; its own dropdown can change it
+  teamTbl.coaches = currentPerson === "ALL" ? [] : [currentPerson]; // the table starts on the coach picked above; its own dropdown can change it
 
   let html = `<select class="sched-week-select" id="rosterCoachSelect">
     <option value="ALL" ${currentPerson==='ALL'?'selected':''}>All Coaches</option>`;
