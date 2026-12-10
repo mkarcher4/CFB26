@@ -157,6 +157,9 @@
   .jersey.active .num{ color: var(--amber); }
 
   /* Team cards */
+  .roto-table td.roto-heat{ color:#1F2937; padding:6px 4px; line-height:1.15; } .roto-table td.roto-heat b{ display:block; font-size:15px; } .roto-raw{ display:block; font-size:10px; opacity:.75; font-weight:600; }
+  .roto-table td.c, .roto-table th.c{ text-align:center; } .roto-table{ table-layout:fixed; width:100%; } .roto-table th:first-child{ width:112px; } .roto-table td:first-child{ white-space:nowrap; font-size:12.5px; padding-left:8px; } .roto-table td:first-child .faint{ display:inline-block; width:16px; }
+  .roto-legend{ display:flex; align-items:center; gap:6px; font-size:11px; color:var(--steel); padding:8px 12px 0; } .roto-bar{ height:8px; flex:0 0 120px; border-radius:4px; background:linear-gradient(90deg,#E67C73,#FFD666,#57BB8A); }
   .tm-row{ cursor:pointer; } .tm-row:active{ background:rgba(242,169,59,.08); }
   .tm-pop{ cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px; }
   .pop-overlay{ position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:16px; }
@@ -1780,6 +1783,41 @@ function renderStats(){
   });
   html += `</tbody></table>
     <div style="font-size:10px; color:var(--steel); margin-top:6px;">Percentages are each bucket's share of that coach's total season points.</div>
+  </div>`;
+
+  // ---- Roto: rank every coach in Early / Middle / Late; best = N points, worst = 1, ties split the places they span ----
+  const rotoN = rows.length, BUCKETS = ['early','middle','late'];
+  const rotoPts = {}; rows.forEach(r=>{ rotoPts[r.person] = { total:0 }; });
+  BUCKETS.forEach(k=>{
+    const arr = [...rows].sort((a,b)=> a[k]-b[k]);
+    for(let i=0;i<arr.length;){
+      let j=i; while(j+1<arr.length && arr[j+1][k]===arr[i][k]) j++;
+      const pt = ((i+1)+(j+1))/2;
+      for(let m=i;m<=j;m++){ rotoPts[arr[m].person][k] = pt; rotoPts[arr[m].person].total += pt; }
+      i=j+1;
+    }
+  });
+  const rotoRows = [...rows].sort((a,b)=> rotoPts[b.person].total - rotoPts[a.person].total || b.total - a.total);
+  const heatBg = (pt)=>{
+    const t = rotoN > 1 ? (pt-1)/(rotoN-1) : 1;
+    const A=[230,124,115], B=[255,214,102], C=[87,187,138];
+    const mix=(u,v,f)=>u.map((x,i)=>Math.round(x+(v[i]-x)*f));
+    return `rgb(${(t<.5 ? mix(A,B,t*2) : mix(B,C,(t-.5)*2)).join(',')})`;
+  };
+  const fr = v => v % 1 ? v.toFixed(1) : String(v);
+  html += `<div class="sub-table-wrap">
+    <div class="sub-table-head display">Roto by Draft Round</div>
+    <table class="stats-table roto-table"><thead><tr>
+      <th>Coach</th><th class="c">Early<br>(R1-4)</th><th class="c">Middle<br>(R5-9)</th><th class="c">Late<br>(R10-14)</th><th class="c">Roto</th>
+    </tr></thead><tbody>`;
+  rotoRows.forEach((r,i)=>{
+    html += `<tr><td><span class="faint">${i+1}</span> ${r.person}</td>
+      ${BUCKETS.map(k=>`<td class="c roto-heat" style="background:${heatBg(rotoPts[r.person][k])}"><b>${fr(rotoPts[r.person][k])}</b><span class="roto-raw">${r[k]>0?'+':''}${r[k]} pts</span></td>`).join('')}
+      <td class="c"><b>${fr(rotoPts[r.person].total)}</b></td></tr>`;
+  });
+  html += `</tbody></table>
+    <div class="roto-legend"><span>1 (worst)</span><span class="roto-bar"></span><span>${rotoN} (best)</span></div>
+    <div style="font-size:10px; color:var(--steel); margin-top:6px;">Coaches are ranked in each part of the draft: best earns ${rotoN}, worst earns 1. Tied coaches split the places they span (two tied for 1st each get ${fr((rotoN+rotoN-1)/2)}). Roto is the sum of the three.</div>
   </div>`;
 
   // ---- Draft Recap -----------------------------------------------------------------------
