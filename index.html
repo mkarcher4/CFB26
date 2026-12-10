@@ -115,7 +115,7 @@
   .st-full-table .c{ text-align:center; }
   .st-full-table th.st-rank{ width:30px; text-align:center; } .st-full-table td.num.faint:first-child{ text-align:center; }
   .st-full-table th.c{ width:46px; } .st-full-table th.c:nth-child(3){ width:56px; }
-  #teamCard .st-filters{ padding:10px 12px 6px; } #teamCard .st-filters select{ width:100%; margin:8px 0 0; }
+  #teamCard .st-filters{ padding:10px 12px 6px; } .tm-chips + .tm-chips{ margin-top:8px; } .chip-wrap{ margin:0 0 10px; }
   .tm-chips{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; } .tm-chips::-webkit-scrollbar{ display:none; }
   .tm-chips button{ flex:none; border:1px solid var(--line,#2a4a3a); background:transparent; color:inherit; border-radius:999px; padding:5px 12px; font-size:13px; font-weight:600; font-family:inherit; }
   .tm-chips button[aria-pressed="true"]{ background:var(--gold,#F5C451); border-color:var(--gold,#F5C451); color:#1a1a00; }
@@ -568,8 +568,8 @@ let currentWeek = 0;
 let weekManuallySelected = false; // once the user picks a week from the dropdown, stop auto-advancing it for them
 let weeklyStandingsWeek = 0; // independent week selector for the Weekly Standings table on the Standings tab
 let weeklyStandingsManuallySelected = false;
-let scheduleTeamFilter = "ALL"; // "ALL" or a person's name -- filters the Schedule tab to one coach's 14 teams
-let draftRecapFilter = "ALL";
+let scheduleCoaches = [], scheduleConfs = []; // "ALL" or a person's name -- filters the Schedule tab to one coach's 14 teams
+let draftRecapCoaches = [];
 let draftRecapSortCol = "globalPick";
 let draftRecapSortDir = "asc";
 
@@ -1432,15 +1432,30 @@ function renderTeamCard(person, i, team){
 const CONF_TEAMS = {"SEC": ["Alabama", "Arkansas", "Auburn", "Florida", "Georgia", "Kentucky", "LSU", "Mississippi State", "Missouri", "Ole Miss", "Oklahoma", "South Carolina", "Tennessee", "Texas", "Texas A&M", "Vanderbilt"], "Big Ten": ["Illinois", "Indiana", "Iowa", "Maryland", "Michigan", "Michigan State", "Minnesota", "Nebraska", "Northwestern", "Ohio State", "Oregon", "Penn State", "Purdue", "Rutgers", "UCLA", "USC", "Washington", "Wisconsin"], "Big 12": ["Arizona", "Arizona State", "Baylor", "BYU", "Cincinnati", "Colorado", "Houston", "Iowa State", "Kansas", "Kansas State", "Oklahoma State", "TCU", "Texas Tech", "UCF", "Utah", "West Virginia"], "ACC": ["Boston College", "California", "Clemson", "Duke", "Florida State", "Georgia Tech", "Louisville", "Miami", "NC State", "North Carolina", "Pittsburgh", "SMU", "Stanford", "Syracuse", "Virginia", "Virginia Tech", "Wake Forest"], "American": ["Army", "Charlotte", "East Carolina", "FAU", "Memphis", "Navy", "North Texas", "Rice", "South Florida", "Temple", "Tulane", "Tulsa", "UAB", "UTSA"], "Sun Belt": ["Appalachian State", "Arkansas State", "Coastal Carolina", "Georgia Southern", "Georgia State", "James Madison", "Louisiana", "Louisiana-Monroe", "Marshall", "Old Dominion", "South Alabama", "Southern Miss", "Troy"], "MAC": ["Akron", "Ball State", "Bowling Green", "Buffalo", "Central Michigan", "Eastern Michigan", "Kent State", "Miami (OH)", "Ohio", "Toledo", "Western Michigan", "UMass", "Sacramento State"], "Conference USA": ["Delaware", "FIU", "Jacksonville State", "Kennesaw State", "Liberty", "Louisiana Tech", "Middle Tennessee", "Missouri State", "New Mexico State", "Sam Houston State", "Western Kentucky"], "Mountain West": ["Air Force", "Hawaii", "Nevada", "New Mexico", "San Jose State", "UNLV", "Wyoming", "Northern Illinois", "UTEP", "North Dakota State"], "Pac-12": ["Boise State", "Colorado State", "Fresno State", "San Diego St", "Utah State", "Oregon State", "Washington State", "Texas State"], "Independent": ["Notre Dame", "UConn"]};
 const TEAM_CONF = {}; Object.entries(CONF_TEAMS).forEach(([c, ts])=> ts.forEach(t=>{ TEAM_CONF[t] = c; }));
 
+// ---- Shared multi-select chip filters (coach / conference) ----
+function chipRowHtml(group, items, sel){
+  return `<div class="tm-chips" data-chipgroup="${group}">${[["ALL","All"],...items.map(x=>[x,x])].map(([k,l])=>`<button type="button" data-chip="${k}" aria-pressed="${k==="ALL"?!sel.length:sel.includes(k)}">${l}</button>`).join('')}</div>`;
+}
+function wireChipRow(root, group, getSel, setSel, onChange){
+  const row = root.querySelector(`[data-chipgroup="${group}"]`); if(!row) return;
+  row.querySelectorAll('[data-chip]').forEach(b=> b.onclick = ()=>{
+    const k = b.dataset.chip, cur = getSel();
+    setSel(k === 'ALL' ? [] : (cur.includes(k) ? cur.filter(x=>x!==k) : [...cur, k]));
+    const now = getSel();
+    row.querySelectorAll('[data-chip]').forEach(x=>{ const kk = x.dataset.chip; x.setAttribute('aria-pressed', String(kk==='ALL' ? !now.length : now.includes(kk))); });
+    onChange();
+  });
+}
+const confOf = team => TEAM_CONF[team] || "Other";
 const TEAM_PAGE = 25;
-const teamTbl = { key:"total", dir:-1, coaches:[], conf:"ALL", all:false };
+const teamTbl = { key:"total", dir:-1, coaches:[], confs:[], all:false };
 function teamTableRows(){
   const people = teamTbl.coaches.length ? PEOPLE.filter(p=>teamTbl.coaches.includes(p)) : PEOPLE;
   const rows = [];
   people.forEach(person=>{
     DRAFT[person].forEach((team, idx)=>{
       const rec = getAutoRecord(person, idx);
-      if(teamTbl.conf !== "ALL" && (TEAM_CONF[team] || "Other") !== teamTbl.conf) return;
+      if(teamTbl.confs.length && !teamTbl.confs.includes(confOf(team))) return;
       rows.push({ person, team, total: teamScore(person, idx), wins: rec.wins, losses: rec.fcsLoss + rec.otherLoss });
     });
   });
@@ -1461,7 +1476,7 @@ function teamBodyHtml(){
     const d = key === "team" ? a.team.localeCompare(b.team) * dir : (b[key] - a[key]) * -dir;
     return d || b.total - a.total || b.wins - a.wins || a.team.localeCompare(b.team);
   });
-  const paged = !teamTbl.coaches.length && teamTbl.conf === "ALL" && !teamTbl.all && rows.length > TEAM_PAGE;
+  const paged = !teamTbl.coaches.length && !teamTbl.confs.length && !teamTbl.all && rows.length > TEAM_PAGE;
   const show = paged ? rows.slice(0, TEAM_PAGE) : rows;
   const sgn = n => n > 0 ? "+" + n : String(n);
   const html = show.map((r,i)=>`<tr>
@@ -1476,10 +1491,10 @@ function teamBodyHtml(){
 function teamPointsCardHtml(){
   const body = teamBodyHtml();
   return `<div class="sub-table-wrap" style="margin-top:0;" id="teamCard">
-    <div class="sub-table-head display">Team Season Points <span class="right faint" id="teamCount">${body.count} teams</span></div>
+    <div class="sub-table-head display">Team Season Points <span class="right faint" id="teamCount">${body.count} team${body.count===1?'':'s'}</span></div>
     <div class="st-filters">
-      <div class="tm-chips" id="teamChips">${[["ALL","All"],...PEOPLE.map(p=>[p,p])].map(([k,l])=>`<button type="button" data-tcoach="${k}" aria-pressed="${k==="ALL"?!teamTbl.coaches.length:teamTbl.coaches.includes(k)}">${l}</button>`).join('')}</div>
-      <select class="sched-week-select" id="teamConfSel" aria-label="Filter by conference"><option value="ALL">All Conferences</option>${Object.keys(CONF_TEAMS).map(c=>`<option value="${c}" ${teamTbl.conf===c?'selected':''}>${c}</option>`).join('')}</select>
+      ${chipRowHtml("coach", PEOPLE, teamTbl.coaches)}
+      ${chipRowHtml("conf", Object.keys(CONF_TEAMS), teamTbl.confs)}
     </div>
     <div class="scroll"><table class="stats-table st-full-table"><thead id="teamHead">${teamHeadHtml()}</thead><tbody id="teamRows">${body.html}</tbody></table></div>
     <div class="st-more" id="teamMoreWrap">${body.more}</div>
@@ -1491,7 +1506,7 @@ function wireTeamTable(){
     const b = teamBodyHtml();
     document.getElementById('teamRows').innerHTML = b.html;
     document.getElementById('teamHead').innerHTML = teamHeadHtml();
-    document.getElementById('teamCount').textContent = b.count + ' teams';
+    document.getElementById('teamCount').textContent = b.count + (b.count===1?' team':' teams');
     document.getElementById('teamMoreWrap').innerHTML = b.more;
     const m = document.getElementById('teamMore'); if(m) m.onclick = ()=>{ teamTbl.all = true; refresh(); };
     wireHead();
@@ -1501,15 +1516,9 @@ function wireTeamTable(){
     if(teamTbl.key === k) teamTbl.dir = -teamTbl.dir; else { teamTbl.key = k; teamTbl.dir = k === 'team' ? 1 : -1; }
     refresh();
   });
-  document.querySelectorAll('#teamChips [data-tcoach]').forEach(b=> b.onclick = ()=>{
-    const k = b.dataset.tcoach;
-    if(k === 'ALL') teamTbl.coaches = [];
-    else teamTbl.coaches = teamTbl.coaches.includes(k) ? teamTbl.coaches.filter(x=>x!==k) : [...teamTbl.coaches, k];
-    teamTbl.all = false;
-    document.querySelectorAll('#teamChips [data-tcoach]').forEach(x=>{ const kk=x.dataset.tcoach; x.setAttribute('aria-pressed', String(kk==='ALL' ? !teamTbl.coaches.length : teamTbl.coaches.includes(kk))); });
-    refresh();
-  });
-  document.getElementById('teamConfSel').onchange = e=>{ teamTbl.conf = e.target.value; teamTbl.all = false; refresh(); };
+  const tc = document.getElementById('teamCard');
+  wireChipRow(tc, 'coach', ()=>teamTbl.coaches, v=>{ teamTbl.coaches = v; }, ()=>{ teamTbl.all = false; refresh(); });
+  wireChipRow(tc, 'conf', ()=>teamTbl.confs, v=>{ teamTbl.confs = v; }, ()=>{ teamTbl.all = false; refresh(); });
   refresh();
 }
 
@@ -1630,12 +1639,7 @@ function renderSchedule(){
   });
   html += `</select>`;
 
-  html += `<select class="sched-week-select" id="teamFilterSelect">
-    <option value="ALL" ${scheduleTeamFilter==='ALL'?'selected':''}>All Coaches</option>`;
-  PEOPLE.forEach(p=>{
-    html += `<option value="${p}" ${scheduleTeamFilter===p?'selected':''}>${p}</option>`;
-  });
-  html += `</select>`;
+  html += `<div class="chip-wrap">${chipRowHtml("coach", PEOPLE, scheduleCoaches)}${chipRowHtml("conf", Object.keys(CONF_TEAMS), scheduleConfs)}</div>`;
 
   const baseline = scheduleUpdatedAt
     ? `Synced ${new Date(scheduleUpdatedAt).toLocaleString()}.`
@@ -1656,11 +1660,13 @@ function renderSchedule(){
   // i.e. some other drafted team has a game logged for it -- otherwise an unsynced week would
   // wrongly show every team as having a bye before any data has even been pulled.
   const weekKnown = weekHasData[currentWeek];
-  const peopleToShow = scheduleTeamFilter === 'ALL' ? PEOPLE : [scheduleTeamFilter];
+  const peopleToShow = (scheduleCoaches.length ? PEOPLE.filter(p=>scheduleCoaches.includes(p)) : PEOPLE)
+    .filter(p=> !scheduleConfs.length || DRAFT[p].some(t=>scheduleConfs.includes(confOf(t))));
 
   peopleToShow.forEach(person=>{
     html += `<div class="sched-person"><div class="sched-person-head display">${person}</div>`;
     DRAFT[person].forEach((team, i)=>{
+      if(scheduleConfs.length && !scheduleConfs.includes(confOf(team))) return;
       const slot = schedState[person][i][currentWeek];
       const isBye = weekKnown && !slot.opp;
 
@@ -1725,11 +1731,8 @@ function renderSchedule(){
     renderSchedule();
   });
 
-  const teamFilterSelect = document.getElementById('teamFilterSelect');
-  if(teamFilterSelect) teamFilterSelect.addEventListener('change', ()=>{
-    scheduleTeamFilter = teamFilterSelect.value;
-    renderSchedule();
-  });
+  wireChipRow(el, 'coach', ()=>scheduleCoaches, v=>{ scheduleCoaches = v; }, renderSchedule);
+  wireChipRow(el, 'conf', ()=>scheduleConfs, v=>{ scheduleConfs = v; }, renderSchedule);
 }
 
 function renderStats(){
@@ -1808,7 +1811,7 @@ function renderStats(){
     round:'round', pick:'globalPick', coach:'coach', team:'team', pts:'points',
     fin:'finishRank', grade:'pickGrade', wtd:'weightedGrade'
   };
-  let recapRows = draftRecapFilter==='ALL' ? recap : recap.filter(r=>r.coach===draftRecapFilter);
+  let recapRows = draftRecapCoaches.length ? recap.filter(r=>draftRecapCoaches.includes(r.coach)) : recap;
   const sortKey = SORT_KEYS[draftRecapSortCol] || draftRecapSortCol;
   recapRows = [...recapRows].sort((a,b)=>{
     let av=a[sortKey], bv=b[sortKey];
@@ -1818,10 +1821,7 @@ function renderStats(){
 
   html += `<div class="sub-table-wrap">
     <div class="sub-table-head display">Draft Recap — Every Pick</div>
-    <select class="sched-week-select" id="draftRecapFilterSelect">
-      <option value="ALL" ${draftRecapFilter==='ALL'?'selected':''}>All Coaches</option>`;
-  PEOPLE.forEach(p=>{ html += `<option value="${p}" ${draftRecapFilter===p?'selected':''}>${p}</option>`; });
-  html += `</select>
+    <div class="chip-wrap" style="padding:0 12px;">${chipRowHtml("coach", PEOPLE, draftRecapCoaches)}</div>
     <div class="table-scroll">
       <table class="data-table" style="font-size:11px;"><thead><tr>
         <th data-sort="round">RD</th><th data-sort="pick" class="num">Pick</th><th data-sort="coach">Coach</th>
@@ -1850,11 +1850,7 @@ function renderStats(){
 
   el.innerHTML = html;
 
-  const draftRecapFilterSelect = document.getElementById('draftRecapFilterSelect');
-  if(draftRecapFilterSelect) draftRecapFilterSelect.addEventListener('change', ()=>{
-    draftRecapFilter = draftRecapFilterSelect.value;
-    renderStats();
-  });
+  wireChipRow(el, 'coach', ()=>draftRecapCoaches, v=>{ draftRecapCoaches = v; }, renderStats);
 
   el.querySelectorAll('th[data-sort]').forEach(th=>{
     th.style.cursor = 'pointer';
