@@ -1622,6 +1622,7 @@ function closeTeamPopup(silent){
   const ov = document.getElementById('teamPopup'); if(!ov) return;
   ov.remove(); document.body.classList.remove('pop-open');
   if(!silent && currentView === 'rosters'){ const y = window.scrollY; renderRosters(); window.scrollTo(0, y); }
+  if(!silent && currentView === 'stats'){ const y = window.scrollY; renderStats(); window.scrollTo(0, y); }
   if(!silent && currentView === 'standings'){ const y = window.scrollY; renderStandings(); window.scrollTo(0, y); }
 }
 document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeTeamPopup(); });
@@ -1881,7 +1882,7 @@ function renderStats(){
   const recapBodyHtml = ()=>{
     const q = draftRecapQuery.trim().toLowerCase();
     const list = q ? recapRows.filter(r=> r.team.toLowerCase().includes(q)) : recapRows;
-    return list.map(r=>`<tr>
+    return list.map(r=>`<tr class="tm-row" data-person="${r.coach}" data-idx="${DRAFT[r.coach].indexOf(r.team)}">
       <td>${r.round}</td>
       <td class="num mono">${r.globalPick}</td>
       <td>${r.coach}</td>
@@ -1897,7 +1898,7 @@ function renderStats(){
   html += `</tbody></table></div>
     <div style="font-size:10px; color:var(--steel); margin-top:6px;">
       Fin# = rank of this team's season points among all 140 drafted teams (1 = best). Best Available = highest-scoring team still undrafted at that exact pick.
-      Grade = Pick − Fin# (steal if positive, bust if negative). Wtd = (points − average of everyone still available) × round weight (Round 1 = full weight, Round 14 = light weight). Tap a column header to sort.
+      Grade = Pick − Fin# (steal if positive, bust if negative). Wtd = (points − average of everyone still available) × round weight (Round 1 = full weight, Round 14 = light weight). Tap a column header to sort. Tap a pick to see that team's scorecard.
     </div>
   </div>`;
 
@@ -1905,6 +1906,7 @@ function renderStats(){
 
   const recapSearch = document.getElementById('recapSearch');
   const recapBody = recapSearch.closest('.sub-table-wrap').querySelector('tbody');
+  recapBody.addEventListener('click', e=>{ const tr = e.target.closest('tr.tm-row'); if(tr) openTeamPopup(tr.dataset.person, Number(tr.dataset.idx)); });
   recapSearch.oninput = ()=>{ draftRecapQuery = recapSearch.value; recapBody.innerHTML = recapBodyHtml(); };
   document.getElementById('recapSearchX').onclick = ()=>{ recapSearch.value = ''; draftRecapQuery = ''; recapBody.innerHTML = recapBodyHtml(); recapSearch.focus(); };
   wireChipRow(el, 'coach', ()=>draftRecapCoaches, v=>{ draftRecapCoaches = v; }, renderStats);
