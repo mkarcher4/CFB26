@@ -99,6 +99,36 @@
   .rank-row.compact .rank-sub{ font-size:10px; color:var(--steel); margin-top:-2px; margin-bottom:3px; }
   .rank-row.compact .track{ height:4px; }
 
+
+  /* Team Season Points table (same structure as Golfer Draft History in Golf Degens) */
+  #teamCard .sub-table-head{ display:flex; align-items:baseline; justify-content:space-between; }
+  #teamCard .sub-table-head .right{ font-size:12px; text-transform:none; letter-spacing:normal; font-family:inherit; }
+  #teamCard .st-controls{ padding:8px 12px 4px; }
+  .search-box{ position:relative; display:flex; }
+  .search-box input{ flex:1; min-width:0; padding:8px 36px 8px 10px; background:var(--turf-dark); border:1px solid var(--line); border-radius:8px; color:var(--chalk); font:inherit; font-size:14px; }
+  .search-box input::-webkit-search-cancel-button{ -webkit-appearance:none; display:none; }
+  .search-x{ position:absolute; right:4px; top:50%; transform:translateY(-50%); width:30px; height:30px; border:0; background:transparent; color:var(--steel); font-size:20px; cursor:pointer; }
+  .search-box input:placeholder-shown + .search-x{ display:none; }
+  .st-full-table{ width:100%; border-collapse:collapse; table-layout:fixed; }
+  .st-full-table th, .st-full-table td{ padding:7px 3px; font-size:13px; text-align:left; border-bottom:1px solid var(--line); }
+  .st-full-table th{ font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--steel); font-weight:700; white-space:nowrap; }
+  .st-full-table .c{ text-align:center; }
+  .st-full-table th.st-rank{ width:30px; text-align:center; } .st-full-table td.num.faint:first-child{ text-align:center; }
+  .st-full-table th.c{ width:46px; } .st-full-table th.c:nth-child(3){ width:52px; } .st-full-table th.c:nth-child(6){ width:58px; }
+  .st-full-table th.st-sort{ cursor:pointer; user-select:none; -webkit-user-select:none; }
+  .st-full-table th.st-sort.on{ color:var(--amber); background:rgba(232,168,56,.1); }
+  .st-arrow{ font-size:8px; margin-left:2px; vertical-align:1px; }
+  .st-full-table td.st-teamcol{ overflow:hidden; padding-left:4px; }
+  .st-full-table th.st-teamcol, .st-full-table td.st-teamcol{ text-align:left !important; }
+  .st-full-table td.st-teamcol .tm-name, .st-full-table td.st-teamcol .tm-coach{ text-align:left; }
+  .tm-name{ display:block; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tm-coach{ display:block; font-size:10px; color:var(--steel); line-height:1.2; }
+  .st-full-table td b.pos{ color:var(--amber); }
+  .st-full-table .faint{ color:var(--steel); }
+  .st-full-table .empty{ text-align:center; color:var(--steel); padding:14px; }
+  #teamCard .st-more{ padding:10px 12px 0; text-align:center; } #teamCard .st-more:empty{ display:none; }
+  #teamCard .st-note{ font-size:10.5px; color:var(--steel); padding:10px 12px 4px; }
+
   /* Person tabs (roster view) */
   .jersey-row{
     display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;
@@ -1393,6 +1423,89 @@ function renderTeamCard(person, i, team){
   return html;
 }
 
+// ---- Team Season Points table (sortable, searchable, paged) ----
+const TEAM_PAGE = 25;
+const PLAYOFF_KEYS = ["cfpAppearance","cfpBye","cfpSemi","cfpWins","natChampAppear","cfpNattyWin"];
+const teamTbl = { key:"total", dir:-1, query:"", all:false };
+function teamPlayoffPts(person, idx){
+  const st = state[person][idx];
+  return PLAYOFF_KEYS.reduce((t,k)=>{
+    const f = ALL_FIELDS.find(x=>x.key===k), v = st[k];
+    return t + (f.type==="bool" ? (v ? f.pts : 0) : (Number(v)||0) * f.pts);
+  }, 0);
+}
+function teamTableRows(){
+  const people = currentPerson === "ALL" ? PEOPLE : [currentPerson];
+  const rows = [];
+  people.forEach(person=>{
+    DRAFT[person].forEach((team, idx)=>{
+      const rec = getAutoRecord(person, idx);
+      rows.push({ person, team, total: teamScore(person, idx), wins: rec.wins, losses: rec.fcsLoss + rec.otherLoss, playoff: teamPlayoffPts(person, idx) });
+    });
+  });
+  return rows;
+}
+function teamHeadHtml(){
+  const th = (key, label, cls, title)=>{
+    const on = teamTbl.key === key;
+    const arrow = on ? `<span class="st-arrow">${(teamTbl.dir === 1) ? "\u25B2" : "\u25BC"}</span>` : "";
+    return `<th class="${cls} st-sort ${on?'on':''}" data-tsort="${key}" ${title?`title="${title}"`:''} aria-sort="${on?(teamTbl.dir===1?'ascending':'descending'):'none'}">${label}${arrow}</th>`;
+  };
+  return `<tr><th class="st-rank">#</th>${th("team","Team","st-teamcol","Team")}${th("total","Total","c","Total season points")}${th("wins","W","c","Wins")}${th("losses","L","c","Losses")}${th("playoff","Playoff","c","CFP points: appearance, bye, semifinal, wins, title game and title")}</tr>`;
+}
+function teamBodyHtml(){
+  let rows = teamTableRows();
+  const q = teamTbl.query.trim().toLowerCase();
+  if(q) rows = rows.filter(r=> r.team.toLowerCase().includes(q) || r.person.toLowerCase().includes(q));
+  const { key, dir } = teamTbl;
+  rows.sort((a,b)=>{
+    const d = key === "team" ? a.team.localeCompare(b.team) * dir : (b[key] - a[key]) * -dir;
+    return d || b.total - a.total || b.wins - a.wins || a.team.localeCompare(b.team);
+  });
+  const paged = currentPerson === "ALL" && !q && !teamTbl.all && rows.length > TEAM_PAGE;
+  const show = paged ? rows.slice(0, TEAM_PAGE) : rows;
+  const sgn = n => n > 0 ? "+" + n : String(n);
+  const html = show.map((r,i)=>`<tr>
+      <td class="num faint">${i+1}</td>
+      <td class="st-teamcol" title="${r.team} (${r.person})"><span class="tm-name">${r.team}</span><span class="tm-coach">${r.person}</span></td>
+      <td class="c num"><b class="${r.total>0?'pos':''}">${sgn(r.total)}</b></td>
+      <td class="c num">${r.wins}</td>
+      <td class="c num">${r.losses}</td>
+      <td class="c num ${r.playoff?'':'faint'}">${r.playoff ? sgn(r.playoff) : "\u2013"}</td>
+    </tr>`).join("") || `<tr><td colspan="6" class="empty">No teams match.</td></tr>`;
+  return { html, count: rows.length, more: paged ? `<button class="jersey display" type="button" id="teamMore">Show all ${rows.length} teams</button>` : "" };
+}
+function teamPointsCardHtml(){
+  const body = teamBodyHtml();
+  return `<div class="sub-table-wrap" style="margin-top:0;" id="teamCard">
+    <div class="sub-table-head display">Team Season Points <span class="right faint" id="teamCount">${body.count} teams</span></div>
+    <div class="st-controls"><span class="search-box"><input id="teamSearch" type="search" placeholder="Search teams or coaches" value="${teamTbl.query.replace(/"/g,'&quot;')}" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search teams"><button type="button" class="search-x" id="teamSearchX" aria-label="Clear search">\u00D7</button></span></div>
+    <div class="scroll"><table class="stats-table st-full-table"><thead id="teamHead">${teamHeadHtml()}</thead><tbody id="teamRows">${body.html}</tbody></table></div>
+    <div class="st-more" id="teamMoreWrap">${body.more}</div>
+    <div class="st-note">+1 per win, \u22121 per FCS loss, plus bonus points. Playoff = CFP appearance, bye, semifinal, wins, title game and title. Tap a heading to sort.</div>
+  </div>`;
+}
+function wireTeamTable(){
+  const refresh = ()=>{
+    const b = teamBodyHtml();
+    document.getElementById('teamRows').innerHTML = b.html;
+    document.getElementById('teamHead').innerHTML = teamHeadHtml();
+    document.getElementById('teamCount').textContent = b.count + ' teams';
+    document.getElementById('teamMoreWrap').innerHTML = b.more;
+    const m = document.getElementById('teamMore'); if(m) m.onclick = ()=>{ teamTbl.all = true; refresh(); };
+    wireHead();
+  };
+  const wireHead = ()=> document.querySelectorAll('#teamHead [data-tsort]').forEach(h=> h.onclick = ()=>{
+    const k = h.dataset.tsort;
+    if(teamTbl.key === k) teamTbl.dir = -teamTbl.dir; else { teamTbl.key = k; teamTbl.dir = k === 'team' ? 1 : -1; }
+    refresh();
+  });
+  const input = document.getElementById('teamSearch');
+  input.oninput = ()=>{ teamTbl.query = input.value; refresh(); };
+  document.getElementById('teamSearchX').onclick = ()=>{ input.value = ''; teamTbl.query = ''; refresh(); input.focus(); };
+  refresh();
+}
+
 function renderRosters(){
   const el = document.getElementById('rostersView');
 
@@ -1413,36 +1526,8 @@ function renderRosters(){
     html += `<div style="font-size:11px; color:var(--steel); margin:-6px 0 14px;">Edits here only apply in your browser until you download manual.json and commit it to the repo -- that's what publishes the change for everyone else.</div>`;
   }
 
-  // ---- Team Season Points (filtered to the selected coach, or all if "All Coaches") ----
-  const teamRanked = [];
-  const teamPointsPeople = currentPerson === 'ALL' ? PEOPLE : [currentPerson];
-  teamPointsPeople.forEach(person=>{
-    DRAFT[person].forEach((team, idx)=>{
-      teamRanked.push({ person, team, score: teamScore(person, idx) });
-    });
-  });
-  teamRanked.sort((a,b)=> b.score - a.score);
-  const teamPtsMax = Math.max(1, ...teamRanked.map(t=>Math.abs(t.score)));
-  html += `<div class="sub-table-wrap" style="margin-top:0;">
-    <div class="sub-table-head display">Team Season Points</div>
-    <div class="scoreboard" style="padding:10px 14px; max-height:360px; overflow-y:auto;">`;
-  teamRanked.forEach((t, i)=>{
-    const pct = Math.max(3, Math.round((Math.abs(t.score)/teamPtsMax)*100));
-    html += `
-      <div class="rank-row compact">
-        <div class="rank-num mono">${i+1}</div>
-        <div>
-          <div class="rank-name-row">
-            <div class="rank-name">${t.team}</div>
-            <div class="rank-score mono ${t.score>0?'pos':(t.score<0?'neg-money':'')}" style="${t.score>0?'':'color:var(--chalk-dim);'}">${t.score>0?'+':''}${t.score}</div>
-          </div>
-          <div class="rank-sub">${t.person}</div>
-          <div class="track"><div class="track-fill" style="width:${pct}%;"></div></div>
-        </div>
-        <div></div>
-      </div>`;
-  });
-  html += `</div></div>`;
+  // ---- Team Season Points: same table structure as Golfer Draft History in the Golf Degens app ----
+  html += teamPointsCardHtml();
 
   if(currentPerson === 'ALL'){
     PEOPLE.forEach(person=>{
@@ -1466,6 +1551,8 @@ function renderRosters(){
   }
 
   el.innerHTML = html;
+
+  wireTeamTable();
 
   const rosterCoachSelect = document.getElementById('rosterCoachSelect');
   if(rosterCoachSelect) rosterCoachSelect.addEventListener('change', ()=>{
