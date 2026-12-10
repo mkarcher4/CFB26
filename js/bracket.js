@@ -197,29 +197,29 @@ function brDraw() {
 
 function brMineHtml() {
   const st = BR.state, C = BR.C, cfg = st.config;
-  if (!BR.verified) return PinAuth.html('br', BR, 'Choose your name to make or view your bracket. You get one submission.');
-  if (BR.submission) {
+  if (!BR.verified) return PinAuth.html('br', BR, 'Choose your name to make or view your bracket. You can edit your bracket with your PIN until picks close.');
+  if (BR.submission && !BR.editing) {
     const sc = brScoreFor(BR.submission);
     return `<div class="card br-card"><div class="br-h">${brEsc(BR.coach)}'s bracket <span class="br-lock">submitted</span></div>
       <div class="br-sum"><div><b>${sc.earned}</b><span>points</span></div><div><b>${sc.possible}</b><span>possible</span></div><div><b>${sc.max}</b><span>max</span></div></div>
-      <p class="br-note">Submitted ${brEsc(new Date(BR.submission.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}. Tiebreaker (title game total points): ${BR.submission.tiebreaker ?? 'none'}.</p>
+      <p class="br-note">${BR.submission.editedAt ? 'Last edited' : 'Submitted'} ${brEsc(new Date(BR.submission.editedAt || BR.submission.ts).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }))}. Tiebreaker (title game total points): ${BR.submission.tiebreaker ?? 'none'}.</p>
       ${brBracketGraphic(BR.submission.picks, { mode: 'view', status: sc.status, points: brPoints(), champLabel: 'Your champion' })}<p class="br-note">${brNote()}</p>
-      <button class="br-btn" id="brSignOut">Not you? Switch coach</button></div>`;
+      ${st.closed ? '' : `<button class="br-btn primary" id="brEdit">Edit my bracket</button> `}<button class="br-btn" id="brSignOut">Not you? Switch coach</button></div>`;
   }
   if (st.closed) return `<div class="card br-card"><div class="br-h">Picks are closed</div><p class="br-note">You did not submit a bracket before picks closed.</p><button class="br-btn" id="brSignOut">Switch coach</button></div>`;
   // pick UI
   const picked = Object.keys(BR.draft).length;
-  let h = `<div class="card br-card"><div class="br-h">${brEsc(BR.coach)}: pick your bracket <span class="br-lock">${picked}/11</span></div>
+  let h = `<div class="card br-card"><div class="br-h">${brEsc(BR.coach)}: ${BR.editing ? 'edit your bracket' : 'pick your bracket'} <span class="br-lock">${picked}/11</span></div>
     <p class="br-note">Tap a team to advance it into the next round. Points per correct pick: ${C.ROUNDS.map((r) => r.label.replace('National ', '') + ' ' + brPoints()[r.key]).join(', ')}. Max ${C.MAX_POINTS(brPoints())}.</p>`;
   h += brBracketGraphic(BR.draft, { mode: 'pick', points: brPoints(), champLabel: 'Your champion' }) + `<p class="br-note">${brNote()}</p>`;
   h += `<div class="br-round"><div class="br-round-h"><span>Tiebreaker</span></div>
     <label class="br-note" for="brTb">Total combined points scored in the National Championship game (used only to break ties).</label>
     <input class="br-input" id="brTb" inputmode="numeric" placeholder="e.g. 52" value="${brEsc(BR.tb)}"></div>`;
   if (BR.confirming) {
-    h += `<div class="br-banner locked"><b>Submit final bracket?</b> You only get one submission and it cannot be changed.</div>
-      <button class="br-btn primary" id="brConfirm" ${BR.busy ? 'disabled' : ''}>Yes, submit my bracket</button> <button class="br-btn" id="brCancel">Go back</button>`;
+    h += `<div class="br-banner locked"><b>${BR.editing ? 'Save changes?' : 'Submit bracket?'}</b> ${BR.editing ? 'This replaces your current bracket.' : 'You can still edit it later with your PIN until picks close.'}</div>
+      <button class="br-btn primary" id="brConfirm" ${BR.busy ? 'disabled' : ''}>${BR.editing ? 'Yes, save my changes' : 'Yes, submit my bracket'}</button> <button class="br-btn" id="brCancel">Go back</button>`;
   } else {
-    h += `<button class="br-btn primary" id="brSubmit" ${picked < 11 ? 'disabled' : ''}>Review &amp; submit</button> <button class="br-btn" id="brSignOut">Switch coach</button>`;
+    h += `<button class="br-btn primary" id="brSubmit" ${picked < 11 ? 'disabled' : ''}>${BR.editing ? 'Review &amp; save' : 'Review &amp; submit'}</button> ${BR.editing ? '<button class="br-btn" id="brEditCancel">Cancel edit</button>' : '<button class="br-btn" id="brSignOut">Switch coach</button>'}`;
     if (cfg.mode === 'practice') h += `<p class="br-note">Practice mode: submitting now is a test run and will be cleared when the official bracket is set.</p>`;
   }
   return h + '</div>';
@@ -334,16 +334,18 @@ function brWire(el) {
   el.querySelectorAll('[data-brtab]').forEach((b) => b.onclick = () => { BR.tab = b.dataset.brtab; BR.msg = ''; BR.confirming = false; brDraw(); });
   on('#brRefresh', async () => { await brLoad(); brDraw(); });
   PinAuth.wire(q, 'br', BR, { api: brApi, redraw: brDraw, setMsg: (m) => { BR.msg = m; }, signIn: brSignIn });
-  on('#brSignOut', () => { PinAuth.clear(); BR.verified = false; BR.submission = null; BR.code = ''; BR.stage = 'pick'; BR.confirming = false; BR.msg = ''; brDraw(); });
+  on('#brSignOut', () => { PinAuth.clear(); BR.verified = false; BR.editing = false; BR.submission = null; BR.code = ''; BR.stage = 'pick'; BR.confirming = false; BR.msg = ''; brDraw(); });
   el.querySelectorAll('[data-game]').forEach((b) => b.onclick = () => {
     BR.draft[b.dataset.game] = Number(b.dataset.seed); BR.draft = BR.C.cleanPicks(BR.draft); brSaveDraft(); BR.confirming = false; const y = window.scrollY; brDraw(); window.scrollTo(0, y);
   });
   const tb = q('#brTb'); if (tb) tb.oninput = () => { BR.tb = tb.value; brSaveDraft(); };
+  on('#brEdit', () => { BR.editing = true; BR.draft = BR.C.cleanPicks({ ...BR.submission.picks }); BR.tb = BR.submission.tiebreaker ?? ''; BR.confirming = false; BR.msg = ''; brDraw(); window.scrollTo(0, 0); });
+  on('#brEditCancel', () => { BR.editing = false; BR.confirming = false; BR.draft = {}; BR.tb = ''; brDraw(); });
   on('#brSubmit', () => { BR.confirming = true; brDraw(); window.scrollTo(0, document.body.scrollHeight); });
   on('#brCancel', () => { BR.confirming = false; brDraw(); });
   on('#brConfirm', () => brAct(async () => {
-    const j = await brApi({ action: 'submit', coach: BR.coach, code: BR.code, picks: BR.draft, tiebreaker: BR.tb === '' ? null : Number(BR.tb) });
-    BR.submission = j.submission; BR.confirming = false; BR.msg = 'Bracket submitted. Good luck!';
+    const j = await brApi({ action: BR.editing ? 'update' : 'submit', coach: BR.coach, code: BR.code, picks: BR.draft, tiebreaker: BR.tb === '' ? null : Number(BR.tb) });
+    BR.submission = j.submission; BR.confirming = false; BR.msg = BR.editing ? 'Bracket updated.' : 'Bracket submitted. Good luck!'; BR.editing = false;
     try { localStorage.removeItem(brDraftKey()); } catch {}
     window.scrollTo(0, 0);
   }));

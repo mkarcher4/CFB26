@@ -89,7 +89,7 @@ export default async function handler(req, res) {
     }
     // ---- coach actions ----
     if (await handlePin(b, res)) return;
-    if (b.action === 'verify' || b.action === 'submit') {
+    if (b.action === 'verify' || b.action === 'submit' || b.action === 'update') {
       const coach = String(b.coach || '');
       if (!COACHES.includes(coach)) return fail(res, 400, 'Unknown coach');
       const bad = await checkCoach(coach, b.code);
@@ -99,14 +99,16 @@ export default async function handler(req, res) {
 
       const cfg = await loadConfig();
       if (isClosed(cfg)) return fail(res, 403, 'Picks are closed.');
-      if (existing) return fail(res, 409, 'You have already submitted a bracket. Only one submission is allowed.');
+      if (b.action === 'update' && !existing) return fail(res, 404, 'No submitted bracket to edit.');
+      if (existing && b.action !== 'update') return fail(res, 409, 'You have already submitted a bracket. Use Edit my bracket to change it.');
       const err = C.validatePicks(b.picks);
       if (err) return fail(res, 400, err);
       const picks = {};
       C.GAME_IDS.forEach((id) => { picks[id] = Number(b.picks[id]); });
       const tb = b.tiebreaker === '' || b.tiebreaker == null ? null : Number(b.tiebreaker);
       if (tb != null && (!Number.isFinite(tb) || tb < 0 || tb > 200)) return fail(res, 400, 'Tiebreaker must be a number from 0 to 200');
-      const sub = { picks, tiebreaker: tb, ts: Date.now() };
+      const sub = { picks, tiebreaker: tb, ts: existing ? existing.ts : Date.now() };
+      if (existing) { sub.editedAt = Date.now(); await store.set(K.sub(coach), sub); return send(res, 200, { ok: true, submission: sub }); }
       const ok = await store.setIfAbsent(K.sub(coach), sub);
       if (!ok) return fail(res, 409, 'You have already submitted a bracket. Only one submission is allowed.');
       return send(res, 200, { ok: true, submission: sub });
