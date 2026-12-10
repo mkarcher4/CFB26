@@ -157,6 +157,15 @@
   .jersey.active .num{ color: var(--amber); }
 
   /* Team cards */
+  .tm-row{ cursor:pointer; } .tm-row:active{ background:rgba(242,169,59,.08); }
+  .tm-pop{ cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px; }
+  .pop-overlay{ position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .pop-sheet{ position:relative; width:100%; max-width:380px; max-height:88vh; overflow-y:auto; border-radius:10px; }
+  .pop-sheet .card{ margin:0; box-shadow:0 10px 40px rgba(0,0,0,.5); }
+  .pop-top{ display:flex; justify-content:space-between; align-items:center; margin:0 2px 6px; position:sticky; top:0; }
+  .pop-owner{ color:var(--amber); font-size:14px; letter-spacing:.08em; text-shadow:0 1px 4px #000; }
+  .pop-x{ width:32px; height:32px; border-radius:50%; border:1px solid var(--line); background:rgba(0,0,0,.45); color:#fff; font-size:20px; line-height:1; cursor:pointer; }
+  body.pop-open{ overflow:hidden; }
   .team-grid{
     display:grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap:12px;
   }
@@ -563,7 +572,6 @@ let schedState = {}; // schedState[person][teamIndex][weekIdx] = { opp, fcs, sta
 let scheduleUpdatedAt = null; // timestamp string from data/schedule.json, shown in the UI
 let liveSyncStatus = "idle"; // "idle" | "syncing" | "done" | "unavailable" -- background client-side ESPN sync, on top of the static baseline
 let currentView = "standings";
-let currentPerson = "ALL"; // "ALL" or a specific coach's name -- drives the Rosters tab filter
 let currentWeek = 0;
 let weekManuallySelected = false; // once the user picks a week from the dropdown, stop auto-advancing it for them
 let weeklyStandingsWeek = 0; // independent week selector for the Weekly Standings table on the Standings tab
@@ -1301,7 +1309,7 @@ function renderStandings(){
             <div class="rank-score mono">${r.points>0?'+':''}${r.points}</div>
           </div>
           <div class="track"><div class="track-fill" style="width:${pct}%;"></div></div>
-          ${champMode ? `<div style="font-size:11px; color:var(--steel); margin-top:3px;">${r.parts.length ? r.parts.map(x=>`${x.team} +${x.pts}`).join(' · ') : (postWeek ? 'No postseason points yet' : 'No championship game teams')}</div>` : ''}
+          ${champMode ? `<div style="font-size:11px; color:var(--steel); margin-top:3px;">${r.parts.length ? r.parts.map(x=>`<span class="tm-pop" data-person="${r.person}" data-idx="${DRAFT[r.person].indexOf(x.team)}">${x.team} +${x.pts}</span>`).join(' · ') : (postWeek ? 'No postseason points yet' : 'No championship game teams')}</div>` : ''}
         </div>
         <div></div>
       </div>`;
@@ -1365,10 +1373,13 @@ function renderStandings(){
 
   el.querySelectorAll('.rank-row').forEach(row=>{
     row.addEventListener('click', ()=>{
-      currentPerson = row.dataset.person;
+      teamTbl.coaches = [row.dataset.person]; teamTbl.all = false;
       switchView('rosters');
     });
   });
+  el.querySelectorAll('.tm-pop').forEach(sp=> sp.addEventListener('click', e=>{
+    e.stopPropagation(); openTeamPopup(sp.dataset.person, Number(sp.dataset.idx));
+  }));
 
   document.querySelectorAll('#weeklyChips [data-wk]').forEach(btn=> btn.onclick = ()=>{
     weeklyStandingsWeek = Number(btn.dataset.wk);
@@ -1453,7 +1464,7 @@ function teamTableRows(){
     DRAFT[person].forEach((team, idx)=>{
       const rec = getAutoRecord(person, idx);
       if(teamTbl.confs.length && !teamTbl.confs.includes(confOf(team))) return;
-      rows.push({ person, team, total: teamScore(person, idx), wins: rec.wins, losses: rec.fcsLoss + rec.otherLoss });
+      rows.push({ person, idx, team, total: teamScore(person, idx), wins: rec.wins, losses: rec.fcsLoss + rec.otherLoss });
     });
   });
   return rows;
@@ -1476,7 +1487,7 @@ function teamBodyHtml(){
   const paged = !teamTbl.coaches.length && !teamTbl.confs.length && !teamTbl.all && rows.length > TEAM_PAGE;
   const show = paged ? rows.slice(0, TEAM_PAGE) : rows;
   const sgn = n => n > 0 ? "+" + n : String(n);
-  const html = show.map((r,i)=>`<tr>
+  const html = show.map((r,i)=>`<tr class="tm-row" data-person="${r.person}" data-idx="${r.idx}">
       <td class="num faint">${i+1}</td>
       <td class="st-teamcol" title="${r.team} (${r.person})"><span class="tm-name">${r.team}</span><span class="tm-coach">${r.person}</span></td>
       <td class="c num"><b class="${r.total>0?'pos':''}">${sgn(r.total)}</b></td>
@@ -1506,6 +1517,7 @@ function wireTeamTable(){
     document.getElementById('teamCount').textContent = b.count + (b.count===1?' team':' teams');
     document.getElementById('teamMoreWrap').innerHTML = b.more;
     const m = document.getElementById('teamMore'); if(m) m.onclick = ()=>{ teamTbl.all = true; refresh(); };
+    const rc = document.getElementById('rosterCards'); if(rc){ rc.innerHTML = rosterCardsHtml(); wireCards(rc); }
     wireHead();
   };
   const wireHead = ()=> document.querySelectorAll('#teamHead [data-tsort]').forEach(h=> h.onclick = ()=>{
@@ -1514,6 +1526,7 @@ function wireTeamTable(){
     refresh();
   });
   const tc = document.getElementById('teamCard');
+  document.getElementById('teamRows').addEventListener('click', e=>{ const tr = e.target.closest('tr.tm-row'); if(tr) openTeamPopup(tr.dataset.person, Number(tr.dataset.idx)); });
   wireChipRow(tc, 'coach', ()=>teamTbl.coaches, v=>{ teamTbl.coaches = v; }, ()=>{ teamTbl.all = false; refresh(); });
   wireChipRow(tc, 'conf', ()=>teamTbl.confs, v=>{ teamTbl.confs = v; }, ()=>{ teamTbl.all = false; refresh(); });
   refresh();
@@ -1521,21 +1534,14 @@ function wireTeamTable(){
 
 function renderRosters(){
   const el = document.getElementById('rostersView');
-  teamTbl.coaches = currentPerson === "ALL" ? [] : [currentPerson]; // the table starts on the coach picked above; its own dropdown can change it
-
-  let html = `<select class="sched-week-select" id="rosterCoachSelect">
-    <option value="ALL" ${currentPerson==='ALL'?'selected':''}>All Coaches</option>`;
-  PEOPLE.forEach(p=>{
-    html += `<option value="${p}" ${currentPerson===p?'selected':''}>${p}</option>`;
-  });
-  html += `</select>`;
+  let html = '';
 
   html += `<div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
     ${commissionerUnlocked ? `<span style="font-size:12px; color:var(--amber);">Commissioner mode is on. Tap the gear to lock.</span>` : ''}
     ${commissionerUnlocked ? `<button class="jersey display" id="downloadManualBtn" style="cursor:pointer;">Download manual.json</button>` : ''}
   </div>`;
   if(!commissionerUnlocked){
-    html += `<div style="font-size:11px; color:var(--steel); margin:-6px 0 14px;">Manual scoring fields are locked. Only the Commissioner can edit them (gear icon, top right).</div>`;
+    html += `<div style="font-size:11px; color:var(--steel); margin:-6px 0 14px;">Tap a team to see its scorecard. Manual scoring fields are locked. Only the Commissioner can edit them (gear icon, top right).</div>`;
   } else {
     html += `<div style="font-size:11px; color:var(--steel); margin:-6px 0 14px;">Edits here only apply in your browser until you download manual.json and commit it to the repo -- that's what publishes the change for everyone else.</div>`;
   }
@@ -1543,41 +1549,32 @@ function renderRosters(){
   // ---- Team Season Points: same table structure as Golfer Draft History in the Golf Degens app ----
   html += teamPointsCardHtml();
 
-  if(currentPerson === 'ALL'){
-    PEOPLE.forEach(person=>{
-      html += `<div class="sched-person" style="margin-top:20px;">
-        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
-          <div class="sched-person-head display" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">${person}</div>
-          <div class="mono person-total-display" data-for="${person}" style="font-size:14px;">Total: ${personScore(person)}</div>
-        </div>
-        <div class="team-grid">`;
-      DRAFT[person].forEach((team, i)=>{ html += renderTeamCard(person, i, team); });
-      html += `</div></div>`;
-    });
-  } else {
-    html += `<div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:baseline;">
-      <div class="display" style="font-size:20px; color:var(--amber);">${currentPerson}</div>
-      <div class="mono person-total-display" data-for="${currentPerson}" style="font-size:16px;">Total: ${personScore(currentPerson)}</div>
-    </div>`;
-    html += '<div class="team-grid">';
-    DRAFT[currentPerson].forEach((team, i)=>{ html += renderTeamCard(currentPerson, i, team); });
-    html += '</div>';
-  }
+  html += `<div id="rosterCards">${rosterCardsHtml()}</div>`;
 
   el.innerHTML = html;
 
   wireTeamTable();
 
-  const rosterCoachSelect = document.getElementById('rosterCoachSelect');
-  if(rosterCoachSelect) rosterCoachSelect.addEventListener('change', ()=>{
-    currentPerson = rosterCoachSelect.value;
-    renderRosters();
-  });
-
   const downloadManualBtn = document.getElementById('downloadManualBtn');
   if(downloadManualBtn) downloadManualBtn.addEventListener('click', downloadManualJson);
 
-  el.querySelectorAll('.card').forEach(card=>{
+  wireCards(el);
+}
+
+// Commissioner-only: every coach's editable scorecards on the Rosters tab (filtered by the coach chips).
+function rosterCardsHtml(){
+  if(!commissionerUnlocked) return '';
+  const people = teamTbl.coaches.length ? PEOPLE.filter(p=>teamTbl.coaches.includes(p)) : PEOPLE;
+  return people.map(person=>`<div class="sched-person" style="margin-top:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+        <div class="sched-person-head display" style="margin-bottom:0; border-bottom:none; padding-bottom:0;">${person}</div>
+        <div class="mono person-total-display" data-for="${person}" style="font-size:14px;">Total: ${personScore(person)}</div>
+      </div>
+      <div class="team-grid">${DRAFT[person].map((team, i)=>renderTeamCard(person, i, team)).join('')}</div>
+    </div>`).join('');
+}
+function wireCards(root){
+  root.querySelectorAll('.card').forEach(card=>{
     const idx = Number(card.dataset.idx);
     const person = card.dataset.person;
     card.querySelectorAll('input[type=checkbox]').forEach(input=>{
@@ -1600,6 +1597,31 @@ function renderRosters(){
     });
   });
 }
+
+// Scorecard popup: opened by tapping a team in the Team Season Points table or the Weekly Standings list.
+function openTeamPopup(person, idx){
+  if(!DRAFT[person] || !DRAFT[person][idx]) return;
+  closeTeamPopup(true);
+  const ov = document.createElement('div');
+  ov.id = 'teamPopup'; ov.className = 'pop-overlay';
+  ov.innerHTML = `<div class="pop-sheet" role="dialog" aria-modal="true" aria-label="${DRAFT[person][idx]} scorecard">
+      <div class="pop-top"><div class="pop-owner display">${person}</div><button type="button" class="pop-x" aria-label="Close">\u00d7</button></div>
+      ${renderTeamCard(person, idx, DRAFT[person][idx])}
+    </div>`;
+  ov.addEventListener('click', e=>{ if(e.target === ov) closeTeamPopup(); });
+  ov.querySelector('.pop-x').onclick = ()=>closeTeamPopup();
+  document.body.appendChild(ov);
+  document.body.classList.add('pop-open');
+  wireCards(ov);
+}
+let popupDirty = false;
+function closeTeamPopup(silent){
+  const ov = document.getElementById('teamPopup'); if(!ov) return;
+  ov.remove(); document.body.classList.remove('pop-open');
+  if(!silent && currentView === 'rosters'){ const y = window.scrollY; renderRosters(); window.scrollTo(0, y); }
+  if(!silent && currentView === 'standings'){ const y = window.scrollY; renderStandings(); window.scrollTo(0, y); }
+}
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape') closeTeamPopup(); });
 
 function updateCardTotal(card){
   const idx = Number(card.dataset.idx);
