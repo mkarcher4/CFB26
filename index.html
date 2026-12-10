@@ -568,7 +568,7 @@ let currentWeek = 0;
 let weekManuallySelected = false; // once the user picks a week from the dropdown, stop auto-advancing it for them
 let weeklyStandingsWeek = 0; // independent week selector for the Weekly Standings table on the Standings tab
 let weeklyStandingsManuallySelected = false;
-let scheduleCoaches = [], scheduleConfs = []; // "ALL" or a person's name -- filters the Schedule tab to one coach's 14 teams
+let scheduleCoaches = []; // "ALL" or a person's name -- filters the Schedule tab to one coach's 14 teams
 let draftRecapCoaches = [];
 let draftRecapSortCol = "globalPick";
 let draftRecapSortDir = "asc";
@@ -1630,13 +1630,7 @@ function renderSchedule(){
     return false;
   });
 
-  let html = `<select class="sched-week-select" id="weekSelect">`;
-  WEEKS.forEach((w, wi)=>{
-    html += `<option value="${wi}" ${wi===currentWeek?'selected':''}>${weekLabel(wi)}${weekHasData[wi]?' •':''}</option>`;
-  });
-  html += `</select>`;
-
-  html += `<div class="chip-wrap">${chipRowHtml("coach", PEOPLE, scheduleCoaches)}${chipRowHtml("conf", Object.keys(CONF_TEAMS), scheduleConfs)}</div>`;
+  let html = `<div class="chip-wrap"><div class="tm-chips" id="schedWeekChips">${WEEKS.map((w, wi)=>`<button type="button" data-wk="${wi}" aria-pressed="${wi===currentWeek}" title="${weekLabel(wi)}">${wi===WEEKS.length-1 ? 'Postseason' : w.replace('Week ','Wk ') + (weekIsScored(wi) ? '' : ' (CCG)')}${weekHasData[wi]?' •':''}</button>`).join('')}</div>${chipRowHtml("coach", PEOPLE, scheduleCoaches)}</div>`;
 
   const baseline = scheduleUpdatedAt
     ? `Synced ${new Date(scheduleUpdatedAt).toLocaleString()}.`
@@ -1657,13 +1651,11 @@ function renderSchedule(){
   // i.e. some other drafted team has a game logged for it -- otherwise an unsynced week would
   // wrongly show every team as having a bye before any data has even been pulled.
   const weekKnown = weekHasData[currentWeek];
-  const peopleToShow = (scheduleCoaches.length ? PEOPLE.filter(p=>scheduleCoaches.includes(p)) : PEOPLE)
-    .filter(p=> !scheduleConfs.length || DRAFT[p].some(t=>scheduleConfs.includes(confOf(t))));
+  const peopleToShow = scheduleCoaches.length ? PEOPLE.filter(p=>scheduleCoaches.includes(p)) : PEOPLE;
 
   peopleToShow.forEach(person=>{
     html += `<div class="sched-person"><div class="sched-person-head display">${person}</div>`;
     DRAFT[person].forEach((team, i)=>{
-      if(scheduleConfs.length && !scheduleConfs.includes(confOf(team))) return;
       const slot = schedState[person][i][currentWeek];
       const isBye = weekKnown && !slot.opp;
 
@@ -1721,15 +1713,15 @@ function renderSchedule(){
   });
   el.innerHTML = html;
 
-  const weekSelect = document.getElementById('weekSelect');
-  if(weekSelect) weekSelect.addEventListener('change', ()=>{
-    currentWeek = Number(weekSelect.value);
+  el.querySelectorAll('#schedWeekChips [data-wk]').forEach(btn=> btn.onclick = ()=>{
+    currentWeek = Number(btn.dataset.wk);
     weekManuallySelected = true;
     renderSchedule();
   });
+  const wkOn = el.querySelector('#schedWeekChips [aria-pressed="true"]');
+  if(wkOn){ const row = wkOn.parentElement; row.scrollLeft = wkOn.offsetLeft - (row.clientWidth - wkOn.offsetWidth)/2; }
 
   wireChipRow(el, 'coach', ()=>scheduleCoaches, v=>{ scheduleCoaches = v; }, renderSchedule);
-  wireChipRow(el, 'conf', ()=>scheduleConfs, v=>{ scheduleConfs = v; }, renderSchedule);
 }
 
 function renderStats(){
