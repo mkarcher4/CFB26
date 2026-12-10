@@ -1279,11 +1279,7 @@ function renderStandings(){
   // ---- Weekly Standings -----------------------------------------------------------
   html += `<div class="sub-table-wrap">
     <div class="sub-table-head display">Weekly Standings</div>
-    <select class="sched-week-select" id="weeklyStandingsSelect">`;
-  WEEKS.forEach((w, wi)=>{
-    html += `<option value="${wi}" ${wi===weeklyStandingsWeek?'selected':''}>${weekLabel(wi)}</option>`;
-  });
-  html += `</select>`;
+    <div class="chip-wrap" style="padding:0 12px;"><div class="tm-chips" id="weeklyChips">${WEEKS.map((w, wi)=>`<button type="button" data-wk="${wi}" aria-pressed="${wi===weeklyStandingsWeek}" title="${weekLabel(wi)}">${wi===WEEKS.length-1 ? 'Postseason' : w.replace('Week ','Wk ') + (weekIsScored(wi) ? '' : ' (CCG)')}</button>`).join('')}</div></div>`;
   const postWeek = weeklyStandingsWeek === WEEKS.length - 1; // "Postseason"
   const champMode = !weekIsScored(weeklyStandingsWeek) || postWeek;
   if(postWeek) html += `<div style="font-size:11px; color:var(--steel); margin:8px 0 0;">Postseason points: Bowls &amp; Heisman (bowl eligible, bowl appearance, Heisman) plus Championship Games (appearance and win) plus Bowls / Playoff (non-playoff bowl wins, CFP appearance, bye, semifinal, CFP wins, National Championship appearance and win), as entered by the Commissioner.</div>`;
@@ -1374,12 +1370,13 @@ function renderStandings(){
     });
   });
 
-  const weeklyStandingsSelect = document.getElementById('weeklyStandingsSelect');
-  if(weeklyStandingsSelect) weeklyStandingsSelect.addEventListener('change', ()=>{
-    weeklyStandingsWeek = Number(weeklyStandingsSelect.value);
+  document.querySelectorAll('#weeklyChips [data-wk]').forEach(btn=> btn.onclick = ()=>{
+    weeklyStandingsWeek = Number(btn.dataset.wk);
     weeklyStandingsManuallySelected = true;
     renderStandings();
   });
+  const wkOn = document.querySelector('#weeklyChips [aria-pressed="true"]');
+  if(wkOn){ const row = wkOn.parentElement; row.scrollLeft = wkOn.offsetLeft - (row.clientWidth - wkOn.offsetWidth)/2; }
 }
 
 function renderTeamCard(person, i, team){
