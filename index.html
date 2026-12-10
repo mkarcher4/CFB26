@@ -580,7 +580,7 @@ let weekManuallySelected = false; // once the user picks a week from the dropdow
 let weeklyStandingsWeek = 0; // independent week selector for the Weekly Standings table on the Standings tab
 let weeklyStandingsManuallySelected = false;
 let scheduleCoaches = []; // "ALL" or a person's name -- filters the Schedule tab to one coach's 14 teams
-let draftRecapCoaches = [];
+let draftRecapCoaches = [], draftRecapQuery = "";
 let draftRecapSortCol = "globalPick";
 let draftRecapSortDir = "asc";
 
@@ -1871,25 +1871,29 @@ function renderStats(){
   html += `<div class="sub-table-wrap">
     <div class="sub-table-head display">Draft Recap — Every Pick</div>
     <div class="chip-wrap" style="padding:0 12px;">${chipRowHtml("coach", PEOPLE, draftRecapCoaches)}</div>
+    <div style="padding:0 12px 10px;"><span class="search-box"><input id="recapSearch" type="search" placeholder="Search teams" value="${draftRecapQuery.replace(/"/g,'&quot;')}" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Search teams"><button type="button" class="search-x" id="recapSearchX" aria-label="Clear search">\u00d7</button></span></div>
     <div class="table-scroll">
       <table class="data-table" style="font-size:11px;"><thead><tr>
         <th data-sort="round">RD</th><th data-sort="pick" class="num">Pick</th><th data-sort="coach">Coach</th>
         <th data-sort="team">Team</th><th data-sort="pts" class="num">Pts</th><th data-sort="fin" class="num">Fin#</th>
         <th>Best Available</th><th data-sort="grade" class="num">Grade</th><th data-sort="wtd" class="num">Wtd</th>
       </tr></thead><tbody>`;
-  recapRows.forEach(r=>{
-    html += `<tr>
+  const recapBodyHtml = ()=>{
+    const q = draftRecapQuery.trim().toLowerCase();
+    const list = q ? recapRows.filter(r=> r.team.toLowerCase().includes(q)) : recapRows;
+    return list.map(r=>`<tr>
       <td>${r.round}</td>
       <td class="num mono">${r.globalPick}</td>
       <td>${r.coach}</td>
       <td>${r.team}</td>
       <td class="num mono">${r.points}</td>
       <td class="num mono">${r.finishRank}</td>
-      <td style="color:var(--steel);">${r.bestAvailable===r.team ? '—' : `${r.bestAvailable} (${r.bestAvailableCoach})`}</td>
+      <td style="color:var(--steel);">${r.bestAvailable===r.team ? '\u2014' : `${r.bestAvailable} (${r.bestAvailableCoach})`}</td>
       <td class="num mono ${r.pickGrade>0?'pos':(r.pickGrade<0?'neg-money':'')}">${r.pickGrade>0?'+':''}${r.pickGrade}</td>
       <td class="num mono ${r.weightedGrade>0?'pos':(r.weightedGrade<0?'neg-money':'')}">${r.weightedGrade>0?'+':''}${r.weightedGrade.toFixed(2)}</td>
-    </tr>`;
-  });
+    </tr>`).join('') || `<tr><td colspan="9" class="empty">No teams match.</td></tr>`;
+  };
+  html += recapBodyHtml();
   html += `</tbody></table></div>
     <div style="font-size:10px; color:var(--steel); margin-top:6px;">
       Fin# = rank of this team's season points among all 140 drafted teams (1 = best). Best Available = highest-scoring team still undrafted at that exact pick.
@@ -1899,6 +1903,10 @@ function renderStats(){
 
   el.innerHTML = html;
 
+  const recapSearch = document.getElementById('recapSearch');
+  const recapBody = recapSearch.closest('.sub-table-wrap').querySelector('tbody');
+  recapSearch.oninput = ()=>{ draftRecapQuery = recapSearch.value; recapBody.innerHTML = recapBodyHtml(); };
+  document.getElementById('recapSearchX').onclick = ()=>{ recapSearch.value = ''; draftRecapQuery = ''; recapBody.innerHTML = recapBodyHtml(); recapSearch.focus(); };
   wireChipRow(el, 'coach', ()=>draftRecapCoaches, v=>{ draftRecapCoaches = v; }, renderStats);
 
   el.querySelectorAll('th[data-sort]').forEach(th=>{
