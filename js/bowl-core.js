@@ -42,10 +42,36 @@ export function parseBowlEvents(events, isCfpTeamPair = () => false) {
       void: /cancel|postpon/i.test(type.name || '') ,
       teams: teams.map(({ winner, ...t }) => t),
       winner: win ? win.id : null,
+      odds: parseOdds(comp, teams),
     });
   }
   games.sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
   return games;
+}
+
+// Betting line from the ESPN scoreboard (comp.odds). spread is the favorite's number, e.g. 7.5 means "favored by 7.5".
+export function parseOdds(comp, teams) {
+  const o = comp && Array.isArray(comp.odds) && comp.odds[0];
+  if (!o) return null;
+  const ou = o.overUnder != null && o.overUnder !== '' ? Number(o.overUnder) : null;
+  let fav = null, spread = null;
+  const det = String(o.details || '').trim();
+  if (/^(even|pk|pick'?em?)$/i.test(det)) spread = 0;
+  else {
+    const m = det.match(/^(.+?)\s+([+-]\d+(?:\.\d+)?)$/);
+    if (m) {
+      const key = m[1].trim().toLowerCase();
+      const t = teams.find((x) => x.id && (x.abbr.toLowerCase() === key || x.name.toLowerCase() === key));
+      if (t && Number(m[2]) < 0) { fav = t.id; spread = Math.abs(Number(m[2])); }
+    }
+  }
+  if (spread == null && o.spread != null && !Number.isNaN(Number(o.spread))) {
+    const side = (o.homeTeamOdds && o.homeTeamOdds.favorite) ? 'home' : (o.awayTeamOdds && o.awayTeamOdds.favorite) ? 'away' : null;
+    const t = side && teams.find((x) => x.home === (side === 'home'));
+    if (t && t.id) { fav = t.id; spread = Math.abs(Number(o.spread)); }
+  }
+  if (spread == null && ou == null) return null;
+  return { fav, spread, ou: Number.isFinite(ou) ? ou : null, provider: (o.provider && o.provider.name) || '' };
 }
 
 export const gameReady = (g) => !!(g.teams[0].id && g.teams[1].id);
