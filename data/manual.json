@@ -1444,7 +1444,7 @@
    "hcFired": false,
    "bowlEligible": true,
    "bowlAppearance": false,
-   "heisman": false,
+   "heisman": true,
    "p4ChampAppear": false,
    "p4ChampWin": false,
    "g5ChampAppear": false,
