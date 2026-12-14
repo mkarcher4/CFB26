@@ -1,8 +1,8 @@
 // Bowl pick'em logic shared by the browser and the API.
-// Confidence pool: every pick gets a unique confidence number (1 = least sure, N = most sure).
-// A correct pick earns confidence x POINTS_PER_CONF points.
+// Pick'em against the spread: each coach picks a side ATS (against the spread) for every game.
+// The line is frozen at kickoff. A correct pick earns POINTS_PER_GAME points; a push earns nothing.
 
-export const POINTS_PER_CONF = 10;
+export const POINTS_PER_GAME = 100;
 
 const clean = (s) => String(s || '').replace(/\s+presented by.*$/i, '').replace(/\s+/g, ' ').trim();
 const UNKNOWN = /\b(tbd|tba|to be determined|winner of|loser of)\b/i;
@@ -77,31 +77,41 @@ export function parseOdds(comp, teams) {
 export const gameReady = (g) => !!(g.teams[0].id && g.teams[1].id);
 // Locked once kickoff time has passed or ESPN says it has started.
 export const isLocked = (g, now = Date.now()) => now >= Date.parse(g.date) || g.state !== 'pre';
-export const isDecided = (g) => g.completed && !g.void && !!g.winner;
+// Settle one game against its locked line. Returns { winner, push, mode } where mode is 'ats' (against the
+// spread) or 'su' (straight up, used only when no line was ever captured). winner/push are null until final.
+export function settle(g) {
+  if (!g.completed || g.void) return { winner: null, push: false, mode: null };
+  if (g.override) return { winner: g.override, push: false, mode: 'ats' };
+  const ln = g.line;
+  if (!ln || ln.spread == null || (ln.spread > 0 && !ln.fav)) return { winner: g.winner || null, push: false, mode: 'su' };
+  if (ln.spread === 0) return { winner: g.winner || null, push: false, mode: 'ats' };
+  const fav = g.teams.find((t) => t.id === ln.fav), dog = g.teams.find((t) => t.id && t.id !== ln.fav);
+  if (!fav || !dog || fav.score == null || dog.score == null) return { winner: null, push: false, mode: 'ats' };
+  const d = fav.score - dog.score - ln.spread;
+  if (d === 0) return { winner: null, push: true, mode: 'ats' };
+  return { winner: d > 0 ? fav.id : dog.id, push: false, mode: 'ats' };
+}
+export const isDecided = (g) => g.completed && !g.void && (!!g.atsWinner || !!g.push);
 
-// Validate a coach's complete pick set. picks: { gameId: { team, conf } }. Returns an error string or null.
+// Validate a coach's pick set. picks: { gameId: { team } }. Returns an error string or null.
 export function validatePickSet(picks, games) {
-  const n = games.length, used = new Map();
   for (const [id, p] of Object.entries(picks)) {
     const g = games.find((x) => x.id === id);
     if (!g) return `Unknown game ${id}`;
     if (!gameReady(g)) return `${g.name} does not have both teams yet`;
-    if (!g.teams.some((t) => t.id === p.team)) return `Pick for ${g.name} is not in that game`;
-    if (!Number.isInteger(p.conf) || p.conf < 1 || p.conf > n) return `Confidence must be a whole number from 1 to ${n}`;
-    if (used.has(p.conf)) return `Confidence ${p.conf} is used twice (${used.get(p.conf)} and ${g.name})`;
-    used.set(p.conf, g.name);
+    if (!p || !g.teams.some((t) => t.id === p.team)) return `Pick for ${g.name} is not in that game`;
   }
   return null;
 }
 
 // Score one coach. earned: points locked in. possible: points still reachable.
 export function scoreCoach(picks, games) {
-  let earned = 0, possible = 0, right = 0, wrong = 0;
+  let earned = 0, possible = 0, right = 0, wrong = 0, push = 0;
   for (const g of games) {
     const p = picks[g.id]; if (!p) continue;
     if (g.void) continue;
-    if (isDecided(g)) { if (p.team === g.winner) { earned += p.conf * POINTS_PER_CONF; right++; } else wrong++; }
-    else possible += p.conf * POINTS_PER_CONF;
+    if (isDecided(g)) { if (g.push) push++; else if (p.team === g.atsWinner) { earned += POINTS_PER_GAME; right++; } else wrong++; }
+    else possible += POINTS_PER_GAME;
   }
-  return { earned, possible, max: earned + possible, right, wrong };
+  return { earned, possible, max: earned + possible, right, wrong, push };
 }
