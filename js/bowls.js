@@ -157,15 +157,15 @@ function bwGamesHtml() {
 
 function bwStandingsHtml() {
   const st = BW.state, ready = st.games.filter((g) => g.ready && !g.void).length;
-  const rows = PEOPLE.map((p) => ({ p, s: st.standings[p], c: st.counts[p] })).sort((a, b) => b.s.earned - a.s.earned || b.s.possible - a.s.possible);
-  let rank = 0, prev = null, h = `<div class="card br-card"><div class="br-h">Bowl standings</div><div class="table-scroll"><table class="data-table br-table"><thead><tr><th>#</th><th>Coach</th><th class="num">Points</th><th class="num">Possible</th><th class="num">W-L-P</th><th class="num">Submitted</th></tr></thead><tbody>`;
+  const rows = PEOPLE.map((p) => ({ p, s: st.standings[p], c: st.counts[p] })).sort((a, b) => b.s.earned - a.s.earned || b.s.max - a.s.max);
+  let rank = 0, prev = null, h = `<div class="card br-card"><div class="br-h">Bowl standings</div><div class="table-scroll"><table class="data-table br-table"><thead><tr><th>#</th><th>Coach</th><th class="num">Points</th><th class="num" title="Possible points remaining: points earned plus points still reachable">PPR</th><th class="num">W-L-P</th><th class="num">Submitted</th></tr></thead><tbody>`;
   rows.forEach((r, i) => {
     const key = r.s.earned + '|' + r.s.possible; if (key !== prev) { rank = i + 1; prev = key; }
     const done = ready > 0 && r.c >= ready;
     const sub = done ? `<span class="pos">&#10003;</span> ${r.c}/${ready}` : r.c > 0 ? `<span style="color:var(--amber)">${r.c}/${ready}</span>` : '<span class="faint">&#10005;</span>';
-    h += `<tr><td>${rank}</td><td>${r.p}</td><td class="num pos">${r.s.earned}</td><td class="num">${r.s.possible}</td><td class="num">${r.s.right}-${r.s.wrong}-${r.s.push || 0}</td><td class="num">${sub}</td></tr>`;
+    h += `<tr><td>${rank}</td><td>${r.p}</td><td class="num pos">${r.s.earned}</td><td class="num">${r.s.max}</td><td class="num">${r.s.right}-${r.s.wrong}-${r.s.push || 0}</td><td class="num">${sub}</td></tr>`;
   });
-  return h + `</tbody></table></div><p class="br-note">100 points for each correct pick against the spread; a push earns nothing. Possible = points still reachable on games not yet final. &#10003; means picks are in for every game on the board. Results update automatically from ESPN.</p></div>`;
+  return h + `</tbody></table></div><p class="br-note">100 points for each correct pick against the spread; a push earns nothing. PPR = possible points remaining: points earned plus the points still reachable on games not yet final (for example, 200 earned + 3,400 remaining = 3,600). &#10003; means picks are in for every game on the board. Results update automatically from ESPN.</p></div>`;
 }
 
 function bwAdminHtml() {
