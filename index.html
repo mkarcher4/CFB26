@@ -1011,6 +1011,7 @@ function weekWinnerInfo(weekIdx){
 // eligibility, bowl appearance, Heisman, championship-game points and Bowls/CFP all count as
 // postseason. Regular + Postseason always equals the full-season total in the main Standings.
 const REGULAR_SEASON_LAST_WEEK = 15; // WEEKS index -- "Week 15"; index 16 is "Postseason"
+const WEEKLY_PRIZE_LAST_WEEK = 13; // WEEKS index -- Week 13 is the last weekly prize; Week 14 (conf. championships) and Week 15 (Army/Navy) have none
 const WEEKLY_PRIZE_FIRST_WEEK = 1; // WEEKS index -- the $10 weekly prize starts at "Week 1"; Week 0 (index 0) doesn't count
 const POSTSEASON_FIELD_GROUP_LABELS = new Set(["Bowls & Heisman", "Championship Games", "Bowls / Playoff"]);
 
@@ -1087,8 +1088,8 @@ function computeMoneyOwed(){
   const weekly = {}; PEOPLE.forEach(p=> weekly[p]=0);
   // The $10 weekly prize starts at Week 1 -- Week 0 (the Aug 29 openers) doesn't count, and
   // Postseason has its own separate $20 "most postseason points" bonus instead of a weekly prize.
-  for(let wi=WEEKLY_PRIZE_FIRST_WEEK; wi<=REGULAR_SEASON_LAST_WEEK; wi++){
-    if(!weekIsScored(wi)) continue; // no weekly prize for Week 14
+  for(let wi=WEEKLY_PRIZE_FIRST_WEEK; wi<=WEEKLY_PRIZE_LAST_WEEK; wi++){
+    if(!weekIsScored(wi)) continue; // no weekly prize for Week 14 (and none for Week 15)
     const info = weekWinnerInfo(wi);
     if(!info) continue;
     const share = splitPrize(WEEKLY_WINNER_PRIZE, info.winners);
@@ -1380,7 +1381,7 @@ function renderStandings(){
     <div class="sub-table-head display">Weekly Winners</div>
     <div class="scoreboard" style="padding:14px 18px;">`;
   let anyWeeklyWinner = false;
-  for(let wi=WEEKLY_PRIZE_FIRST_WEEK; wi<=REGULAR_SEASON_LAST_WEEK; wi++){
+  for(let wi=WEEKLY_PRIZE_FIRST_WEEK; wi<=WEEKLY_PRIZE_LAST_WEEK; wi++){
     if(!weekIsScored(wi)) continue;
     const info = weekWinnerInfo(wi);
     if(!info) continue;
@@ -1424,7 +1425,7 @@ function renderStandings(){
   });
   html += `</tbody></table></div>
     <div style="font-size:10px; color:var(--steel); margin-top:8px;">
-      $${BUY_IN} buy-in per coach ($${BUY_IN*PEOPLE.length} pool total) · +$${WEEKLY_WINNER_PRIZE} weekly winner · +$${REG_SEASON_LEADER_PRIZE} regular-season leader (Weeks 0-13 + Army/Navy, plus HC firings; no Week 14 prize) · +$${POSTSEASON_LEADER_PRIZE} most postseason points · final standings pay $${FINAL_PLACE_PRIZES[0]}/$${FINAL_PLACE_PRIZES[1]}/$${FINAL_PLACE_PRIZES[2]} for 1st/2nd/3rd. Net updates live as results come in, so early-season numbers are just a running projection.
+      $${BUY_IN} buy-in per coach ($${BUY_IN*PEOPLE.length} pool total) · +$${WEEKLY_WINNER_PRIZE} weekly winner · +$${REG_SEASON_LEADER_PRIZE} regular-season leader (Weeks 0-13 + Army/Navy, plus HC firings; no weekly prize for Weeks 14 or 15) · +$${POSTSEASON_LEADER_PRIZE} most postseason points · final standings pay $${FINAL_PLACE_PRIZES[0]}/$${FINAL_PLACE_PRIZES[1]}/$${FINAL_PLACE_PRIZES[2]} for 1st/2nd/3rd. Net updates live as results come in, so early-season numbers are just a running projection.
     </div>
   </div>`;
 
