@@ -160,6 +160,7 @@
   .roto-table td.roto-heat{ color:#1F2937; padding:6px 4px; line-height:1.15; } .roto-table td.roto-heat b{ display:block; font-size:15px; } .roto-raw{ display:block; font-size:10px; opacity:.75; font-weight:600; }
   .roto-table td.c, .roto-table th.c{ text-align:center; } .roto-table{ table-layout:fixed; width:100%; } .roto-table th:first-child{ width:112px; } .roto-table td:first-child{ white-space:nowrap; font-size:12.5px; padding-left:8px; } .roto-table td:first-child .faint{ display:inline-block; width:16px; }
   .roto-legend{ display:flex; align-items:center; gap:6px; font-size:11px; color:var(--steel); padding:8px 12px 0; } .roto-bar{ height:8px; flex:0 0 120px; border-radius:4px; background:linear-gradient(90deg,#E67C73,#FFD666,#57BB8A); }
+  .auto-tag{ font-size:9px; letter-spacing:.08em; text-transform:uppercase; color:var(--amber); border:1px solid var(--amber); border-radius:4px; padding:0 4px; margin-left:4px; vertical-align:middle; }
   .tm-row{ cursor:pointer; } .tm-row:active{ background:rgba(242,169,59,.08); }
   .tm-pop{ cursor:pointer; text-decoration:underline dotted; text-underline-offset:2px; }
   .pop-overlay{ position:fixed; inset:0; z-index:200; background:rgba(0,0,0,.6); display:flex; align-items:center; justify-content:center; padding:16px; }
@@ -804,11 +805,64 @@ function ensureSchedState(){
   });
 }
 
+// ---- Auto-tracked postseason: non-playoff bowl wins (+2) and CFP wins (+2 each), read from the live bowl/bracket feeds ----
+// The manual flags in manual.json still count; the auto value is merged in at read time (max / OR), never written to `state`.
+let AUTO_POST = {};                 // "person|idx" -> { nonPlayoffBowlWin: bool, cfpWins: n }
+let autoPostSig = "", autoPostTs = 0;
+function statOf(person, idx, key){
+  const v = (state[person][idx] || {})[key];
+  const a = AUTO_POST[person + "|" + idx];
+  if(!a) return v;
+  if(key === "nonPlayoffBowlWin") return !!v || !!a.nonPlayoffBowlWin;
+  if(key === "cfpWins") return Math.max(Number(v) || 0, a.cfpWins || 0);
+  return v;
+}
+const isAutoStat = (person, idx, key)=>{
+  const a = AUTO_POST[person + "|" + idx]; if(!a) return false;
+  if(key === "nonPlayoffBowlWin") return !!a.nonPlayoffBowlWin;
+  if(key === "cfpWins") return (a.cfpWins || 0) > 0 && (a.cfpWins || 0) >= (Number((state[person][idx] || {}).cfpWins) || 0);
+  return false;
+};
+async function refreshAutoPostseason(){
+  try{
+    const [bw, cfp] = await Promise.all([
+      fetch('/api/bowls', {cache:'no-store'}).then(r=> r.ok ? r.json() : null).catch(()=>null),
+      fetch('/api/cfp', {cache:'no-store'}).then(r=> r.ok ? r.json() : null).catch(()=>null),
+    ]);
+    const bowlWins = new Set(), cfpWins = new Map();
+    // /api/bowls only lists NON-playoff bowls (CFP games are filtered out server-side), so every win here is a +2 bowl win.
+    if(bw && Array.isArray(bw.games)) bw.games.forEach(g=>{
+      if(!g.completed || g.void || !g.winner) return;
+      const t = g.teams.find(x=> x.id === g.winner); if(t) bowlWins.add(normalizeTeamName(t.name));
+    });
+    // CFP wins: every bracket game the team won except the title game (that win is the +3 National Championship box).
+    if(cfp && cfp.config && cfp.results){
+      const nameOf = seed => ((cfp.config.field || []).find(t=> Number(t.seed) === Number(seed)) || {}).name;
+      Object.entries(cfp.results).forEach(([gid, seed])=>{
+        if(gid === 'nc' || seed == null) return;
+        const nm = nameOf(seed); if(!nm) return;
+        const k = normalizeTeamName(nm); cfpWins.set(k, (cfpWins.get(k) || 0) + 1);
+      });
+    }
+    const next = {};
+    PEOPLE.forEach(p=> DRAFT[p].forEach((team, i)=>{
+      const k = normalizeTeamName(team);
+      const nb = bowlWins.has(k), cw = cfpWins.get(k) || 0;
+      if(nb || cw) next[p + "|" + i] = { nonPlayoffBowlWin: nb, cfpWins: cw };
+    }));
+    const sig = JSON.stringify(next);
+    autoPostTs = Date.now();
+    if(sig !== autoPostSig){
+      autoPostSig = sig; AUTO_POST = next;
+      if(!document.getElementById('teamPopup')) switchView(currentView); // re-render with the new points
+    }
+  }catch(e){ /* keep the last good values */ }
+}
+
 function teamScore(person, idx){
-  const stats = state[person][idx];
   let total = 0;
   ALL_FIELDS.forEach(f=>{
-    const v = stats[f.key];
+    const v = statOf(person, idx, f.key);
     if(f.type==="bool"){ if(v) total += f.pts; }
     else { total += (Number(v)||0) * f.pts; }
   });
@@ -1416,19 +1470,21 @@ function renderTeamCard(person, i, team){
   FIELD_GROUPS.forEach(g=>{
     html += `<div class="stat-group"><div class="stat-group-label">${g.label}</div>`;
     g.fields.forEach(f=>{
-      const val = stats[f.key];
-      const dis = commissionerUnlocked ? '' : 'disabled';
+      const val = statOf(person, i, f.key);
+      const auto2 = isAutoStat(person, i, f.key);
+      const dis = (commissionerUnlocked && !auto2) ? '' : 'disabled';
+      const tag = auto2 ? ' <span class="auto-tag">auto</span>' : '';
       if(f.type==="bool"){
         html += `<div class="stat-line">
           <label>
             <input type="checkbox" data-key="${f.key}" ${val?'checked':''} ${dis}>
-            ${f.label}
+            ${f.label}${tag}
           </label>
           <span class="pts mono">${f.pts>0?'+':''}${f.pts}</span>
         </div>`;
       } else {
         html += `<div class="stat-line">
-          <label style="cursor:default;">${f.label}</label>
+          <label style="cursor:default;">${f.label}${tag}</label>
           <input type="number" min="0" data-key="${f.key}" value="${val}" ${dis}>
           <span class="pts mono">${f.pts>0?'+':''}${f.pts}/ea</span>
         </div>`;
@@ -1447,7 +1503,7 @@ const TEAM_CONF = {}; Object.entries(CONF_TEAMS).forEach(([c, ts])=> ts.forEach(
 
 // ---- Shared multi-select chip filters (coach / conference) ----
 function chipRowHtml(group, items, sel){
-  return `<div class="tm-chips" data-chipgroup="${group}">${[["ALL","All"],...items.map(x=>[x,x])].map(([k,l])=>`<button type="button" data-chip="${k}" aria-pressed="${k==="ALL"?!sel.length:sel.includes(k)}">${l}</button>`).join('')}</div>`;
+  return `<div class="tm-chips" data-chipgroup="${group}">${[["ALL","All"],...[...items].sort((a,b)=>String(a).localeCompare(String(b))).map(x=>[x,x])].map(([k,l])=>`<button type="button" data-chip="${k}" aria-pressed="${k==="ALL"?!sel.length:sel.includes(k)}">${l}</button>`).join('')}</div>`;
 }
 function wireChipRow(root, group, getSel, setSel, onChange){
   const row = root.querySelector(`[data-chipgroup="${group}"]`); if(!row) return;
@@ -2002,6 +2058,8 @@ commishBtn.addEventListener('click', ()=>{
 (async function init(){
   await load();
   renderStandings();
+  refreshAutoPostseason();
+  setInterval(()=>{ if(!document.hidden) refreshAutoPostseason(); }, 180000);
   autoSyncFromESPN(); // runs in the background; each render call above/inside it updates the UI as results come in
 })();
 </script>

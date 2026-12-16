@@ -2082,7 +2082,7 @@
    "p4ChampWin": false,
    "g5ChampAppear": false,
    "g5ChampWin": false,
-   "nonPlayoffBowlWin": false,
+   "nonPlayoffBowlWin": true,
    "cfpAppearance": false,
    "cfpBye": false,
    "cfpSemi": false,
