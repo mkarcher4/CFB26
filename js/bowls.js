@@ -104,7 +104,7 @@ function bwMineHtml() {
       const locked = g.locked;
       h += `<div class="bw-game"><div class="bw-meta"><b>${bwEsc(g.name)}</b><span>${bwEsc(bwStatus(g))}</span>${g.completed || g.state === 'in' || g.void ? `<span>${bwEsc(bwWhere(g))}</span>` : ''}</div>`;
       if (!g.ready) { h += `<div class="br-note">Matchup not set yet.</div></div>`; return; }
-      h += `<div class="br-game">${g.teams.map((t) => `<${locked ? 'div' : 'button'} class="br-team ${locked ? '' : 'pick'} ${p.team === t.id ? 'picked' + (g.completed && g.winner ? (g.winner === t.id ? ' right' : ' wrong') : '') : ''}" ${locked ? '' : `data-bwgame="${g.id}" data-bwteam="${t.id}"`}>${bwEsc(t.name)}${bwSpread(g, t) ? ` <small class="bw-sp">${bwEsc(bwSpread(g, t))}</small>` : ''}</${locked ? 'div' : 'button'}>`).join('')}</div>${bwLineHtml(g)}`;
+      h += `<div class="br-game">${g.teams.map((t) => `<${locked ? 'div' : 'button'} class="br-team ${locked ? '' : 'pick'} ${p.team === t.id ? 'picked' + (g.completed && g.atsWinner ? (g.atsWinner === t.id ? ' right' : ' wrong') : '') : ''}" ${locked ? '' : `data-bwgame="${g.id}" data-bwteam="${t.id}"`}>${bwEsc(t.name)}${bwSpread(g, t) ? ` <small class="bw-sp">${bwEsc(bwSpread(g, t))}</small>` : ''}</${locked ? 'div' : 'button'}>`).join('')}</div>${bwLineHtml(g)}`;
       if (locked) h += `<div class="bw-conf"><span class="br-note">${p.team ? 'Locked at kickoff: ' + bwEsc((bwTeam(g, p.team) || {}).name || '') + ' ' + bwEsc(bwSpread(g, bwTeam(g, p.team) || {}) || '') : 'Locked. You did not pick this game.'}</span> ${bwResultBadge(g, p)}</div>`;
       h += '</div>';
     });
