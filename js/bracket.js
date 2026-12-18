@@ -140,7 +140,7 @@ const brPoints = () => (BR.state && BR.state.config.points) || BR.C.POINTS;
 
 function brStandingsRows() {
   const st = BR.state, C = BR.C; const tot = st.config.titleTotal;
-  const rows = PEOPLE.map((p) => {
+  const rows = [...PEOPLE, ...(st.guests || [])].map((p) => {
     const sub = st.subs[p]; const has = !!st.submitted[p];
     const sc = sub ? brScoreFor(sub) : null;
     return { p, has, sub, sc };
@@ -181,10 +181,11 @@ function brDraw() {
   const tabs = [['mine', 'My Bracket'], ['standings', 'Standings'], ['official', 'Results']];
   if (commissionerUnlocked) tabs.push(['admin', 'Commissioner']);
   let h = `<div class="br-tabs">${tabs.map(([k, l]) => `<button class="${BR.tab === k ? 'active' : ''}" data-brtab="${k}">${l}</button>`).join('')}<button class="br-refresh" id="brRefresh" title="Refresh">&#8635;</button></div>`;
-  const modeNote = cfg.mode === 'practice'
-    ? `<div class="br-banner practice"><b>Practice mode.</b> The field below is a mock based on the Dec. 1 committee rankings. All practice brackets will be cleared when the official field is posted.</div>`
-    : st.closed ? `<div class="br-banner locked"><b>Picks are closed.</b> Brackets are locked in.</div>`
-    : `<div class="br-banner open"><b>Picks are open.</b> One submission per coach, and it is final.${cfg.deadline ? ' Deadline: ' + brEsc(new Date(cfg.deadline).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' })) + '.' : ''}</div>`;
+  const lockTxt = st.lockAt ? brEsc(new Date(st.lockAt).toLocaleString([], { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })) : 'the first kickoff';
+  const modeNote = st.closed ? `<div class="br-banner locked"><b>Picks are closed.</b> Brackets locked at the first kickoff, and everyone's bracket is now visible in Standings.</div>`
+    : cfg.mode === 'practice'
+    ? `<div class="br-banner practice"><b>Practice mode.</b> The field below is a mock based on the Dec. 1 committee rankings. All practice brackets will be cleared when the official field is posted. Picks lock ${lockTxt}.</div>`
+    : `<div class="br-banner open"><b>Picks are open.</b> One submission per coach; you can edit it with your PIN until the bracket locks at the first kickoff (${lockTxt}). Everyone's brackets are revealed then.</div>`;
   h += modeNote;
   if (BR.msg) h += `<div class="br-msg">${brEsc(BR.msg)}</div>`;
   if (BR.tab === 'mine') h += brMineHtml();
@@ -230,8 +231,8 @@ function brStandingsHtml() {
   const anyDecided = Object.keys(st.results).length > 0;
   let h = `<div class="card br-card"><div class="br-h">Bracket standings</div>`;
   if (!reveal) {
-    h += `<p class="br-note">Picks are hidden until the bracket locks. Here is who has submitted:</p>`;
-    h += PEOPLE.map((p) => `<div class="br-row"><span>${p}</span><span class="${st.submitted[p] ? 'ok' : 'faint'}">${st.submitted[p] ? 'Submitted' : 'Not yet'}</span></div>`).join('');
+    h += `<p class="br-note">Picks are hidden until the bracket locks at the first kickoff, then everyone's bracket is revealed. Here is who has submitted:</p>`;
+    h += [...PEOPLE, ...(st.guests || [])].map((p) => `<div class="br-row"><span>${p}${(st.guests || []).includes(p) ? ' <span class="faint">(guest)</span>' : ''}</span><span class="${st.submitted[p] ? 'ok' : 'faint'}">${st.submitted[p] ? 'Submitted' : 'Not yet'}</span></div>`).join('');
     return h + '</div>';
   }
   h += `<div class="table-scroll"><table class="data-table br-table"><thead><tr><th>#</th><th>Coach</th><th class="num">Points</th><th class="num">Possible</th><th class="num">Max</th></tr></thead><tbody>`;
@@ -239,7 +240,7 @@ function brStandingsHtml() {
   rows.forEach((r, i) => {
     if (r.sc) { const key = r.sc.earned + '|' + r.sc.possible; if (key !== prev) { rank = i + 1; prev = key; } }
     const open = BR.open === r.p;
-    h += `<tr class="${r.sc ? 'br-click' : ''}${open ? ' br-open' : ''}" data-brrow="${r.p}"><td>${r.sc ? rank : '&ndash;'}</td><td>${r.p}${r.sc ? '' : ' <span class="faint">(no bracket)</span>'}</td>`
+    h += `<tr class="${r.sc ? 'br-click' : ''}${open ? ' br-open' : ''}" data-brrow="${r.p}"><td>${r.sc ? rank : '&ndash;'}</td><td>${r.p}${(BR.state.guests || []).includes(r.p) ? ' <span class="faint">(guest)</span>' : ''}${r.sc ? '' : ' <span class="faint">(no bracket)</span>'}</td>`
       + (r.sc ? `<td class="num pos">${r.sc.earned}</td><td class="num">${r.sc.possible}</td><td class="num">${r.sc.max}</td>` : `<td class="num">&ndash;</td><td class="num">&ndash;</td><td class="num">&ndash;</td>`) + '</tr>';
   });
   h += `</tbody></table></div>`;

@@ -14,6 +14,19 @@ const K = {
   config: 'cfb:cfp:config', results: 'cfb:cfp:results', codes: 'cfb:cfp:codes', sync: 'cfb:cfp:lastsync', syncerr: 'cfb:cfp:syncerr',
   sub: (c) => `cfb:cfp:sub:${c}`,
 };
+// Brackets lock automatically at the first playoff kickoff (Fri Dec 18, 8 PM ET) and everyone's picks are revealed then.
+const FIRST_KICKOFF = '2026-12-19T01:00:00Z';
+const lockAt = (cfg) => {
+  const t = [cfg.firstKickoff || FIRST_KICKOFF, cfg.deadline].filter(Boolean).map(Date.parse).filter(Number.isFinite);
+  return Math.min(...t);
+};
+// Guest entries (not coaches, no PIN): LeBron's public bracket picks, by seed. Hidden with everyone else's until the lock.
+const GUESTS = {
+  LeBron: {
+    picks: { r1a: 'Texas', r1b: 'Tennessee', r1c: 'Miami', r1d: 'Indiana', q1: 'Georgia', q2: 'Texas', q3: 'Miami', q4: 'Notre Dame', s1: 'Georgia', s2: 'Notre Dame', nc: 'Georgia' },
+    tiebreaker: null, ts: Date.parse('2026-12-18T17:00:00Z'), guest: true,
+  },
+};
 const ADMIN_PIN = () => String(process.env.CFB_ADMIN_PIN || '2027');
 
 const loadDefaults = () => defaultConfig;
@@ -35,10 +48,16 @@ async function readBody(req) {
 }
 const fail = (res, status, error) => send(res, status, { error });
 
-async function loadSubs() {
+async function loadSubs(cfg) {
   const vals = await store.mget(COACHES.map(K.sub));
   const out = {};
   COACHES.forEach((c, i) => { if (vals[i]) out[c] = vals[i]; });
+  const seedOf = (n) => { const f = (cfg.field || []).find((x) => x.name.toLowerCase() === String(n).toLowerCase()); return f ? f.seed : null; };
+  Object.entries(GUESTS).forEach(([g, sub]) => {
+    const picks = {}; let ok = true;
+    for (const [id, n] of Object.entries(sub.picks)) { const sd = seedOf(n); if (sd == null) ok = false; picks[id] = sd; }
+    if (ok && !C.validatePicks(picks)) out[g] = { ...sub, picks };
+  });
   return out;
 }
 
@@ -60,7 +79,7 @@ async function autoSync(cfg, results) {
   } catch (e) { console.warn('cfp autosync failed', e.message); await store.set(K.syncerr, { ts: Date.now(), msg: e.message }).catch(() => {}); return results; }
 }
 
-const isClosed = (cfg) => cfg.mode === 'locked' || (cfg.deadline && Date.now() > Date.parse(cfg.deadline));
+const isClosed = (cfg) => cfg.mode === 'locked' || Date.now() >= lockAt(cfg);
 
 export default async function handler(req, res) {
   try {
@@ -69,12 +88,12 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       const cfg0 = await loadConfig();
       const results = await autoSync(cfg0, (await store.get(K.results)) || {});
-      const [cfg, subs] = await Promise.all([loadConfig(), loadSubs()]);
+      const cfg = await loadConfig(); const subs = await loadSubs(cfg);
       const reveal = cfg.mode !== 'open' || isClosed(cfg);
       const submitted = {};
       for (const [c, s] of Object.entries(subs)) submitted[c] = { ts: s.ts };
       return send(res, 200, {
-        config: cfg, results, submitted, closed: !!isClosed(cfg), now: Date.now(),
+        config: cfg, results, submitted, closed: !!isClosed(cfg), lockAt: lockAt(cfg), guests: Object.keys(subs).filter((k) => GUESTS[k]), now: Date.now(),
         subs: reveal ? subs : {},
         needsClientSync: !!(await store.get(K.syncerr)) && cfg.autoScore !== false && !C.GAME_IDS.every((id) => results[id] != null),
       });
