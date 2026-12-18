@@ -104,7 +104,7 @@ function bwMineHtml() {
       const locked = g.locked;
       h += `<div class="bw-game"><div class="bw-meta"><b>${bwEsc(g.name)}</b><span>${bwEsc(bwStatus(g))}</span>${g.completed || g.state === 'in' || g.void ? `<span>${bwEsc(bwWhere(g))}</span>` : ''}</div>`;
       if (!g.ready) { h += `<div class="br-note">Matchup not set yet.</div></div>`; return; }
-      h += `<div class="br-game">${g.teams.map((t) => `<${locked ? 'div' : 'button'} class="br-team ${locked ? '' : 'pick'} ${p.team === t.id ? 'picked' + (g.completed && g.atsWinner ? (g.atsWinner === t.id ? ' right' : ' wrong') : '') : ''}" ${locked ? '' : `data-bwgame="${g.id}" data-bwteam="${t.id}"`}>${bwEsc(t.name)}${bwSpread(g, t) ? ` <small class="bw-sp">${bwEsc(bwSpread(g, t))}</small>` : ''}</${locked ? 'div' : 'button'}>`).join('')}</div>${bwLineHtml(g)}`;
+      h += `<div class="br-game">${g.teams.map((t) => `<${locked ? 'div' : 'button'} class="br-team ${locked ? '' : 'pick'} ${p.team === t.id ? 'picked' + (g.completed && g.atsWinner ? (g.atsWinner === t.id ? ' right' : ' wrong') : '') : ''}" ${locked ? '' : `data-bwgame="${g.id}" data-bwteam="${t.id}"`}>${bwEsc(t.name)}${bwSpread(g, t) ? ` <small class="bw-sp">${bwEsc(bwSpread(g, t))}</small>` : ''}${bwOwnHtml(t)}</${locked ? 'div' : 'button'}>`).join('')}</div>${bwLineHtml(g)}`;
       if (locked) h += `<div class="bw-conf"><span class="br-note">${p.team ? 'Locked at kickoff: ' + bwEsc((bwTeam(g, p.team) || {}).name || '') + ' ' + bwEsc(bwSpread(g, bwTeam(g, p.team) || {}) || '') : 'Locked. You did not pick this game.'}</span> ${bwResultBadge(g, p)}</div>`;
       h += '</div>';
     });
@@ -113,6 +113,17 @@ function bwMineHtml() {
   h += `<div class="bw-savebar"><button class="br-btn primary" id="bwSave" ${dirty && !BW.busy ? '' : 'disabled'}>${dirty ? 'Save picks' : 'Saved'}</button> <button class="br-btn" id="bwSignOut">Switch coach</button></div></div>`;
   return h;
 }
+
+// Which coach(es) drafted a team, so the picks list shows whose team each side is.
+let bwOwnerMap = null;
+function bwOwners(t) {
+  if (!bwOwnerMap) {
+    bwOwnerMap = {};
+    PEOPLE.forEach((p) => DRAFT[p].forEach((team) => { const k = normalizeTeamName(team); (bwOwnerMap[k] = bwOwnerMap[k] || []).push(p); }));
+  }
+  return (t && t.name && bwOwnerMap[normalizeTeamName(t.name)]) || [];
+}
+const bwOwnHtml = (t) => { const o = bwOwners(t); return o.length ? `<span class="bw-own">${bwEsc(o.join(' / '))}</span>` : ''; };
 
 // Betting line: "-7.5" on the favorite, "+7.5" on the underdog. g.line is the tracked/frozen line, g.odds the live feed.
 const bwLine = (g) => (g.line && g.line.spread != null ? g.line : g.odds && g.odds.spread != null ? g.odds : null);
@@ -139,7 +150,7 @@ function bwGamesHtml() {
     h += `<div class="card br-card"><div class="br-h">${day}</div>`;
     games.forEach((g) => {
       h += `<div class="bw-game"><div class="bw-meta"><b>${bwEsc(g.name)}</b><span>${bwEsc(bwStatus(g))}</span>${g.completed || g.state === 'in' || g.void ? `<span>${bwEsc(bwWhere(g))}</span>` : ''}</div>
-        <div class="bw-vs">${g.teams.map((t) => `<span class="${g.winner === t.id ? 'win' : ''}">${bwEsc(t.name)}${t.score != null && g.state !== 'pre' ? ' ' + t.score : ''}</span>`).join('<i>vs</i>')}</div>${bwLineHtml(g)}`;
+        <div class="bw-vs">${g.teams.map((t) => `<span class="${g.winner === t.id ? 'win' : ''}">${bwEsc(t.name)}${t.score != null && g.state !== 'pre' ? ' ' + t.score : ''}${bwOwnHtml(t)}</span>`).join('<i>vs</i>')}</div>${bwLineHtml(g)}`;
       if (g.locked && g.ready) {
         const rows = PEOPLE.map((p) => ({ p, pick: (st.picks[p] || {})[g.id] })); 
         h += `<div class="bw-picks">${rows.map(({ p, pick }) => {
