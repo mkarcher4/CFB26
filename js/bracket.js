@@ -226,6 +226,42 @@ function brMineHtml() {
   return h + '</div>';
 }
 
+// Pick breakdown: share of submitted brackets that picked each team to win each game / advance each round.
+function brPickBreakdownHtml() {
+  const st = BR.state, C = BR.C;
+  const subs = Object.values(st.subs).filter((x) => x && x.picks);
+  const n = subs.length;
+  if (!n) return '';
+  const pct = (k) => Math.round((k / n) * 100);
+  const nm = (seed) => brTeam(seed);
+  const ROUND_NAME = { R1: 'First Round', QF: 'Quarterfinals', SF: 'Semifinals', NC: 'Championship' };
+  let h = `<div class="card br-card"><div class="br-h">Pick breakdown</div><p class="br-note">Share of the ${n} submitted brackets that picked each team to win the game. Winners turn green once a game is final.</p>`;
+  for (const rd of C.ROUNDS) {
+    h += `<div class="br-sub">${ROUND_NAME[rd.key]}</div>`;
+    for (const g of C.GAMES.filter((x) => x.round === rd.key)) {
+      const counts = {};
+      subs.forEach((sb) => { const w = Number(sb.picks[g.id]); counts[w] = (counts[w] || 0) + 1; });
+      const res = st.results[g.id];
+      const teams = Object.keys(counts).map(Number).sort((a, b) => counts[b] - counts[a] || a - b);
+      h += `<div class="br-pb">` + teams.map((sd) => {
+        const p = pct(counts[sd]);
+        return `<div class="br-pbrow${res === sd ? ' won' : ''}${res != null && res !== sd ? ' lost' : ''}"><span class="br-pbn"><span class="faint">${sd}</span> ${brEsc(nm(sd))}</span><span class="br-pbbar"><i style="width:${p}%"></i></span><span class="br-pbp">${p}%</span></div>`;
+      }).join('') + `</div>`;
+    }
+  }
+  const cols = [['R1', 'Win R1'], ['QF', 'Win QF'], ['SF', 'Win SF'], ['NC', 'Champion']];
+  const adv = {};
+  C.GAMES.forEach((g) => subs.forEach((sb) => { const w = Number(sb.picks[g.id]); (adv[w] = adv[w] || {}); adv[w][g.round] = (adv[w][g.round] || 0) + 1; }));
+  const score = (sd) => cols.slice().reverse().map((c) => (adv[sd] || {})[c[0]] || 0);
+  const seeds = st.config.field.map((t) => t.seed).sort((a, b) => { const x = score(a), y = score(b); for (let i = 0; i < 4; i++) if (x[i] !== y[i]) return y[i] - x[i]; return a - b; });
+  h += `<div class="br-sub">Who advances</div><div class="table-scroll"><table class="data-table br-table"><thead><tr><th>Team</th>${cols.map((c) => `<th class="num">${c[1]}</th>`).join('')}</tr></thead><tbody>`;
+  seeds.forEach((sd) => {
+    const a = adv[sd] || {};
+    h += `<tr><td><span class="faint">${sd}</span> ${brEsc(nm(sd))}</td>${cols.map((c) => `<td class="num">${a[c[0]] ? pct(a[c[0]]) + '%' : '&ndash;'}</td>`).join('')}</tr>`;
+  });
+  return h + `</tbody></table></div></div>`;
+}
+
 function brStandingsHtml() {
   const st = BR.state, rows = brStandingsRows(), reveal = Object.keys(st.subs).length > 0 || st.closed || st.config.mode !== 'open';
   const anyDecided = Object.keys(st.results).length > 0;
@@ -247,7 +283,7 @@ function brStandingsHtml() {
   const sel = BR.open && rows.find((r) => r.p === BR.open && r.sc);
   if (sel) h += `<div class="br-sel"><div class="br-h">${brEsc(sel.p)}'s bracket</div>${brBracketHtml(sel.sub.picks, sel.sc.status, brPoints())}<div class="br-note">Tiebreaker: ${sel.sub.tiebreaker ?? 'none'}</div></div>`;
   h += `<p class="br-note">${anyDecided ? '' : 'No games have been played yet. '}Possible = points still reachable from picks whose team is alive. Tap a coach to see their bracket. Ties are broken by the title game total, then by points possible.</p></div>`;
-  return h;
+  return h + brPickBreakdownHtml();
 }
 
 // A real 12-team bracket: First Round -> Quarterfinals -> Semifinals -> Championship, with connector lines.
