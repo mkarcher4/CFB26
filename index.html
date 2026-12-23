@@ -2040,7 +2040,11 @@ function switchView(view){
 }
 
 document.querySelectorAll('.nav button').forEach(btn=>{
-  btn.addEventListener('click', ()=>switchView(btn.dataset.view));
+  btn.addEventListener('click', ()=>{
+    // Tapping the tab you're already on scrolls back to the top instead of re-rendering.
+    if(btn.dataset.view===currentView){ window.scrollTo({ top:0, behavior:'smooth' }); return; }
+    switchView(btn.dataset.view);
+  });
 });
 
 document.getElementById('rulesBtn').addEventListener('click', ()=>switchView('rules'));
