@@ -831,6 +831,46 @@ const isAutoStat = (person, idx, key)=>{
   if(key === "cfpWins") return (a.cfpWins || 0) > 0 && (a.cfpWins || 0) >= (Number((state[person][idx] || {}).cfpWins) || 0);
   return false;
 };
+// ---- Max possible: best case for every coach if all of their teams win everything still to be played ----
+// Non-playoff bowl not yet played: +2 for a win. CFP game not yet played: a win is worth +2, plus +1 for reaching the
+// semifinal (winning a QF), +1 for reaching the title game (winning a semi), and +3 for the title (instead of +2).
+// Bowls are independent; the bracket is brute-forced over every outcome so a coach owning two teams that can meet
+// is only credited with one of them advancing.
+let POST_REMAIN = null;             // person -> max points still reachable (null until the feeds have loaded)
+const CFP_INC = { R1:2, QF:3, SF:3, NC:3 };
+function computeRemain(bw, cfp, C){
+  const rem = {}; PEOPLE.forEach(p=> rem[p] = 0);
+  const owners = {};
+  PEOPLE.forEach(p=> DRAFT[p].forEach(t=>{ const k = normalizeTeamName(t); (owners[k] = owners[k] || []).push(p); }));
+  if(bw && Array.isArray(bw.games)) bw.games.forEach(g=>{
+    if(g.completed || g.void) return;
+    const ps = new Set();
+    (g.teams || []).forEach(t=> (owners[normalizeTeamName(t.name)] || []).forEach(p=> ps.add(p)));
+    ps.forEach(p=> rem[p] += 2);
+  });
+  if(C && cfp && cfp.config && Array.isArray(cfp.config.field) && cfp.results){
+    const ownersOfSeed = {};
+    cfp.config.field.forEach(t=>{ ownersOfSeed[t.seed] = owners[normalizeTeamName(t.name)] || []; });
+    const open = C.GAMES.filter(g=> cfp.results[g.id] == null);
+    const best = {}; PEOPLE.forEach(p=> best[p] = 0);
+    const winners = { ...cfp.results };
+    (function rec(i){
+      if(i === open.length){
+        const tot = {};
+        open.forEach(g=> (ownersOfSeed[winners[g.id]] || []).forEach(p=>{ tot[p] = (tot[p] || 0) + CFP_INC[g.round]; }));
+        PEOPLE.forEach(p=>{ if((tot[p] || 0) > best[p]) best[p] = tot[p]; });
+        return;
+      }
+      const g = open[i], pair = C.participants(g, winners);
+      for(const sd of pair){ if(sd == null) continue; winners[g.id] = sd; rec(i + 1); }
+      delete winners[g.id];
+    })(0);
+    PEOPLE.forEach(p=> rem[p] += best[p]);
+  }
+  return rem;
+}
+const maxPossibleNote = (p)=> POST_REMAIN ? `Max possible ${personScore(p) + (POST_REMAIN[p] || 0)}` : '';
+
 async function refreshAutoPostseason(){
   try{
     const [bw, cfp] = await Promise.all([
@@ -858,10 +898,12 @@ async function refreshAutoPostseason(){
       const nb = bowlWins.has(k), cw = cfpWins.get(k) || 0;
       if(nb || cw) next[p + "|" + i] = { nonPlayoffBowlWin: nb, cfpWins: cw };
     }));
-    const sig = JSON.stringify(next);
+    let C = null; try{ C = await import('/js/cfp-core.js'); }catch(e){}
+    const remain = (bw || cfp) ? computeRemain(bw, cfp, C) : POST_REMAIN;
+    const sig = JSON.stringify([next, remain]);
     autoPostTs = Date.now();
     if(sig !== autoPostSig){
-      autoPostSig = sig; AUTO_POST = next;
+      autoPostSig = sig; AUTO_POST = next; POST_REMAIN = remain;
       if(!document.getElementById('teamPopup')) switchView(currentView); // re-render with the new points
     }
   }catch(e){ /* keep the last good values */ }
@@ -1345,6 +1387,7 @@ function renderStandings(){
             <div class="rank-score mono">${s.score}</div>
           </div>
           <div class="track"><div class="track-fill" style="width:${pct}%;"></div></div>
+          ${POST_REMAIN ? `<div style="font-size:11px; color:var(--steel); margin-top:3px;">${maxPossibleNote(s.person)} <span style="opacity:.75;">(${POST_REMAIN[s.person] ? '+' + POST_REMAIN[s.person] + ' still in play' : 'nothing left in play'})</span></div>` : ''}
         </div>
         <div></div>
       </div>`;
@@ -1378,6 +1421,7 @@ function renderStandings(){
           </div>
           <div class="track"><div class="track-fill" style="width:${pct}%;"></div></div>
           ${champMode ? `<div style="font-size:11px; color:var(--steel); margin-top:3px;">${r.parts.length ? r.parts.map(x=>`<span class="tm-pop" data-person="${r.person}" data-idx="${DRAFT[r.person].indexOf(x.team)}">${x.team} +${x.pts}</span>`).join(' · ') : (postWeek ? 'No postseason points yet' : 'No championship game teams')}</div>` : ''}
+          ${postWeek && POST_REMAIN ? `<div style="font-size:11px; color:var(--steel); margin-top:3px;">${maxPossibleNote(r.person)} for the year</div>` : ''}
         </div>
         <div></div>
       </div>`;
